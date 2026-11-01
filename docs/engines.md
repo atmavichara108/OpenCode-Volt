@@ -20,15 +20,19 @@ tags: [engines, mcode, version-pin, отдел-движков]
 - Не код приложений проектов (зона их primary); не канон агентского контура (УАС).
 
 ## Источник версий
-- Upstream: GitHub `anomalyco/opencode`, канал `latest`.
-- Последняя проверка: 2026-10-31. Актуальный релиз — **v1.19.5** (2026-10-28),
+- Upstream (OpenCode Desktop, справочно): GitHub `anomalyco/opencode`, канал `latest`.
+  Последняя проверка: 2026-10-31. Актуальный релиз — **v1.19.5** (2026-10-28),
   целевой артефакт `opencode-desktop-linux-x86_64.AppImage`,
   `sha256:2c5b5372285dfe1b5cb3a41c0e1813a875b895cd093c70e3417fd838fd608883`,
-  размер 159 657 159 B, URL:
-  `https://github.com/anomalyco/opencode/releases/download/v1.19.5/opencode-desktop-linux-x86_64.AppImage`
+  размер 159 657 159 B — **используется как справочный пин, не является целевым для наката M Code**.
+- Фактический источник M Code (владелец 31.10): бета-канал **M Code prod**, сборка принесена владельцем вручную 2026-10-31 00:25.
+  Применённая версия: **mcode-desktop-1.5.49-prod-linux-x86_64.AppImage**
+  sha256 `5be5fac999c935237c6d73dd77ac30299c716f58402f99ab680f743a0a669367`, размер 298 894 439 B,
+  build-stamp: `version: 1.5.49, channel: prod, commit: 16878e6a…`, построена 2026-10-30.
+  Апрув владельца: 2026-10-31 (письмо ЦУ ref engines-apply-approved).
 - Второй источник (после настройки канала): TG-группа бета-тестирования
   «Beta Test | M Code | М Код» (профиль `mcode-tg`, мандат ЦУ — в оформлении).
-  До создания профиля версии из TG приносит владелец вручную.
+  До создания профиля версии из TG приносит владелец вручную (как в данном случае).
 - AppImage локальной машины НЕ отдаёт `--version` штатно (AppImageLauncher
   binfmt-bypass: `child exited with code 15`) — версия определяется по
   sha256-сличению с релизом или по извлечению сборки (`--appimage-extract`).
@@ -43,12 +47,12 @@ tags: [engines, mcode, version-pin, отдел-движков]
 
 В git волта и в `.mcode/` версии не кладутся (тяжёлые файлы; SDK-зона Т-159).
 
-## Пин локальных сборок (состояние на 2026-10-31)
+## Пин локальных сборок (состояние на 2026-11-01)
 | Файл | sha256 (n/a = не снят) | Размер | mtime | Статус |
 |---|---|---|---|---|
-| `~/Applications/mcode/mcode-desktop-linux-x86_64.AppImage` | n/a | — | — | отсутствует (каталог пуст с 00:05) |
-| `~/Applications/mcode-desktop-linux-x86_64_7f61f9c44….AppImage` | n/a | 267 235 747 | сен 28 20:18 | fallback-цель `mcode-open` (самый свежий по имени) |
-| `~/Applications/mcode-desktop-linux-x86_64_1358127266….AppImage` | n/a | 255 370 312 | авг 31 18:23 | архив-кандидат |
+| `~/Applications/mcode/mcode-desktop-1.5.49-prod-linux-x86_64.AppImage` | 5be5fac999c935237c6d73dd77ac30299c716f58402f99ab680f743a0a669367 | 298 894 439 | 2026-10-31 00:25 | живой билнь v1.5.49 prod (канал prod, владелец 31.10, апрув 31.10 — применяется) |
+| `~/mcode-backup-20261101-1.5.49/mcode-desktop-linux-x86_64_7f61f9c44….AppImage` | n/a | 267 235 747 | сен 28 20:18 | заархивирован 2026-11-01 (бывший fallback, v1.5.0 dev) |
+| `~/mcode-backup-20261101-1.5.49/mcode-desktop-linux-x86_64_1358127266….AppImage` | n/a | 255 370 312 | авг 31 18:23 | заархивирован 2026-11-01 (архив-кандидат) |
 | `~/mcode-backup-20260929-141203/old-mcode-desktop-1.4.22.AppImage` | n/a | — | сен 29 | снятая версия 1.4.22 |
 
 sha256 снимаются при переносе в канонический путь (кандидат → проверка → пин).
