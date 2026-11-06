@@ -58,4 +58,7 @@ related:
       (active); [x] манифест (docs/org/business-school.md); [x] имя агента
       (Bizmaster, Р-097); [x] activation-копия (УАС, 2026-11-05);
 - [x] карта коммерческих проектов-0 (03-Projects/commercial-map-0.md,
-      commit 64d6a4ff); [ ] ресурсный реестр-0 (в работе, 2026-11-06).
+      commit 64d6a4ff); [x] ресурсный реестр-0
+      (01-Reference/resource-registry-0.md, commit cbae74a2, draft-0);
+      [ ] срез реестр-1 (люди/машины/доступы — по назначению ЦУ
+      ref bs-three-decisions).
