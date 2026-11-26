@@ -36,10 +36,11 @@ related:
 
 | Вендор | Контакт | Продукты | Квоты/лимиты | Канал связи | Статус | Обновлено |
 |---|---|---|---|---|---|---|
-| **NVIDIA** | Developer Program member since 09/26; аккаунт Atmavichara108 (msivyhin@gmail.com), профиль Industry HPC/Scientific Computing, организация re-search.wiki | NIM/Nemotron (build.nvidia.com), NGC/blueprints (NeMo, Dynamo, NIM), Inception, DLI, nemotron-3.5-content-safety | free-tier 1000 кредитов / 40 RPM; рост — Credit & Rate-Limit Increase Request; заявка Inception — ready (Q-001.1) | письма домена re-search.wiki (mail-hub); исходящий rudra108@re-search.wiki; адресат 10-23 — nvidia-inception@; линия Maya | warm — письмо-знакомство отправлено 10-23, ответ [проверить]; заявка Inception готовится | 2026-11-01 |
+| **NVIDIA** | Developer Program member since 09/26; аккаунт Atmavichara108 (msivyhin@gmail.com), профиль Industry HPC/Scientific Computing, организация re-search.wiki | NIM/Nemotron (build.nvidia.com), NGC/blueprints (NeMo, Dynamo, NIM), Inception, DLI, nemotron-3.5-content-safety, NIM API (integrate.api.nvidia.com) | до 40 RPM на большинство моделей (Build/NIM API, лимиты вместо кредитов); «1000 кредитов» — [проверить]; рост — Credit & Rate-Limit Increase Request; заявка Inception — ready (Q-001.1) | письма домена re-search.wiki (mail-hub); исходящий rudra108@re-search.wiki; адресат 10-23 — nvidia-inception@; линия Maya | warm — письмо-знакомство отправлено 10-23, ответ [проверить]; заявка Inception готовится | 2026-11-01 |
 | **Genmail** | msivyhin@gmail.com (аккаунт владельца, платная подписка) | облачный почтовый исполнитель рутины | по подписке — [проверить: тариф/лимиты] | папк-шина: Genmail→папки→mbsync→mail-hub (Р-067 узел 1 / Р-068-А) | active-кандидат (scope назначает Maya) | 2026-11-01 |
+| **AMD Radeon Cloud** | консоль Radeon Cloud, ключ API вида `rc-…` (значение ключа в репозиторий не пишется) | Token Factory (OpenAI-совместимый API), модель-сервис на своём инстансе, AMD Developer Cloud, Instinct Evaluation Program | Token Factory: 30 RPM на ключ / 120 RPM на IP / 8 конкурентных запросов на ключ; дневная квота в pts, сброс 00:00 UTC+8; HTTP 429 при превышении | документация Radeon Cloud (amd-aim.github.io/radeon-cloud-docs); поддержка программ AMD — [проверить] | кандидат для new-api шлюза; не подключались | 2026-11-26 |
 
-> Остальные вендоры (AMD, GitHub и др.) — по стратегическому слову владельца, пока не заполняем.
+> Остальные вендоры (GitHub и др.) — по стратегическому слову владельца, пока не заполняем. AMD Radeon Cloud и блок альтернативных вендоров заполнены по явному запросу владельца 2026-11-26 (разделы ниже, T-195/T-196).
 
 ## Запись NVIDIA
 
@@ -55,13 +56,18 @@ related:
 - **DLI-курсы** — обучение в составе Inception; курс «Securing Agents With OpenShell and NemoClaw» — квест Q-001.2 (ready). Источники: `03-Projects/inception-application.md`, `11-Quests/quests.md`.
 - **NemoClaw / OpenShell** — open-source reference stack безопасных агентов (Docker + K3s, policy-слои в контейнере); кандидат в Ability Lab (сравнение с нашей permission-моделью; известные обходы изоляции — обязательная часть протокола). Источник: `06-Audits/2026-10-13-institute-case-nvidia-agents-infra.md`.
 - **DGX Cloud grants / DGX Spark** — входят в выгоды Inception; DGX Spark (GB10, 128 ГБ) подтверждён как продукт (CES 2025) — «перспектива, не текущая задача». Источники: `03-Projects/inception-application.md`, `06-Audits/2026-10-13-institute-case-nvidia-agents-infra.md`.
+- **NIM / NIM API (API Catalogue build.nvidia.com)** — хостинговые эндпоинты моделей (в т.ч. Nemotron), OpenAI-совместимый базовый URL `https://integrate.api.nvidia.com/v1`, авторизация `Authorization: Bearer $NVIDIA_API_KEY` (ключ — персональный ключ NGC с сервисом Public API Endpoints; значение ключа в репозиторий не пишется). Бесплатный доступ для участников NVIDIA Developer Program — для прототипирования; скачиваемые NIM-микросервисы — исследования, разработка и тестирование на до 16 GPU. Источники: `docs.api.nvidia.com/nim/docs/run-anywhere`, `build.nvidia.com/llms.txt`; проверено 26.11.2026.
+- **NVIDIA AI Enterprise** — лицензия для производства после исчерпания бесплатного/trial доступа; ценообразование **от $4500 за GPU в год**; доступен **90-дневный trial** NVIDIA AI Enterprise. Источник: `docs.api.nvidia.com/nim/docs/run-anywhere`; цена и условия trial — **[проверить: официальная страница ценообразования NVIDIA AI Enterprise и условия 90-дневного trial]**; проверено 26.11.2026.
+- **Бонусы для агентных контуров** — специализация **Agentic AI** в программе NVIDIA Partner Network (NPN) — **[проверить: официальная страница специализации NPN Agentic AI]**; отдельной бонусной программы для агентных контуров не найдено (поиск 26.11.2026, официальный источник не обнаружен).
 - **GPU-стек / драйверы / CUDA** — `[проверить: применимость на нашем железе источником волта не подтверждена — ThinkPad P51 с Quadro старшего поколения; применимость TensorRT-LLM там же помечена [проверить]. Как проверить: bench/проба при появлении NVIDIA-GPU в контуре]`. Источник: `06-Audits/2026-10-13-institute-case-nvidia-agents-infra.md`.
 
 ### 3. Квоты/лимиты
 - **NVIDIA Build free-tier: 1000 кредитов / 40 RPM** — ПОДТВЕРЖДЕНО (проверка фактов живым веб-поиском 10-13: forums.developer.nvidia.com, обзоры NIM free tier). Источник: `06-Audits/2026-10-13-institute-case-nvidia-agents-infra.md`.
 - **Официальный путь роста: Credit & Rate-Limit Increase Request** на developer-форумах — процесс запроса, не автоматическое расширение; «5000 кредитов / 200 RPM при верификации корпоративной почтой» — ЧАСТИЧНО, апгрейд free-tier RPM не гарантирован ответами форумов. Источник: тот же аудит.
 - **Позиция письма: правильный канал, не исключение** — «We're not asking to bypass limits — we're asking how a project like ours can grow inside NVIDIA's ecosystem the right way» (обходных исключений не просим). Источник: `10-Deck/drafts/nvidia-letter-draft.md`.
-- **Заявка в NVIDIA Inception** — бесплатная регистрация без взносов и дедлайнов, стадия пред-стартапа; proposed credits usage: **$500–1000** на прототипирование и тестирование в первый месяц; статус **Q-001.1 ready** — подаёт владелец, текст у ЦУ. Источники: `03-Projects/inception-application.md`, `11-Quests/quests.md`.
+- **NVIDIA Build / NIM API — лимиты вместо кредитов** — кредитная система build.nvidia.com заменена лимитами trial usage (сентябрь 2025, заявление сотрудника NVIDIA на форуме разработчиков): до **40 RPM** на большинство моделей, лимит варьируется по модели и не публикуется; личный лимит отображается в верхнем правом углу панели build.nvidia.com; кредитного баланса и дневной квоты нет. При превышении — **HTTP 429**. Официального способа повысить лимит бесплатного аккаунта нет; путь роста — Credit & Rate-Limit Increase Request на форумах разработчиков (не автоматическое расширение). Источники: `build.nvidia.com/api/runtime/content/help-center-faq.yaml`, `docs.api.nvidia.com/nim/`, `forums.developer.nvidia.com`; проверено 26.11.2026.
+- **Цифра «1000 кредитов / 40 RPM» в сводке реестра** — требует уточнения: кредитная модель заменена лимитами, цифра 1000 текущей официальной страницей не подтверждена. Статус: **[проверить: build.nvidia.com и справочный центр NIM]**.
+- **Заявка в NVIDIA Inception** — бесплатная регистрация без взносов и дедлайнов, стадия пред-стартапа; proposed credits usage: **$500–1000** на прототипирование и тестирование в первый месяц; статус **Q-001.1 ready** — подаёт владелец, текст у ЦУ. Источники: `03-Projects/inception-application.md`, `11-Quests/quests.md`; проверено 26.11.2026.
 - **Забор NIM-кредитов + проверка целостности на Nemotron** — Q-001.3 (ready), предусловие: Q-001.1 или free-кредиты. Источник: `11-Quests/quests.md`.
 - **Платный dedicated NIM** — Q-001.7 parked: «решение владельца о бюджете» (без слова владельца не оцениваем). Источник: `11-Quests/quests.md`.
 - **Метахаб квот (10 компаний)** — Q-002: предусловие «письмо NVIDIA ✓»; рассылка писем Q-002.1 — ready. Источник: `11-Quests/quests.md`.
@@ -106,6 +112,49 @@ related:
 - **Доступ к аккаунту и папкам Genmail** — только в назначенный scope рутины. Источник: `01-Policies/decisions-registry.md` (Р-068-А).
 - **Секреты** — Ворота (owner-gate), не в репо; в этом файле секретов нет и быть не должно. Источники: красные линии кафедры в этом файле, `01-Policies/decisions-registry.md` (Р-064).
 
+## Запись AMD Radeon Cloud
+
+### 1. Контакт
+- Платформа **AMD Radeon Cloud** (amd.com); документация pública — `amd-aim.github.io/radeon-cloud-docs`. **Token Factory доступен только на Китайском сайте** (базовый URL `https://developer.amd.com.cn/radeon/api/v1`). Источник: `radeon-cloud-docs/api/overview/`, `radeon-cloud-docs/api/authentication/`; проверено 26.11.2026.
+- Аккаунт AMD; API-ключ Token Factory вида `rc-…` (48 hex-символов) — **значение ключа в репозиторий не пишется**. Источник: `radeon-cloud-docs/api/authentication/`; проверено 26.11.2026.
+
+### 2. Продукты (релевантные нам)
+- **Token Factory** — хостинг моделей на Radeon GPU через OpenAI-совместимый API (базовый URL `https://developer.amd.com.cn/radeon/api/v1`); ключ `rc-…` передаётся в заголовке `Authorization: Bearer` или `x-api-key`; также поддерживается конверт Anthropic на `/v1/messages`. Не требует запуска инстанса и не расходует кредиты; перечень моделей определяется платформой. Источник: `radeon-cloud-docs` (guides/token-factory, api/overview, api/authentication); проверено 26.11.2026.
+- **Модель-сервис на своём инстансе** — собственный ключ вида `sk-…` на карточке инстанса; перед инстансом нет шлюза с лимитами (ограничивает только сам инстанс: очередь vLLM, GPU). Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
+- **AMD Developer Cloud, Instinct Evaluation Program, Radeon Test Drive, AI & HPC Cluster** — программы облачного доступа AMD (в т.ч. Instinct MI300X/MI325X, Radeon рабочие станции). Источник: `amd.com/en/developer/resources/cloud-access.html`; проверено 26.11.2026.
+
+### 3. Квоты/лимиты (Token Factory)
+- **Платформенное поступление (на API-ключ):** 30 RPM, 8 конкурентных запросов; **на IP-адрес:** 120 RPM (где edge передаёт доверенный адрес клиента). Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
+- **Шлюз (на аккаунт):** 20 RPM на аккаунт (скользящее окно 60 с); **дневная квота в pts** (Token Factory points), сброс 00:00 UTC+8 (время Пекина); пример из документации: лимит дня $10, использовано $1.8412 — это пример из справки, **не наша учётка**; [$10 против отчёта $1 — **[проверить: фактическая дневная квота нашей учётки не опубликована]**]. Источник: `radeon-cloud-docs/api/rate-limits/`, `radeon-cloud-docs/api/usage/`; проверено 26.11.2026.
+- **При превышении — HTTP 429** с заголовком `Retry-After`; коды браузера/шлюза: `token_rate_limit_exceeded`, `ip_rate_limit_exceeded`, `token_concurrency_rate_limit_exceeded` и др. Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
+- **Кредиты на инстансы (AMD Developer Cloud):** 1 кредит ≈ 1 GPU-час — **[проверить: соотношение кредит/GPU-час в актуальных правилах AMD Developer Cloud]**; пример из документации: 25 бесплатных часов ≈ $50 на MI300X, срок 10 дней, требуется платёжная карта. Источник: `amd.com/en/developer/resources/cloud-access.html`; проверено 26.11.2026.
+
+### 4. Бонусы и программы для новых аккаунтов
+- **AMD AI Developer Program** — бесплатно, **+$100 кредитов AMD Developer Cloud** сразу после присоединения; бесплатные курсы DeepLearning.AI (1 месяц), приватный Discord с инженерами AMD, ежемесячный розыгрыш Radeon/Ryzen. Источники: `developer.amd.com/ai-developer-program/`, `amd.com/en/developer/resources/technical-articles/2026/the-new-amd-ai-developer-portal.html`; проверено 26.11.2026. [$100 кредитов — цифра из технической статьи AMD 16.03.2026 и сообщества AMD; сверить в портале программы.]
+- **AMD AI Start-Up Program** — **$10,000 USD кредитов AMD Developer Cloud** для подходящих стартапов и open-source проектов на ROCm, общий доступ к CI, еженедельные консультации инженерии AMD; ответ на заявку — примерно через неделю; контакт `ai_start_up_program@amd.com`. Источник: `amd.com/en/developer/programs/ai-start-up-program.html`; проверено 26.11.2026.
+- **Instinct Evaluation Program** — оценка GPU AMD Instinct через облачных партнёров AMD для стартапов, компаний и ISV; ответ команды программы — в течение двух недель; ёмкость и сроки зависят от партнёра. Источник: `amd.com/en/products/accelerators/instinct/eval-request.html`, `amd.com/en/developer/resources/cloud-access.html`; проверено 26.11.2026.
+
+### 5. Канал связи и статус
+- **Канал связи** — публичная документация и порталы программ AMD; электронная почта поддержки программ — **[проверить]**.
+- **Статус** — кандидат для new-api шлюза (Token Factory — OpenAI-совместимый); не подключались, реальных вызовов не было.
+
+## Альтернативные вендоры (оценка для new-api шлюза)
+
+Оценка по данным, проверенным 26.11.2026. В столбце «Официальный источник квот» — страница вендора с открытыми квотами/тарифами; где официальный источник не подтверждён — метка `[проверить]`. Никаких ключей/токенов не записывается.
+
+| Вендор | Бесплатный тариф (квота) | OpenAI-совместимый API | Официальный источник квот (URL) | Оценка для new-api шлюза | Дата проверки |
+|---|---|---|---|---|---|
+| **Mistral** | Free mode — ключ API без платёжной карты, лимиты не опубликованы (показываются в консоли после входа); конфликт страниц (Free mode vs необходимость оплаты) нерешён — [проверить]. | Да (структура OpenAI чат-комплешнс на `api.mistral.ai/v1/chat/completions`; совместимость не заявлена официально) | `mistral.ai` / `docs.mistral.ai` — [проверить: официальная страница квот] | Косвенно — через роутеры (OpenRouter/HF); прямой доступ [проверить] | 26.11.2026 |
+| **Google (Gemini)** | Бесплатный tier на семействе Flash/Gemma и др.; лимиты RPM/TPM/RPD на проект, не публикуются (смотреть в AI Studio); без карты; контент бесплатного tier может использоваться для обучения продуктов Google | Да — `https://generativelanguage.googleapis.com/v1beta/openai/` | `aistudio.google.com/docs/rate-limits` (официально) | Широкий набор бесплатных моделей, но нет фиксированных published лимитов — сложно для планирования шлюза; обучение на данных — риск конфиденциальности | 26.11.2026 |
+| **Groq** | Бесплатный план: 30 RPM / 1 000 RPD / 8 000 TPM / 200 000 TPD на `openai/gpt-oss-120b`, `gpt-oss-20b`, `qwen/qwen3.8-27b` (на организацию и модель); карта не нужна | Да — `https://api.groq.com/openai/v1` | `groq.com` (страница rate limits) — [проверить: точный URL официальной страницы] | Хороший кандидат: чёткие лимиты, OpenAI-совместимость, данные не удерживаются по умолчанию | 26.11.2026 |
+| **Cohere** | Trial ключ при регистрации: 1 000 вызовов/месяц, 20 RPM на чат-модель; без карты; не для продакшена/коммерции; обучение на данных, за исключением отключения в Data Controls | Да — `https://api.cohere.ai/compatibility/v1` | `cohere.com` (pricing/rate limits) — [проверить: точный URL] | Ознакомительный, не production/коммерческий | 26.11.2026 |
+| **SambaNova Cloud** | Бесплатный tier пока нет привязанной платёжной карты: 20 RPM / 20 RPD / 200 000 TPD на модель (`gpt-oss-120b`, `gemma-4-31B-it` и др.); модели Preview — могут быть удалены без предупреждения | Да — `https://api.sambanova.ai/v1` | `sambanova.ai` (страница лимитов SambaCloud) — [проверить: точный URL] | Можно пробовать; Preview-статус — риск для шлюза | 26.11.2026 |
+| **OpenRouter** | Модели с суффиксом `:free`: 20 RPM / 50 запросов/день (до 10 USD покупки кредитов), 1 000/день при 10+ USD покупок; без покупки доступен лимит 50/день | Да — `https://openrouter.ai/api/v1` | `openrouter.ai` (документация, лимиты бесплатных моделей) | Сильный кандидат как агрегатор шлюза (роутер между бесплатными моделями вендоров) | 26.11.2026 |
+| **Cerebras** | Бесплатного tier нет; разовый trial $5 (требуется верифицированная платёжная карта, истекает через 30 дней): 5 RPM / 30 000 uncached TPM на `gpt-oss-120b` | Да — `https://api.cerebras.ai/v1` | `cerebras.ai` (FAQ лимитов, страница ценообразования) — [проверить: точный URL] | Trial, не бесплатный tier — не для устойчивого шлюза | 26.11.2026 |
+| **Together AI** | Бесплатных trial нет; минимальная покупка кредитов $15; два эндпоинта с нулевой ценой (Ternary Bonsai 27B, Tev1 4B Experimental) — условия доступа неизвестны — [проверить] | [проверить: `api.together.xyz/v1`] | `together.ai/pricing` — [проверить: точный URL и условия бесплатных эндпоинтов] | Платный по умолчанию — не для бесплатного шлюза без слова владельца | 26.11.2026 |
+| **Cloudflare Workers AI** | 10 000 Neurons/день бесплатно (планы Workers Free и Paid); 300 RPM на текстовую генерацию; при исчерпании на Free — отказ до сброса 00:00 UTC | Да — `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1` | `developers.cloudflare.com/workers-ai/` (pricing, limits) | Хороший кандидат; контент не используется для обучения моделей | 26.11.2026 |
+| **HuggingFace** | Бесплатным пользователям ежемесячных кредитов на Inference Providers нет («None»); PRO — $2/месяц | Да — `https://router.huggingface.co/v1` | `huggingface.co/docs/inference-providers/pricing` | Не является источником бесплатного вывода без PRO-подписки | 26.11.2026 |
+
 ## Следующие шаги
 
 1. Ждём ответа NVIDIA на письмо 10-23 — при новом письме обновить эту запись (вытягивание писем — Q-001.4).
@@ -137,3 +186,15 @@ related:
 | `06-Audits/2026-10-13-institute-case-nvidia-agents-infra.md` | Квоты free-tier (1000 кредитов / 40 RPM), процесс Credit & Rate-Limit Increase Request, кандидаты (NemoClaw, content-safety), оценка нашего железа. |
 | Письмо ЦУ ref genmail-vendor-row (2026-11-01) | Заказ строки Genmail в реестре вендоров; содержание взятого блока. |
 | `01-Policies/decisions-registry.md` (Р-068) | Канон Genmail-моста: папк-шина (узел 1 Р-067), ведомства шины (Maya + Приложения + ИС), красные линии; слово владельца 2026-11-01. |
+| `docs.api.nvidia.com/nim/docs/run-anywhere` | NIM / NIM API, AI Enterprise от $4500/GPU/год, 90-дневный trial, бесплатный доступ для NVIDIA Developer Program |
+| `build.nvidia.com/api/runtime/content/help-center-faq.yaml` | 40 RPM на большинство моделей, без оплаты за токены, лимит на панели build.nvidia.com |
+| `programs.nvidia.com/phoenix/application?program=inception` | Заявка в Inception, требования к компании и контактам |
+| `nvidia.com/en-us/startups/` | Условия и выгоды Inception (бесплатно, без взносов и дедлайнов) |
+| `amd-aim.github.io/radeon-cloud-docs/api/rate-limits/` | Token Factory: 30 RPM ключ, 120 RPM IP, 8 конкурентных, дневной pts, HTTP 429 |
+| `amd-aim.github.io/radeon-cloud-docs/api/usage/` | Пример квоты: лимит дня $10, использовано $1.8412 (пример из справки) |
+| `amd-aim.github.io/radeon-cloud-docs/api/overview/` | Базовый URL `https://developer.amd.com.cn/radeon/api/v1`, только Китайский сайт |
+| `amd-aim.github.io/radeon-cloud-docs/api/authentication/` | Формат ключа `rc-…` (без значения), Token Factory |
+| `amd.com/en/developer/programs/ai-start-up-program.html` | AMD AI Start-Up Program: $10,000 USD кредитов |
+| `developer.amd.com/ai-developer-program/` | AMD AI Developer Program: бесплатно, $100 кредитов |
+| `amd.com/en/developer/resources/cloud-access.html` | Cloud evaluation programs, 25 часов ≈ $50, Instinct Evaluation Program |
+| `amd.com/en/products/accelerators/instinct/eval-request.html` | Instinct Evaluation Program (стартапы, ISV, ответ за 2 недели) |
