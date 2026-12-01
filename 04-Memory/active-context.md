@@ -813,3 +813,13 @@ broad allow.
 - Preflight (ЦУ, по факту): qemu-base 11.1.3-1, libvirt, virt-manager, virt-viewer, dnsmasq доступны в репозитории (dry-run печать ок). `bridge-utils`/`ebtables` в дистрибутиве отсутствуют (функции покрыты iproute2+iptables) — доложено владельцу, состав не подменялся молча.
 - Гейты: рантайм режет `sudo` в моей сессии (permission.rejected повторно); форма Ворот `apply.approve` после рестарта вернула «не одобрено» — связь с подтверждением владельца из чата не сохранилась (дефект канала Ворот после рестарта сессии).
 - Решение: владельцу дана одна команда установки (Р-106); после её выполнения ЦУ доводит группы/libvirtd/NAT/post-check. Субагенты system-ops — плановики без sudo-шелла (дефект диспатча, инцидент BF-20261130-02).
+
+## Канон 2026-12-01 (слово владельца, basis: quoted)
+«ворота только для вставки секретов и всё, везде и всегда так» — owner-gate (`ask_secret`, `ask_dns`) = только вставка секретов/DNS-записей. Апрувы apply/действий — НЕ через Ворота. Форма `apply.approve` для моего мандата использована ошибочно — дефект моей трактовки, снят.
+
+## Команды apply 2026-12-01 (выданы владельцу, он ставит сам — Р-106)
+1. sudo pacman -S --needed --noconfirm qemu-base libvirt virt-manager virt-viewer dnsmasq
+2. sudo usermod -aG kvm,libvirt rudra
+3. sudo systemctl enable --now libvirtd
+4. sudo virsh net-start default && sudo virsh net-autostart default
+Post-check (virsh version, тестовая ВМ, virbr0/NAT) — зона ЦУ, после установки.
