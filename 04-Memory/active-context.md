@@ -823,3 +823,8 @@ broad allow.
 3. sudo systemctl enable --now libvirtd
 4. sudo virsh net-start default && sudo virsh net-autostart default
 Post-check (virsh version, тестовая ВМ, virbr0/NAT) — зона ЦУ, после установки.
+
+## Ход 2026-12-01 (apply гипервизора + TG-доступ) — итог
+- Apply выполнен: 5 пакетов (версии — session-log 01.12), rudra в kvm/libvirt, libvirtd active+enabled, default-NAT активен+autostart. Post-check: дымовая ВМ работала (KVM/диск/сеть), потом уничтожена; virbr0 UP; guest-DHCP — нюанс Win11 ISO без драйвера, не дефект. Ожидание 2d3ec0bc пришито. УАС отчитался письмом.
+- Control-top ответ дан (ref cu-ctrl-top-tg-access-answer-1201): новый доступ владельца на диске подтверждён (Maya-сессия 13:39); портал/SERPlux/TradeMind восстановлены и активны; DV/топик-33 живы; «сервисный центр» = Аутрич·Офис (ssa-tg) — сессия обута, выделенного сторожа-юнита нет (зона ИЦ/СБ); Control-top действий не требует.
+- Долг: virt-install CLI (python-gobject) — зона ИЦ; /tmp/dzb-smoke.iso (4.3G) — удалить при следующем шансе (rm запрещён гейтом ранее).
