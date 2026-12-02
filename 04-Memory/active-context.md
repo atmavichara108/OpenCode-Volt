@@ -1156,3 +1156,9 @@ connect/disconnect уже сделаны в коммите `4a4926d`).
 `ses_dc8775a5dfferWj6WvhbxlJm6I`) + реализация журнала наблюдений и `chat_info`
 (вторая часть потока А) + `targets.json` (14+3, подготовлен в
 `/tmp/opencode/hr-targets.pending.json`).
+
+### 02.12: мост линии принят к сведению
+
+Отдел: мост `5e4970b` (read/send/send_file с target, 18/18 офлайн); `tg_poster.py` снят
+из описи — Bot API, миграции не требует. Гейт «профиль готов» = вердикт reviewer +
+журнал наблюдений + `chat_info` + файл списка 14+3.
