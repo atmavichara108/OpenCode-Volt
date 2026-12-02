@@ -1116,3 +1116,17 @@ reviewer clear (`ses_dc885deb2ffexNcGpC4nARIs8C`, находки информа�
 
 Осталось: живое входящее — строка `wake=ok` в журнале вместо `catchup`. Попросить
 владельца отправить одно короткое сообщение в портал.
+
+### 02.12: инвентарь HR принят; `inbox` вместо «всех диалогов» (Р-Д-059)
+
+Офис HR прислал инвентарь: 3 фида, 14 чатов резюме Москвы (svarschik_moscow,
+chatfasad, stroitellMSK, Vahta_chatRU, podrabotka_moskva, RabotaVMoskvie,
+msk_chat_rabota, podsobaraznorabo, welders_chat, electrici_chat,
+doska_obyavleniy01, gruzchiki_msk_new, gruzworkmsk, jobs_moskva), 41 получатель ЛС
+из allowlist, чтение личных диалогов, отправка файла.
+
+Отказ выдан на `iter_dialogs`/«все входящие». Вместо этого — `inbox`: только
+непрочитанные, каждый отправитель сверяется с белым списком, чужой не возвращается,
+но считается в `skipped` (видимость без содержимого). Плюс `chat_info` для правил
+чатов. Поток А расширен: `inbox`, `chat_info` (адресация, `send_file`,
+connect/disconnect уже сделаны в коммите `4a4926d`).
