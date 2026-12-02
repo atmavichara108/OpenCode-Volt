@@ -1091,3 +1091,14 @@ tg_login/tg_lock) → приёмка → возобновление этапа 4
 Письмо `agg-cu-tg-dept-gaps-20261202` доставлено, входящее закрыто. Профиль
 строится ведомством (в рабочем дереве dotfiles уже видно `hr` в `tg_profile.py`
 и оп `send_file` в `tg-broker.py`, не закоммичено).
+
+### 02.12: профиль hr и адресный режим — на приёмке
+
+Коммит `4a4926d4c0bba8f547f5c5762718ab17d04dfd24` (dotfiles, ветка
+`task/fix-model-watch-dead-providers`): `tg-broker.py` (+97, `_require_target`,
+`_resolve_entity`, `send_file`), `tg_profile.py` (+61, профиль `hr`,
+`normalize_target`, `load_targets`), новый `tests/test_tg_broker_hr.py` (12 тестов,
+12 passed). Белый список `~/.config/hr-tg/targets.json` пока НЕ создан — до приёмки.
+Проверки запущены: reviewer `ses_dc8775a5dfferWj6WvhbxlJm6I` (amd-radeon/GLM-5.3-Flash),
+verifier `ses_dc8773326ffe4t0yU5WqHu9x3w` (nvidia/poolside/laguna-xs-2.1) — один хеш.
+Шим (907c5c1) ждёт reviewer `ses_dc885deb2ffexNcGpC4nARIs8C`.
