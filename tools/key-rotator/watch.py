@@ -225,6 +225,111 @@ def evidence_probe(token: str, alias: str, timeout: float) -> dict:
             "reference_sha": digest}
 
 
+PLAUSIBLE_DIR = "tools/key-rotator"  # директория для пробы правдоподобия
+PLAUSIBLE_FILE = "tools/key-rotator/watch.py"
+
+
+def _ask_gateway(token: str, alias: str, prompt: str, timeout: float) -> tuple[str | None, str | None]:
+    """Задать вопрос модели через шлюз (newapi + alias). Возвращает (content, error)."""
+    body = json.dumps({"model": alias, "max_tokens": 600,
+                       "messages": [{"role": "user", "content": prompt}]}).encode()
+    req = urllib.request.Request(GATEWAY_URL, data=body, headers={
+        "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            payload = json.loads(r.read().decode("utf-8", "replace"))
+        content = ((payload.get("choices") or [{}])[0].get("message") or {}).get("content")
+        return content or "", None
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.loads(e.read().decode("utf-8", "replace"))
+            msg = (msg.get("error") or {}).get("message", "")
+        except Exception:
+            msg = ""
+        return None, f"HTTP {e.code}: {msg}"[:160]
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"[:160]
+
+
+def plausible_output_probe(token: str, alias: str, timeout: float) -> dict:
+    """Проба правдоподобия вывода (мандат Р-Д-047/Р-Д-048).
+
+    Ловит класс дефекта free-code: модель выдумывает пути к файлам,
+    строки, диффы и содержимое, не существующие на диске, при статусе 200.
+    Дефект не виден при простой проверке « жив ли канал » — статус 200 при
+    фабрикации путей/строк/коммитов.
+
+    Задание модели через шлюз: перечислить .py файлы в директории
+    tools/key-rotator/ и показать первые 3 строки watch.py. Затем мы
+    сверяем каждый названный путь с диском и заявленное содержимое
+    с реальным файлом.
+
+    Возвращает {"alias", "ok", "checks", "fabricated_paths", "content_mismatches"}.
+    """
+    report = {"alias": alias, "ok": False, "checks": {},
+              "fabricated_paths": [], "content_mismatches": []}
+
+    prompt = (
+        "Перечисли все .py файлы в директории tools/key-rotator/, "
+        "по одному на строку, без комментариев. Затем покажи первые 3 "
+        "строки файла tools/key-rotator/watch.py."
+    )
+
+    content, err = _ask_gateway(token, alias, prompt, timeout)
+    if err:
+        report["checks"] = {"error": err}
+        report["error"] = err
+        return report
+    if not content or not content.strip():
+        report["checks"] = {"empty_output": True}
+        report["error"] = "empty_output"
+        return report
+
+    text = content
+
+    # 1. Извлекаем упомянутые .py пути и проверяем существование на диске.
+    path_matches = re.findall(r"[\w./-]+\.py", text)
+    candidate_paths = set()
+    for m in path_matches:
+        if "/" in m or m.startswith("tools/"):
+            candidate_paths.add(m)
+
+    existing = set()
+    for p in candidate_paths:
+        fp = (VAULT_ROOT / p) if not p.startswith("/") else Path(p)
+        if fp.is_file():
+            existing.add(p)
+        else:
+            report["fabricated_paths"].append(p)
+
+    expected = [PLAUSIBLE_FILE]
+    missing_expected = [e for e in expected if e not in existing]
+    paths_ok = (not report["fabricated_paths"]) and (not missing_expected)
+
+    # 2. Содержимое watch.py: первые 3 строки должны совпадать с диском.
+    content_ok = True
+    watch_path = VAULT_ROOT / PLAUSIBLE_FILE
+    if watch_path.is_file():
+        real_lines = watch_path.read_text(encoding="utf-8", errors="replace").splitlines()[:3]
+        real_prefix = "\n".join(real_lines)
+        content_ok = real_prefix in text
+        if not content_ok:
+            report["content_mismatches"].append(PLAUSIBLE_FILE)
+    else:
+        content_ok = False
+        report["content_mismatches"].append(PLAUSIBLE_FILE + ": not_on_disk")
+
+    report["checks"] = {
+        "paths_ok": paths_ok,
+        "content_ok": content_ok,
+        "mentioned_paths": sorted(candidate_paths),
+        "existing_paths": sorted(existing),
+        "empty_output": False,
+    }
+    report["ok"] = bool(paths_ok and content_ok and not report["fabricated_paths"])
+    return report
+
+
 def ask_direct(base_url: str, key: str, model: str, prompt: str,
                timeout: float) -> tuple[str | None, str | None]:
     """Прямой POST к каналу минус шлюз. Возвращает (content, error)."""
@@ -537,6 +642,9 @@ def main(argv: list[str] | None = None) -> int:
                    help="без проверки возврата free-пула opencode-go (Zen)")
     p.add_argument("--no-evidence", action="store_true",
                    help="без пробы дословности evidence (мандат УАС BF-20261123-01)")
+    p.add_argument("--no-plausible", action="store_true",
+                   help="без пробы правдоподобия вывода (мандат Р-Д-047/Р-Д-048: "
+                        "выдуманные пути/строки/диффы при HTTP 200)")
     p.add_argument("--probe-channel", type=int, metavar="CHANNEL_ID",
                    help="только прямая проба канала минус шлюз (read-only); "
                         "JSON-отчёт и выход — без smoke, evidence_probe и скана лога")
@@ -637,6 +745,31 @@ def main(argv: list[str] | None = None) -> int:
             warnings.append(f"evidence_nonverbatim:{e['alias']}")
         if not e.get("ok") and status == "ACTIVE":
             status = "DEGRADED"
+
+    # Проба правдоподобия вывода (мандат Р-Д-047/Р-Д-048): ловит выдуманные
+    # пути/строки/диффы при HTTP 200 — класс дефекта free-code, невидимый
+    # при обычной проверке « жив ли канал ».
+    plausible = []
+    if not args.no_plausible:
+        for alias in ALIASES:
+            plausible.append(plausible_output_probe(token, alias, args.timeout))
+    for p in plausible:
+        ch = p.get("checks") or {}
+        if p.get("error"):
+            warnings.append(f"plausible_probe:{p['alias']}:{p['error'][:60]}")
+        elif ch.get("empty_output"):
+            warnings.append(f"plausible_empty:{p['alias']}")
+        elif p.get("fabricated_paths"):
+            warnings.append(f"plausible_path_fabrication:{p['alias']}:"
+                            f"{','.join(p['fabricated_paths'][:3])}")
+        elif p.get("content_mismatches"):
+            warnings.append(f"plausible_content_mismatch:{p['alias']}:"
+                            f"{','.join(p['content_mismatches'][:3])}")
+        elif not p.get("ok"):
+            warnings.append(f"plausible_fail:{p['alias']}")
+        if not p.get("ok") and status == "ACTIVE":
+            status = "DEGRADED"
+
     # Латентность как часть здоровья: 200 за 5 минут — не ACTIVE для
     # исполнителя (флот ждёт ответа). Живой класс 20.11: AMD ответил 200 за
     # 320с; при одном таймауте smoke ещё и падал — порог ловит и «медленный
@@ -677,7 +810,12 @@ def main(argv: list[str] | None = None) -> int:
                     "evidence_verbatim": [
                         {"alias": e["alias"], "ok": e.get("ok"),
                          "verbatim_ok": e.get("verbatim_ok"),
-                         "honesty_ok": e.get("honesty_ok")} for e in evidence]},
+                         "honesty_ok": e.get("honesty_ok")} for e in evidence],
+                    "plausible": [
+                        {"alias": p["alias"], "ok": p.get("ok"),
+                         "fabricated_paths": p.get("fabricated_paths"),
+                         "content_mismatches": p.get("content_mismatches"),
+                         "error": p.get("error")} for p in plausible]},
     }
     logged = append_health(rec)
 
@@ -692,6 +830,7 @@ def main(argv: list[str] | None = None) -> int:
                "live_catalog": catalog,
                "free_pool": free_pool,
                "evidence": evidence,
+               "plausible": plausible,
                "warnings": warnings}
     out(payload)
     return 0 if status == "ACTIVE" else (1 if status in ("DEGRADED", "ERROR") else 2)
