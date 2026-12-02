@@ -1102,3 +1102,17 @@ tg_login/tg_lock) → приёмка → возобновление этапа 4
 Проверки запущены: reviewer `ses_dc8775a5dfferWj6WvhbxlJm6I` (amd-radeon/GLM-5.3-Flash),
 verifier `ses_dc8773326ffe4t0yU5WqHu9x3w` (nvidia/poolside/laguna-xs-2.1) — один хеш.
 Шим (907c5c1) ждёт reviewer `ses_dc885deb2ffexNcGpC4nARIs8C`.
+
+### 02.12: шим выложен — службы перезапущены, ждём живой сигнал
+
+Приёмка шима закрыта двумя проверками: verifier PASS (`907c5c1a0642ea4d1e9fe353335f33c5e52e77b3`),
+reviewer clear (`ses_dc885deb2ffexNcGpC4nARIs8C`, находки информационные: `chat_id` всегда None,
+насос не проверяет `_running` после `disconnect()` — follow-up, не блокер).
+
+Выкладка: перезапущены шесть служб (`--no-block`), все `active`, `NRestarts=0`;
+`whoami` ok (`AllIsMaya`); файл сессии держит один PID (817293, брокер); сторожа
+стартовали на новом шиме (sha256 файла `46dda851af9e`, дерево чистое).
+`tg-guard` при старте догнал 1 сообщение топика 33 (catchup, ожидаемо).
+
+Осталось: живое входящее — строка `wake=ok` в журнале вместо `catchup`. Попросить
+владельца отправить одно короткое сообщение в портал.
