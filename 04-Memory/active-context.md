@@ -1229,3 +1229,14 @@ connect/disconnect уже сделаны в коммите `4a4926d`).
 
 Проверки запущены на том же хеше: reviewer `ses_dc801ef17ffe1kBKTcUps5E2NN`,
 verifier `ses_dc801d085ffeRVOYN42N9cEdIv`.
+
+### 02.12: cb074aa — verifier PASS, reviewer нашёл hardlink
+
+Verifier `ses_dc801d085ffeRVOYN42N9cEdIv`: PASS по всем 8 пунктам на `cb074aa`
+(admins по списку до сети, симлинки/запрещённые корни в `send_file`, нормализованный
+резолв, `watch`-отказ, порт, 7 новых тестов, границы коммита, `shim` не тронут).
+Reviewer `ses_dc801ef17ffe1kBKTcUps5E2NN`: оба прежних обхода закрыты, но остался
+вектор **hardlink** на `account.session` (`islink` не ловит, `realpath == path`,
+`S_ISREG` проходит) → `changes requested`. Автору отдано сравнение `(st_dev, st_ino)`
+с каноническим файлом сессии + тест с hardlink. После коммита — третий круг проверок
+на новом хеше (вердикты на `cb074aa` аннулируются мутацией).
