@@ -1240,3 +1240,14 @@ Reviewer `ses_dc801ef17ffe1kBKTcUps5E2NN`: оба прежних обхода з
 `S_ISREG` проходит) → `changes requested`. Автору отдано сравнение `(st_dev, st_ino)`
 с каноническим файлом сессии + тест с hardlink. После коммита — третий круг проверок
 на новом хеше (вердикты на `cb074aa` аннулируются мутацией).
+
+### 02.12: hardlink-вектор закрыт, коммит `04b8457` на проверке
+
+Ветка **новая**: `task/tg-broker-hardlink-send-file-guard` (база `cb074aa`, +88:
+`tg-broker.py` +25, `tg_tests` +63). `_session_inodes()` — множество `(st_dev, st_ino)`
+канонических файлов сессий из `tg_profile.AUTH_SESSION` и поля `session` профилей;
+сверка в `send_file` до сети; `OSError` → внятный отказ. Тесты 21 passed, включая
+hardlink и негативный контроль. Службы не перезапускались, `targets.json` не создан.
+
+Проверки: reviewer `ses_dc7f767bbffeczTm7DI4wAoCcB`, verifier `ses_dc7f749f2ffeCVLsOG7rSbabh3`
+на одном хеше `04b8457`.
