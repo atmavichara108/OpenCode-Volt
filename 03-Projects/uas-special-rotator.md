@@ -2,6 +2,7 @@
 type: project
 title: Спец-отдел «Ротатор моделей» (УАС)
 repo: /home/rudra/Projects/OpenCode-Vault
+spec-home: /home/rudra/Projects/OpenCode-Vault/docs/specs/
 kind: отдел
 parent: uas
 session: ses_e9884e4aeffe7okjn4f7RtavmG
