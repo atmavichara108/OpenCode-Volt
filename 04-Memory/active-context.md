@@ -1659,3 +1659,14 @@ portal/trademind (`chat_scope`) работало — потому картина
 Корень (ИЦ): `_target_for()` = `None` для топиковых профилей → `watch("chat")` → брокерская ошибка «нужен явный
 топик»; плюс EOF watch завершал pump молча. Тесты теперь на реальном `tg_profile` (11/11).
 Разрешено: merge `task/tg-broker-catchup-1203` в `main` и старт `download`. `read_only` для `hr` держится до 10.12.
+
+### 03.12 12:05: merge догона в main (`21b2f8d`) — принят; найдена дыра: read_only не в main
+
+`main` = `origin/main` = `21b2f8d`; catch-up на месте (`_init_last_id` в шиме, `watch(min_id)` в брокере),
+условие «тест поднимает тот же путь» в теле коммита.
+
+**Дыра:** `git show main:scripts/.local/bin/tg_profile.py | grep -c read_only` → **0**; в рабочем дереве флаг есть
+(профиль 1, брокер 4). То есть единственный технический замок на ограниченном аккаунте живёт как правка в
+рабочем каталоге и на ветке `task/hr-readonly-1203`. Снимается любым переключением checkout на `main` +
+перезапуском брокера. `download` заблокирован до влития `read_only` в `main` (письмо
+`ic-cu-tg-readonly-into-main-20261203`).
