@@ -30,6 +30,7 @@ TOOL_DIR = Path(__file__).resolve().parent
 VAULT_ROOT = TOOL_DIR.parents[1]
 POOL_PATH = VAULT_ROOT / "control-plane" / "routing" / "pool.json"
 CATALOG_PATH = VAULT_ROOT / "control-plane" / "live-model-catalog.json"
+STATIC_CATALOG_PATH = VAULT_ROOT / "control-plane" / "model-catalog.json"
 HEALTH_PATH = VAULT_ROOT / "control-plane" / "telemetry" / "provider-health.jsonl"
 GATEWAY_DB = VAULT_ROOT / ".local-share" / "newapi" / "one-api.db"
 
@@ -38,18 +39,50 @@ _LOCK = threading.Lock()
 
 # ---------------------------------------------------------------- состояние
 
+def model_names(models) -> list[str]:
+    """Имена моделей из каталога: словарь {id: {...}} или список (строки/объекты)."""
+    if isinstance(models, dict):
+        return sorted(models)
+    if isinstance(models, list):
+        out = []
+        for m in models:
+            if isinstance(m, str):
+                out.append(m)
+            elif isinstance(m, dict):
+                name = m.get("id") or m.get("name") or m.get("model")
+                if name:
+                    out.append(str(name))
+        return sorted(set(out))
+    return []
+
+
+def catalog_models() -> dict[str, list[str]]:
+    """Объединённый список моделей по провайдерам: живой каталог + статический (если живой пуст)."""
+    out: dict[str, list[str]] = {}
+    for path in (STATIC_CATALOG_PATH, CATALOG_PATH):
+        if not path.is_file():
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for pid, pv in ((data.get("providers") or {}).items()):
+            names = model_names((pv or {}).get("models"))
+            if names:
+                out[pid] = sorted(set(out.get(pid, [])) | set(names))
+    return out
+
+
 def default_pool(catalog: dict) -> dict:
-    """Начальный снимок: все живые провайдеры с моделями — выключены (вкл вручную)."""
+    """Начальный снимок: живые провайдеры с моделями — выключены (вкл вручную)."""
+    skip = provider_skip_map()
     providers = {}
-    for pid, pv in sorted((catalog.get("providers") or {}).items()):
-        models = pv.get("models") or {}
-        if not models:
+    for pid, names in sorted(catalog_models().items()):
+        if pid in skip or not names:
             continue
         providers[pid] = {
             "enabled": False,
-            "models": {
-                mid: {"enabled": False, "priority": 0} for mid in sorted(models)
-            },
+            "models": {mid: {"enabled": False, "priority": 0} for mid in names},
         }
     return {
         "meta": {
@@ -90,6 +123,23 @@ def load_catalog() -> dict | None:
         return None
 
 
+def provider_skip_map() -> dict[str, str]:
+    """Провайдеры вне пула по каталогу providers.json (skip: retired/duplicate/managed/backlog)."""
+    path = TOOL_DIR / "providers.json"
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for pid, pv in ((data.get("providers") or {}).items()):
+        skip = (pv or {}).get("skip")
+        if skip:
+            out[pid] = str(skip)
+    return out
+
+
 # ---------------------------------------------------------------- здоровье
 
 def health_snapshot() -> dict:
@@ -128,21 +178,31 @@ def build_data() -> dict:
     health = health_snapshot()
     providers_out = []
     pool_providers = pool.get("providers") or {}
+    skip = provider_skip_map()
 
-    for pid, pv in sorted((catalog.get("providers") or {}).items()):
-        models = pv.get("models") or {}
-        if not models:
+    for pid, names in sorted(catalog_models().items()):
+        if pid in skip or not names:
             continue
         pstate = pool_providers.get(pid) or {}
         mstate = pstate.get("models") or {}
         h = health.get(pid) or {}
         models_out = []
-        for mid in sorted(models):
+        for mid in names:
             st = mstate.get(mid) or {}
             models_out.append({
                 "id": mid,
                 "enabled": bool(st.get("enabled", False)),
                 "priority": int(st.get("priority", 0) or 0),
+            })
+        # модели, которые есть только в пуле (каталог их сейчас не листит) — не теряем выбор
+        known = set(names)
+        for mid, st in sorted(mstate.items()):
+            if mid in known:
+                continue
+            models_out.append({
+                "id": mid,
+                "enabled": bool((st or {}).get("enabled", False)),
+                "priority": int((st or {}).get("priority", 0) or 0),
             })
         # порядок: приоритет по убыванию, потом имя
         models_out.sort(key=lambda m: (-m["priority"], m["id"]))

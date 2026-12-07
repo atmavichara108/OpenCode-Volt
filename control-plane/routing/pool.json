@@ -4,7 +4,7 @@
     "note": "Ручной выбор владельца: enabled/disabled + порядок приоритета. Писатель — tools/key-rotator/pool-ui.py. Выключенное ротатор не использует.",
     "word": "кликабельный список с чекбоксами вкл/откл + порядок (владелец, 07.12.2026)"
   },
-  "updated": "2026-12-07T13:57:05Z",
+  "updated": "2026-12-07T17:20:06Z",
   "providers": {
     "ai-furry-vg": {
       "enabled": false,
@@ -724,73 +724,24 @@
         }
       }
     },
-    "amd": {
-      "enabled": false,
-      "models": {
-        "Clef": {
-          "enabled": false,
-          "priority": 0
-        },
-        "DeepSeek-V4-Flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "DeepSeek-V4.1-Flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "GLM-5.3-Flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "Gemma-4-31B-IT": {
-          "enabled": false,
-          "priority": 0
-        },
-        "MiMo-V2.6-Flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "MiniCPM-V-4.7-1B": {
-          "enabled": false,
-          "priority": 0
-        },
-        "MiniCPM-V-4.7-35B-A3B": {
-          "enabled": false,
-          "priority": 0
-        },
-        "MiniCPM5-2B": {
-          "enabled": false,
-          "priority": 0
-        },
-        "Qwen3.8-27B": {
-          "enabled": false,
-          "priority": 0
-        },
-        "d3": {
-          "enabled": false,
-          "priority": 0
-        },
-        "d3-flash": {
-          "enabled": false,
-          "priority": 0
-        }
-      }
-    },
     "amd-radeon": {
-      "enabled": false,
+      "enabled": true,
       "models": {
         "Clef": {
           "enabled": false,
           "priority": 0
         },
         "DeepSeek-V4-Flash": {
+          "enabled": true,
+          "priority": 80
+        },
+        "DeepSeek-V4-Flash-Vision-Exp": {
           "enabled": false,
           "priority": 0
         },
         "DeepSeek-V4.1-Flash": {
-          "enabled": false,
-          "priority": 0
+          "enabled": true,
+          "priority": 90
         },
         "GLM-5.3-Flash": {
           "enabled": false,
@@ -817,6 +768,10 @@
           "priority": 0
         },
         "Qwen3.8-27B": {
+          "enabled": false,
+          "priority": 0
+        },
+        "Qwen3.8-Flash-Next": {
           "enabled": false,
           "priority": 0
         },
@@ -919,110 +874,23 @@
         }
       }
     },
-    "linaliapi": {
+    "justwoker": {
       "enabled": false,
       "models": {
-        "claude-haiku-4.5": {
+        "claude-opus-4-8": {
+          "enabled": false,
+          "priority": 0
+        }
+      }
+    },
+    "local-deepseek": {
+      "enabled": false,
+      "models": {
+        "deepseek-chat": {
           "enabled": false,
           "priority": 0
         },
-        "claude-haiku-5.5": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-opus-4.6": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-opus-4.7": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-opus-4.8": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-opus-5": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-opus-5.5": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-sonnet-4.6": {
-          "enabled": false,
-          "priority": 0
-        },
-        "claude-sonnet-5.5": {
-          "enabled": false,
-          "priority": 0
-        },
-        "deepseek-v4-flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "deepseek-v4.1-flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gemini-3.1-pro-preview": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gemini-3.5-flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gemini-4-argon": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gemini-4-carbon": {
-          "enabled": false,
-          "priority": 0
-        },
-        "glm-5.3": {
-          "enabled": false,
-          "priority": 0
-        },
-        "glm-5.3-flash": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-5.6-luna": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-5.6-sol": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-5.6-terra": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-6-astra": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-6-luna": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-6-sol": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-6.1-sol": {
-          "enabled": false,
-          "priority": 0
-        },
-        "gpt-6.2-astra": {
-          "enabled": false,
-          "priority": 0
-        },
-        "kimi-k3.1-pro": {
+        "deepseek-expert": {
           "enabled": false,
           "priority": 0
         }
@@ -1942,27 +1810,38 @@
         }
       }
     },
-    "newapi": {
-      "enabled": false,
-      "models": {
-        "free-code": {
-          "enabled": false,
-          "priority": 0
-        },
-        "free-general": {
-          "enabled": false,
-          "priority": 0
-        }
-      }
-    },
     "nvidia": {
-      "enabled": false,
+      "enabled": true,
       "models": {
         "bigcode/starcoder2-15b": {
           "enabled": false,
           "priority": 0
         },
+        "black-forest-labs/flux.1-dev": {
+          "enabled": false,
+          "priority": 0
+        },
+        "black-forest-labs/flux_1-kontext-dev": {
+          "enabled": false,
+          "priority": 0
+        },
+        "black-forest-labs/flux_1-schnell": {
+          "enabled": false,
+          "priority": 0
+        },
+        "black-forest-labs/flux_2-klein-4b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "deepseek-ai/deepseek-v4.1-flash": {
+          "enabled": false,
+          "priority": 0
+        },
         "fastino/gliner2-pii": {
+          "enabled": false,
+          "priority": 0
+        },
+        "google/diffusiongemma-26b-a4b-it": {
           "enabled": false,
           "priority": 0
         },
@@ -1978,11 +1857,35 @@
           "enabled": false,
           "priority": 0
         },
-        "meta/muse-glimmer-30b": {
+        "google/google-paligemma": {
           "enabled": false,
           "priority": 0
         },
+        "meta/llama-3.2-11b-vision-instruct": {
+          "enabled": false,
+          "priority": 0
+        },
+        "meta/llama-3.2-90b-vision-instruct": {
+          "enabled": false,
+          "priority": 0
+        },
+        "meta/llama-guard-4-12b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "meta/muse-glimmer-30b": {
+          "enabled": true,
+          "priority": 60
+        },
         "minimaxai/minimax-m3.1-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mistralai/magistral-small-2506": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mistralai/mistral-7b-instruct-v0.3": {
           "enabled": false,
           "priority": 0
         },
@@ -1990,7 +1893,23 @@
           "enabled": false,
           "priority": 0
         },
+        "mistralai/mistral-medium-3-instruct": {
+          "enabled": false,
+          "priority": 0
+        },
+        "moonshotai/kimi-k2.6": {
+          "enabled": false,
+          "priority": 0
+        },
+        "moonshotai/kimi-k3": {
+          "enabled": false,
+          "priority": 0
+        },
         "moonshotai/kimi-k3.1-pro": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/active-speaker-detection": {
           "enabled": false,
           "priority": 0
         },
@@ -1998,7 +1917,15 @@
           "enabled": false,
           "priority": 0
         },
+        "nvidia/bevformer": {
+          "enabled": false,
+          "priority": 0
+        },
         "nvidia/cosmos-reason2-8b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/cosmos-transfer2_5-2b": {
           "enabled": false,
           "priority": 0
         },
@@ -2014,7 +1941,15 @@
           "enabled": false,
           "priority": 0
         },
+        "nvidia/llama-3.1-nemotron-70b-instruct": {
+          "enabled": false,
+          "priority": 0
+        },
         "nvidia/llama-3.1-nemotron-safety-guard-8b-v3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/llama-3.1-nemotron-ultra-253b-v1": {
           "enabled": false,
           "priority": 0
         },
@@ -2023,6 +1958,18 @@
           "priority": 0
         },
         "nvidia/llama-3.2-nv-embedqa-1b-v1": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/llama-nemotron-embed-vl-1b-v2": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/llama-nemotron-rerank-vl-1b-v2": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/magpie-tts-zeroshot": {
           "enabled": false,
           "priority": 0
         },
@@ -2035,8 +1982,8 @@
           "priority": 0
         },
         "nvidia/nemotron-3-ultra-550b-a55b": {
-          "enabled": false,
-          "priority": 0
+          "enabled": true,
+          "priority": 95
         },
         "nvidia/nemotron-3.5-bolt-e4b": {
           "enabled": false,
@@ -2059,6 +2006,10 @@
           "priority": 0
         },
         "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "enabled": true,
+          "priority": 100
+        },
+        "nvidia/nemotron-voicechat": {
           "enabled": false,
           "priority": 0
         },
@@ -2070,11 +2021,59 @@
           "enabled": false,
           "priority": 0
         },
+        "nvidia/rerank-qa-mistral-4b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/riva-translate-4b-instruct-v1.1": {
+          "enabled": false,
+          "priority": 0
+        },
         "nvidia/riva-translate-4b-instruct-v2": {
           "enabled": false,
           "priority": 0
         },
+        "nvidia/sparsedrive": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/streampetr": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/studiovoice": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/synthetic-video-detector": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/usdcode": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/usdvalidate": {
+          "enabled": false,
+          "priority": 0
+        },
+        "openai/gpt-oss-20b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "openai/whisper-large-v3": {
+          "enabled": false,
+          "priority": 0
+        },
         "poolside/laguna-xs-2.1": {
+          "enabled": true,
+          "priority": 50
+        },
+        "qwen/qwen-image": {
+          "enabled": false,
+          "priority": 0
+        },
+        "qwen/qwen-image-edit": {
           "enabled": false,
           "priority": 0
         },
@@ -2086,9 +2085,179 @@
           "enabled": false,
           "priority": 0
         },
+        "z-ai/glm-5.3": {
+          "enabled": false,
+          "priority": 0
+        },
         "z-ai/glm-5.3-flash": {
           "enabled": false,
           "priority": 0
+        }
+      }
+    },
+    "opencode-go": {
+      "enabled": true,
+      "models": {
+        "beam-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "cat-jam-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "claude-haiku-5-5": {
+          "enabled": false,
+          "priority": 0
+        },
+        "deepseek-v4-pro": {
+          "enabled": true,
+          "priority": 70
+        },
+        "deepseek-v4.1-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "gemini-4-argon": {
+          "enabled": false,
+          "priority": 0
+        },
+        "gemini-4-argon-contributor": {
+          "enabled": false,
+          "priority": 0
+        },
+        "glm-5.2": {
+          "enabled": false,
+          "priority": 0
+        },
+        "glm-5.3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "glm-5.3-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "gpt-5.6-luna": {
+          "enabled": false,
+          "priority": 0
+        },
+        "gpt-6-luna": {
+          "enabled": false,
+          "priority": 0
+        },
+        "grok-4.7": {
+          "enabled": false,
+          "priority": 0
+        },
+        "hy3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "hy4-preview": {
+          "enabled": false,
+          "priority": 0
+        },
+        "iceman-contributor-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "jev-1.13": {
+          "enabled": false,
+          "priority": 0
+        },
+        "jev-1.13-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "kimi-k2.7-code": {
+          "enabled": false,
+          "priority": 0
+        },
+        "kimi-k3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "kimi-k3.1-pro": {
+          "enabled": false,
+          "priority": 0
+        },
+        "longcat-2.0": {
+          "enabled": false,
+          "priority": 0
+        },
+        "longcat-2.5-preview-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mimo-v2.5": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mimo-v2.5-pro": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mimo-v2.6-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "mimo-v2.6-pro": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax-m2.7": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax-m3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax-m3.1-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax-m3.1-flash-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "muse-spark-1.2-contributor": {
+          "enabled": false,
+          "priority": 0
+        },
+        "muse-spark-1.3-contributor": {
+          "enabled": false,
+          "priority": 0
+        },
+        "qwen3.7-plus": {
+          "enabled": false,
+          "priority": 0
+        },
+        "qwen3.8-flash": {
+          "enabled": false,
+          "priority": 0
+        },
+        "qwen3.8-max": {
+          "enabled": false,
+          "priority": 0
+        },
+        "space-bunny": {
+          "enabled": false,
+          "priority": 0
+        },
+        "step-5-preview": {
+          "enabled": false,
+          "priority": 0
+        },
+        "step-5-preview-free": {
+          "enabled": false,
+          "priority": 0
+        },
+        "deepseek-v4.1-flash-free": {
+          "enabled": true,
+          "priority": 85,
+          "note": "имя подтверждено живым каталогом 07.12 10:54Z (сейчас в каталоге не листится — лимит/квота); проверить пробой"
         }
       }
     },
@@ -4213,11 +4382,19 @@
           "enabled": false,
           "priority": 0
         },
+        "alibaba/qwen-3-235b": {
+          "enabled": false,
+          "priority": 0
+        },
         "alibaba/qwen-3-30b": {
           "enabled": false,
           "priority": 0
         },
         "alibaba/qwen-3-32b": {
+          "enabled": false,
+          "priority": 0
+        },
+        "alibaba/qwen3-coder": {
           "enabled": false,
           "priority": 0
         },
@@ -4246,6 +4423,10 @@
           "priority": 0
         },
         "alibaba/qwen3-next-80b-a3b-instruct": {
+          "enabled": false,
+          "priority": 0
+        },
+        "alibaba/qwen3-next-80b-a3b-thinking": {
           "enabled": false,
           "priority": 0
         },
@@ -4577,6 +4758,14 @@
           "enabled": false,
           "priority": 0
         },
+        "bytedance/seed-1.6": {
+          "enabled": false,
+          "priority": 0
+        },
+        "bytedance/seed-1.8": {
+          "enabled": false,
+          "priority": 0
+        },
         "bytedance/seed-2.1-turbo": {
           "enabled": false,
           "priority": 0
@@ -4606,6 +4795,10 @@
           "priority": 0
         },
         "bytedance/seedance-v1.0-pro-fast": {
+          "enabled": false,
+          "priority": 0
+        },
+        "bytedance/seedance-v1.5-pro": {
           "enabled": false,
           "priority": 0
         },
@@ -4857,6 +5050,10 @@
           "enabled": false,
           "priority": 0
         },
+        "google/gemini-3.1-flash-image-preview": {
+          "enabled": false,
+          "priority": 0
+        },
         "google/gemini-3.1-flash-lite": {
           "enabled": false,
           "priority": 0
@@ -4985,6 +5182,14 @@
           "enabled": false,
           "priority": 0
         },
+        "google/veo-3.0-fast-generate-001": {
+          "enabled": false,
+          "priority": 0
+        },
+        "google/veo-3.0-generate-001": {
+          "enabled": false,
+          "priority": 0
+        },
         "google/veo-3.1-fast-generate-001": {
           "enabled": false,
           "priority": 0
@@ -5013,7 +5218,19 @@
           "enabled": false,
           "priority": 0
         },
+        "inception/mercury-2": {
+          "enabled": false,
+          "priority": 0
+        },
+        "inception/mercury-2.5": {
+          "enabled": false,
+          "priority": 0
+        },
         "inception/mercury-3": {
+          "enabled": false,
+          "priority": 0
+        },
+        "inception/mercury-coder-small": {
           "enabled": false,
           "priority": 0
         },
@@ -5229,7 +5446,15 @@
           "enabled": false,
           "priority": 0
         },
+        "minimax/minimax-m2": {
+          "enabled": false,
+          "priority": 0
+        },
         "minimax/minimax-m2.1": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax/minimax-m2.1-lightning": {
           "enabled": false,
           "priority": 0
         },
@@ -5237,7 +5462,15 @@
           "enabled": false,
           "priority": 0
         },
+        "minimax/minimax-m2.5-highspeed": {
+          "enabled": false,
+          "priority": 0
+        },
         "minimax/minimax-m2.7": {
+          "enabled": false,
+          "priority": 0
+        },
+        "minimax/minimax-m2.7-highspeed": {
           "enabled": false,
           "priority": 0
         },
@@ -5366,6 +5599,10 @@
           "priority": 0
         },
         "nace-ai/drex-v2.0": {
+          "enabled": false,
+          "priority": 0
+        },
+        "nvidia/nemotron-3-nano-30b-a3b": {
           "enabled": false,
           "priority": 0
         },
@@ -5885,6 +6122,10 @@
           "enabled": false,
           "priority": 0
         },
+        "poolside/laguna-s-2.1": {
+          "enabled": false,
+          "priority": 0
+        },
         "quiverai/arrow-2": {
           "enabled": false,
           "priority": 0
@@ -6029,6 +6270,10 @@
           "enabled": false,
           "priority": 0
         },
+        "spacexai/grok-build-0.1": {
+          "enabled": false,
+          "priority": 0
+        },
         "spacexai/grok-imagine-image": {
           "enabled": false,
           "priority": 0
@@ -6058,6 +6303,10 @@
           "priority": 0
         },
         "spacexai/grok-voice-3.0": {
+          "enabled": false,
+          "priority": 0
+        },
+        "spacexai/grok-voice-think-fast-2.0": {
           "enabled": false,
           "priority": 0
         },

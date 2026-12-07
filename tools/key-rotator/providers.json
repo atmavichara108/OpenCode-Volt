@@ -239,7 +239,8 @@
       ],
       "priority": 70,
       "source": "01-Reference/provider-cards/linaliapi.md",
-      "notes": "Ключ только в auth.json (.env пустой)"
+      "notes": "Слово владельца 07.12: «linaliapi нужно удалить и забыть». Не используется, из пула скрыт.",
+      "skip": "retired_owner_20261207"
     },
     "mistral": {
       "display_name": "Mistral La Plateforme",
@@ -778,7 +779,7 @@
       ],
       "priority": 90,
       "source": "живой каталог 2026-11-14",
-      "notes": "стенд родной amd-radeon (CN); ключ может совпадать по семейству (= amd-radeon: один ключ, один счётчик; см. shared_key_group)",
+      "notes": "Дубль: endpoint совпадает с amd-radeon (developer.amd.com.cn/radeon/api/v1), в auth.json есть только amd-radeon, models_detail нет. Скрыт из пула (факт 07.12).",
       "quota": {
         "kind": "daily_quota",
         "registered_at": "2026-11-19",
@@ -788,7 +789,8 @@
         "shared_account_group": "amd-radeon"
       },
       "shared_key_group": "amd-radeon",
-      "shared_key_note": "Тот же ключ и endpoint, что у amd-radeon; одно имя счёта — не два независимых провайдера."
+      "shared_key_note": "Тот же ключ и endpoint, что у amd-radeon; одно имя счёта — не два независимых провайдера.",
+      "skip": "duplicate_of_amd-radeon"
     },
     "newapi": {
       "display_name": "NewAPI (локальный шлюз)",
@@ -804,7 +806,8 @@
       ],
       "priority": 95,
       "source": "живой каталог 2026-11-14",
-      "notes": "free-code/free-general/free-vision"
+      "notes": "Песочница по слову владельца 02.12 (вариант A): newapi выведен из флота агентов, из пула скрыт. Р-Д-047/048 (запрет как проверяющей) в силе.",
+      "skip": "sandbox_owner_20261202"
     },
     "local-deepseek": {
       "display_name": "Local DeepSeek",
