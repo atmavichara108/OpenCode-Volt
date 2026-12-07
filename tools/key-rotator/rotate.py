@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """rotate — Iter-1: failover-ротация моделей агентов (probe → выбор → apply → notify).
 
+ВЫВЕДЕН ИЗ РАБОТЫ (07.12.2026, слово владельца 02.12 «вариант A», спека
+docs/specs/rotator-v2-routing-core.md §8/§12): ротацию решает плагин
+rotator-router.ts по control-plane/routing/{routing.yaml,pool.json,admission.json}.
+Журнал switch-journal.jsonl — единственный писатель плагин. Этот файл оставлен
+для истории и ручных разборов; запись в журнал требует ROTATOR_LEGACY=1.
+Не запускается ни таймером, ни cron (проверено 07.12).
+
 Поведение:
   по умолчанию читает последний health-log (быстро, без сети);
   --probe перед выбором прогоняет свежий read-only probe (Iter-0).
@@ -26,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -180,6 +188,13 @@ def choose_candidate(current_provider: str | None, role: str,
 # --- применение ------------------------------------------------------------
 
 def append_switch_event(rec: dict, path: Path = SWITCH_JOURNAL) -> bool:
+    # Один писатель журнала — плагин rotator-router (спека §5.6, Ц6).
+    # Ручной запуск допускается только с явным ROTATOR_LEGACY=1.
+    if os.environ.get("ROTATOR_LEGACY") != "1":
+        print("[rotate] legacy: журнал пишет только плагин ротатора; "
+              "запись пропущена (ROTATOR_LEGACY=1 — осознанное исключение)",
+              file=sys.stderr)
+        return False
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with open(path, "a", encoding="utf-8") as fh:
