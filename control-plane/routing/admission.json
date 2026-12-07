@@ -3,7 +3,10 @@
     "schema": "key-rotator/admission/1",
     "note": "Допуск моделей к роутингу. admitted = бенч-PASS + живая проба; pending = в пуле владельца, но без допуска (не используется); blocked = отозван (фабрикация/провал). Вердикты пишут probe.py/watch.py (волт); читает плагин роутера.",
     "updated": "2026-12-07",
-    "key": ["provider", "model"],
+    "key": [
+      "provider",
+      "model"
+    ],
     "rules": {
       "bench_pass_required": true,
       "live_probe_required": true,
@@ -17,7 +20,12 @@
       "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
       "status": "admitted",
       "basis": "bench",
-      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 1.0, "fast": 1.0 },
+      "bench": {
+        "tools": 1.0,
+        "build": 1.0,
+        "reasoning": 1.0,
+        "fast": 1.0
+      },
       "checked": "2026-12-03",
       "source": "01-Reference/model-benchmarks/"
     },
@@ -26,7 +34,12 @@
       "model": "nvidia/nemotron-3-ultra-550b-a55b",
       "status": "admitted",
       "basis": "bench",
-      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "bench": {
+        "tools": 1.0,
+        "build": 1.0,
+        "reasoning": 0.75,
+        "fast": 1.0
+      },
       "checked": "2026-12-03",
       "source": "01-Reference/model-benchmarks/"
     },
@@ -35,7 +48,12 @@
       "model": "meta/muse-glimmer-30b",
       "status": "admitted",
       "basis": "bench",
-      "bench": { "tools": 1.0, "build": 0.8, "reasoning": "TRUNCATED", "fast": 1.0 },
+      "bench": {
+        "tools": 1.0,
+        "build": 0.8,
+        "reasoning": "TRUNCATED",
+        "fast": 1.0
+      },
       "checked": "2026-12-03",
       "source": "01-Reference/model-benchmarks/"
     },
@@ -44,7 +62,12 @@
       "model": "poolside/laguna-xs-2.1",
       "status": "admitted",
       "basis": "bench+live_acceptance",
-      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "bench": {
+        "tools": 1.0,
+        "build": 1.0,
+        "reasoning": 0.75,
+        "fast": 1.0
+      },
       "checked": "2026-12-03",
       "source": "Р-Д-048 (живая приёмка UI-ветки), 01-Reference/model-benchmarks/"
     },
@@ -53,7 +76,11 @@
       "model": "DeepSeek-V4.1-Flash",
       "status": "admitted",
       "basis": "bench",
-      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75 },
+      "bench": {
+        "tools": 1.0,
+        "build": 1.0,
+        "reasoning": 0.75
+      },
       "checked": "2026-12-03",
       "source": "01-Reference/model-benchmarks/"
     },
@@ -62,25 +89,39 @@
       "model": "DeepSeek-V4-Flash",
       "status": "admitted",
       "basis": "bench",
-      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "bench": {
+        "tools": 1.0,
+        "build": 1.0,
+        "reasoning": 0.75,
+        "fast": 1.0
+      },
       "checked": "2026-12-03",
       "source": "01-Reference/model-benchmarks/"
     },
     {
-      "provider": "opencode-go",
+      "provider": "opencode",
       "model": "deepseek-v4.1-flash-free",
       "status": "pending",
       "basis": "none",
-      "reason": "нет бенч-отчёта (free-пул был исчерпан, Р-Д-050); допуск — после пробы этапа 4",
+      "reason": "бесплатная Zen-модель; бенч-отчёта нет — допуск после пробы этапа 4",
       "checked": null,
-      "source": "слово владельца 07.12 (две последние DeepSeek; бесплатная — в Zen)"
+      "source": "слово владельца 07.12"
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "status": "pending",
+      "basis": "none",
+      "reason": "платная подписка владельца ($0.15/$0.60 за 1M); бенч-отчёта нет — допуск после пробы этапа 4",
+      "checked": null,
+      "source": "слово владельца 07.12"
     },
     {
       "provider": "opencode-go",
       "model": "deepseek-v4-pro",
       "status": "pending",
       "basis": "none",
-      "reason": "нет бенч-отчёта; платная подписка владельца — бережное использование, допуск после пробы этапа 4",
+      "reason": "платная ($0.66/$1.98 за 1M); бережное использование — после выбора владельца и пробы",
       "checked": null,
       "source": "слово владельца 07.12"
     }

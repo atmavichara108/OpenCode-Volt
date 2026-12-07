@@ -609,8 +609,8 @@
       ],
       "priority": 0,
       "source": "opencode runtime",
-      "skip": "managed",
-      "notes": "Управляется самим opencode; авторизация внутри приложения"
+      "skip": false,
+      "notes": "Zen-провайдер (подписка владельца): здесь бесплатная deepseek-v4.1-flash-free. Слово владельца 07.12."
     },
     "nvidia": {
       "display_name": "NVIDIA integrate.api",

@@ -2266,11 +2266,6 @@
         "step-5-preview-free": {
           "enabled": false,
           "priority": 0
-        },
-        "deepseek-v4.1-flash-free": {
-          "enabled": true,
-          "priority": 85,
-          "note": "имя подтверждено живым каталогом 07.12 10:54Z (сейчас в каталоге не листится — лимит/квота); проверить пробой"
         }
       }
     },
@@ -6591,6 +6586,16 @@
         "glm-5.3-flashx-legal": {
           "enabled": false,
           "priority": 0
+        }
+      }
+    },
+    "opencode": {
+      "enabled": true,
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "enabled": true,
+          "priority": 85,
+          "note": "Zen: бесплатная модель (слово владельца 07.12); листинг живой пробы 07.12 10:54Z"
         }
       }
     }
