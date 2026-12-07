@@ -46,15 +46,15 @@ candidates:
   general:
     - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
   code:
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 10 }
-    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 40 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 30 }
   build:
-    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 30 }
   reason:
     - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
@@ -63,12 +63,12 @@ candidates:
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   vision:
     - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
-    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 20 }
+    # DeepSeek-V4.1-Flash (vision по models_detail) — после пробы: сейчас tools-only в бенче
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,          priority: 10 }
   review:
     # Р-109: reviewer не на модели автора и на другом провайдере, чем verifier (nvidia).
-    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
 
 classifier:
   enabled: true

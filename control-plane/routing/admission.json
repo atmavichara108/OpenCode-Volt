@@ -74,15 +74,17 @@
     {
       "provider": "amd-radeon",
       "model": "DeepSeek-V4.1-Flash",
-      "status": "admitted",
-      "basis": "bench",
+      "status": "partial",
+      "basis": "bench_partial",
       "bench": {
         "tools": 1.0,
-        "build": 1.0,
-        "reasoning": 0.75
+        "build": "НЕ ИЗМЕРЯЛСЯ",
+        "reasoning": "НЕ ИЗМЕРЯЛСЯ",
+        "fast": "НЕ ИЗМЕРЯЛСЯ"
       },
-      "checked": "2026-12-03",
-      "source": "01-Reference/model-benchmarks/"
+      "checked": "2026-11-07",
+      "source": "01-Reference/model-benchmarks/amd-radeon__DeepSeek-V4.1-Flash.json + matrix.md (только tools)",
+      "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4"
     },
     {
       "provider": "amd-radeon",
@@ -95,8 +97,8 @@
         "reasoning": 0.75,
         "fast": 1.0
       },
-      "checked": "2026-12-03",
-      "source": "01-Reference/model-benchmarks/"
+      "checked": "2026-11-07",
+      "source": "01-Reference/model-benchmarks/amd-radeon__DeepSeek-V4-Flash.json + matrix.md (tools+build+reasoning+fast)"
     },
     {
       "provider": "opencode",
