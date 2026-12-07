@@ -165,6 +165,8 @@ classifier:
 
 Не берутся: весь free-пул `opencode-go` (бенч ERROR, квота исчерпана по Р-Д-050), `vercel/deepseek-v4-flash`, `nvidia/google/gemma-3-4b-it`, `amd-radeon/Qwen3.8-Flash-Next` (ERROR во всех гейтах), любые модели без бенч-отчёта.
 
+**Факт 07.12 (слово владельца — ручной выбор пула):** состав кандидатов в `routing.yaml` ограничен включённым в `pool.json`. Включены: `nvidia` (4 модели), `amd-radeon` (2), `opencode-go` (2 DeepSeek, статус `pending` до пробы этапа 4). Выключены словом владельца: `openrouter` (маленькая квота, пополнения нет), `mistral` и `vercel` (квоты уточняются), `zai` (проверить бесплатную модель), пять неопознанных прокси (исследование — кафедра вендоров). `linaliapi` — retired, `amd` — дубль `amd-radeon`, `newapi` — песочница; все три скрыты из пула. Reviewer по Р-109 перенесён на `amd-radeon/DeepSeek-V4.1-Flash` (провайдер ≠ nvidia), пока openrouter выключен.
+
 ## 5. Алгоритм выбора (детерминированный)
 
 1. **Роль** — из `agent_roles` (таблица), иначе `default.role`.
