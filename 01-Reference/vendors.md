@@ -38,7 +38,7 @@ related:
 |---|---|---|---|---|---|---|
 | **NVIDIA** | Developer Program member since 09/26; аккаунт Atmavichara108 (msivyhin@gmail.com), профиль Industry HPC/Scientific Computing, организация re-search.wiki | NIM/Nemotron (build.nvidia.com), NGC/blueprints (NeMo, Dynamo, NIM), Inception, DLI, nemotron-3.5-content-safety, NIM API (integrate.api.nvidia.com) | до 40 RPM на большинство моделей (Build/NIM API, лимиты вместо кредитов); «1000 кредитов» — [проверить]; рост — Credit & Rate-Limit Increase Request; заявка Inception — ready (Q-001.1) | письма домена re-search.wiki (mail-hub); исходящий rudra108@re-search.wiki; адресат 10-23 — nvidia-inception@; линия Maya | warm — письмо-знакомство отправлено 10-23, ответ [проверить]; заявка Inception готовится | 2026-11-01 |
 | **Genmail** | msivyhin@gmail.com (аккаунт владельца, платная подписка) | облачный почтовый исполнитель рутины | по подписке — [проверить: тариф/лимиты] | папк-шина: Genmail→папки→mbsync→mail-hub (Р-067 узел 1 / Р-068-А) | active-кандидат (scope назначает Maya) | 2026-11-01 |
-| **AMD Radeon Cloud** | консоль Radeon Cloud, ключ API вида `rc-…` (значение ключа в репозиторий не пишется) | Token Factory (OpenAI-совместимый API), модель-сервис на своём инстансе, AMD Developer Cloud, Instinct Evaluation Program | Token Factory: 30 RPM на ключ / 120 RPM на IP / 8 конкурентных запросов на ключ; дневная квота в pts, сброс 00:00 UTC+8; HTTP 429 при превышении | документация Radeon Cloud (amd-aim.github.io/radeon-cloud-docs); поддержка программ AMD — [проверить] | кандидат для new-api шлюза; не подключались | 2026-11-26 |
+| **AMD Radeon Cloud** | консоль Radeon Cloud, ключ API вида `rc-…` (значение ключа в репозиторий не пишется) | Token Factory (OpenAI-совместимый API), модель-сервис на своём инстансе, AMD Developer Cloud, Instinct Evaluation Program | Token Factory: 30 RPM на ключ / 120 RPM на IP / 8 конкурентных запросов на ключ; шлюз — 20 RPM на аккаунт (окно 60 с); дневная квота в pts, сброс 00:00 UTC+8 (16:00 UTC); наша учётка — 1 pt/сутки; HTTP 429 при превышении | документация Radeon Cloud (amd-aim.github.io/radeon-cloud-docs); поддержка программ AMD — [проверить] | кандидат для new-api шлюза; не подключались | 2026-11-26, уточнено 07.12.2026 |
 
 > Остальные вендоры (GitHub и др.) — по стратегическому слову владельца, пока не заполняем. AMD Radeon Cloud и блок альтернативных вендоров заполнены по явному запросу владельца 2026-11-26 (разделы ниже, T-195/T-196).
 
@@ -117,15 +117,17 @@ related:
 ### 1. Контакт
 - Платформа **AMD Radeon Cloud** (amd.com); документация pública — `amd-aim.github.io/radeon-cloud-docs`. **Token Factory доступен только на Китайском сайте** (базовый URL `https://developer.amd.com.cn/radeon/api/v1`). Источник: `radeon-cloud-docs/api/overview/`, `radeon-cloud-docs/api/authentication/`; проверено 26.11.2026.
 - Аккаунт AMD; API-ключ Token Factory вида `rc-…` (48 hex-символов) — **значение ключа в репозиторий не пишется**. Источник: `radeon-cloud-docs/api/authentication/`; проверено 26.11.2026.
+- Каноническое имя провайдера в контуре Ротатора — **amd-radeon**; `amd` — алиас-дубль того же endpoint и того же ключа, общий один счётчик; в пул-UI `amd` — пустая запись (все модели выключены), рабочий — `amd-radeon`. Источник: `tools/key-rotator/providers.json`, `control-plane/routing/pool.json`; проверено 07.12.2026.
 
 ### 2. Продукты (релевантные нам)
 - **Token Factory** — хостинг моделей на Radeon GPU через OpenAI-совместимый API (базовый URL `https://developer.amd.com.cn/radeon/api/v1`); ключ `rc-…` передаётся в заголовке `Authorization: Bearer` или `x-api-key`; также поддерживается конверт Anthropic на `/v1/messages`. Не требует запуска инстанса и не расходует кредиты; перечень моделей определяется платформой. Источник: `radeon-cloud-docs` (guides/token-factory, api/overview, api/authentication); проверено 26.11.2026.
+- **Каталог моделей (динамический):** состав определяется платформой и может меняться без анонса. На дату проверки в пуле видны Clef, Gemma-4-31B-IT, MiniCPM-V-4.7 (в бенчах нет); Qwen3.8-Flash-Next ушёл с провайдера (404). Источник: `radeon-cloud-docs` (introduction, guides/token-factory, api/rate-limits, api/usage); `developer.amd.com.cn/radeon/tokenfactory` (SPA-оболочка); проверено 07.12.2026.
 - **Модель-сервис на своём инстансе** — собственный ключ вида `sk-…` на карточке инстанса; перед инстансом нет шлюза с лимитами (ограничивает только сам инстанс: очередь vLLM, GPU). Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
 - **AMD Developer Cloud, Instinct Evaluation Program, Radeon Test Drive, AI & HPC Cluster** — программы облачного доступа AMD (в т.ч. Instinct MI300X/MI325X, Radeon рабочие станции). Источник: `amd.com/en/developer/resources/cloud-access.html`; проверено 26.11.2026.
 
 ### 3. Квоты/лимиты (Token Factory)
 - **Платформенное поступление (на API-ключ):** 30 RPM, 8 конкурентных запросов; **на IP-адрес:** 120 RPM (где edge передаёт доверенный адрес клиента). Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
-- **Шлюз (на аккаунт):** 20 RPM на аккаунт (скользящее окно 60 с); **дневная квота в pts** (Token Factory points), сброс 00:00 UTC+8 (время Пекина); пример из документации: лимит дня $10, использовано $1.8412 — это пример из справки, **не наша учётка**; [$10 против отчёта $1 — **[проверить: фактическая дневная квота нашей учётки не опубликована]**]. Источник: `radeon-cloud-docs/api/rate-limits/`, `radeon-cloud-docs/api/usage/`; проверено 26.11.2026.
+- **Шлюз (на аккаунт):** 20 RPM на аккаунт (скользящее окно 60 с); **дневная квота в pts** (Token Factory points), сброс 00:00 UTC+8 / 16:00 UTC; наша учётка — **1 pt/сутки** (факт 19.11, providers.json); поля API с суффиксом `_usd` (`daily_cost_limit_usd`, `daily_cost_remaining_usd` и др.) несут **pts, не доллары**; чтение расхода — `GET /v1/usage` и заголовки `X-RateLimit-Limit-User-Daily-USD` и др. в каждом ответе. Пример из справки (лимит дня $10, использовано $1.8412) — **не наша учётка**; [$10 против отчёта $1 — **[проверить: фактическая дневная квота нашей учётки не опубликована]**]. Источник: `radeon-cloud-docs/api/rate-limits/`, `radeon-cloud-docs/api/usage/`; проверено 26.11.2026, уточнено 07.12.2026.
 - **При превышении — HTTP 429** с заголовком `Retry-After`; коды браузера/шлюза: `token_rate_limit_exceeded`, `ip_rate_limit_exceeded`, `token_concurrency_rate_limit_exceeded` и др. Источник: `radeon-cloud-docs/api/rate-limits/`; проверено 26.11.2026.
 - **Кредиты на инстансы (AMD Developer Cloud):** 1 кредит ≈ 1 GPU-час — **[проверить: соотношение кредит/GPU-час в актуальных правилах AMD Developer Cloud]**; пример из документации: 25 бесплатных часов ≈ $50 на MI300X, срок 10 дней, требуется платёжная карта. Источник: `amd.com/en/developer/resources/cloud-access.html`; проверено 26.11.2026.
 
@@ -136,7 +138,7 @@ related:
 
 ### 5. Канал связи и статус
 - **Канал связи** — публичная документация и порталы программ AMD; электронная почта поддержки программ — **[проверить]**.
-- **Статус** — кандидат для new-api шлюза (Token Factory — OpenAI-совместимый); не подключались, реальных вызовов не было.
+- **Статус** — кандидат для new-api шлюза (Token Factory — OpenAI-совместимый); не подключались, реальных вызовов не было. Источник: официальная документация Radeon Cloud (amd-aim.github.io/radeon-cloud-docs); проверено 07.12.2026.
 
 ## Альтернативные вендоры (оценка для new-api шлюза)
 
@@ -198,3 +200,6 @@ related:
 | `developer.amd.com/ai-developer-program/` | AMD AI Developer Program: бесплатно, $100 кредитов |
 | `amd.com/en/developer/resources/cloud-access.html` | Cloud evaluation programs, 25 часов ≈ $50, Instinct Evaluation Program |
 | `amd.com/en/products/accelerators/instinct/eval-request.html` | Instinct Evaluation Program (стартапы, ISV, ответ за 2 недели) |
+| `amd-aim.github.io/radeon-cloud-docs/guides/token-factory/` | Token Factory: бесплатный, цены в pts за 1M токенов, дневной кап в pts |
+| `amd-aim.github.io/radeon-cloud-docs/api/usage/` | GET /v1/usage: daily_cost_limit_usd, daily_cost_remaining_usd (pts, а не доллары) |
+| `developer.amd.com.cn/radeon/tokenfactory` | Token Factory SPA-оболочка, только китайский сайт |
