@@ -2124,12 +2124,12 @@
           "priority": 0
         },
         "deepseek-v4-pro": {
-          "enabled": true,
-          "priority": 70
-        },
-        "deepseek-v4.1-flash": {
           "enabled": false,
           "priority": 0
+        },
+        "deepseek-v4.1-flash": {
+          "enabled": true,
+          "priority": 70
         },
         "gemini-4-argon": {
           "enabled": false,
