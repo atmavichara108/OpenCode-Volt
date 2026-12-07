@@ -48,9 +48,10 @@ candidates:
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
   code:
-    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 10 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 30 }
+    # первым — модель, на которой стоят пины (полный бенч 1.0/1.0/1.0/1.0, Р-Д-086)
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
+    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
   build:
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
     - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
