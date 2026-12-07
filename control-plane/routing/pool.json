@@ -2,7 +2,20 @@
   "meta": {
     "schema": "key-rotator/pool/1",
     "note": "Ручной выбор владельца: enabled/disabled + порядок приоритета. Писатель — tools/key-rotator/pool-ui.py. Выключенное ротатор не использует.",
-    "word": "кликабельный список с чекбоксами вкл/откл + порядок (владелец, 07.12.2026)"
+    "word": "кликабельный список с чекбоксами вкл/откл + порядок (владелец, 07.12.2026)",
+    "quotas": {
+      "amd-radeon": {
+        "daily_cap_pts": 1.0,
+        "remaining_pts": 0.7648,
+        "used_pts": 0.2352,
+        "reset_at": "2026-12-08T16:00:00Z",
+        "reset_tz": "Asia/Shanghai",
+        "rpm_limit": 20,
+        "checked": "2026-12-07",
+        "source": "GET /v1/usage живой пробой (ключ не печатался)",
+        "note": "1 pt/day; ~7M токенов DeepSeek-V4-Flash по 0.14 pts/1M; 99 запросов/9.07M токенов за 24ч стоили 0.3638 pts"
+      }
+    }
   },
   "updated": "2026-12-07T17:20:06Z",
   "providers": {

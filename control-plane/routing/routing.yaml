@@ -1,0 +1,85 @@
+# routing.yaml — SSOT маршрутизации ротатора v2 (спека: docs/specs/rotator-v2-routing-core.md)
+#
+# Читает: плагин rotator-router.ts (dotfiles-линия), probe/watch (волт).
+# Пишет: только Ротатор (волт). Секретов здесь нет — только идентификаторы провайдеров и моделей.
+#
+# Жёсткое правило: кандидат обязан быть (а) включён в control-plane/routing/pool.json
+# (ручной выбор владельца) и (б) допущен в control-plane/routing/admission.json.
+# Выключенное владельцем не используется, даже если модель бенч-PASS.
+
+version: 2
+updated: 2026-12-07
+owner_word: "07.12.2026 — владелец сам выбирает модели (pool.json, чекбоксы + порядок)"
+
+default:
+  role: general
+  class: general
+
+classes:
+  code:     { bench_gates: [tools, build],            timeout_ms: 60000 }
+  build:    { bench_gates: [tools, build],            timeout_ms: 60000 }
+  reason:   { bench_gates: [tools, reasoning],        timeout_ms: 90000 }
+  fast:     { bench_gates: [tools, fast],             timeout_ms: 20000 }
+  vision:   { bench_gates: [tools, build, reasoning], attachment: true }
+  verify:   { bench_gates: [tools, build, reasoning], strict_disk_check: true }
+  review:   { bench_gates: [tools, build, reasoning], strict_disk_check: true }
+
+agent_roles:
+  keymaster: general
+  foreman: code
+  verifier: verify
+  reviewer: review
+  tree-cop: code
+  apps-dev: code
+  emergency: code
+  engine-keeper: code
+  master-enginer: code
+  mechanic: code
+  reverse-craft: code
+  senior-dev: code
+  system-ops: code
+  # остальные агенты — general по умолчанию (default.role)
+
+# Порядок в списке = порядок failover (priority: меньше — раньше).
+# Состав ограничен пулом владельца (07.12): nvidia, amd-radeon, opencode-go.
+candidates:
+  general:
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
+    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 30 }
+  code:
+    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 20 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 40 }
+  build:
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 10 }
+    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+  reason:
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
+    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+  fast:
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,           priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
+  vision:
+    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 20 }
+  verify:
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,          priority: 10 }
+  review:
+    # Р-109: reviewer не на модели автора и на другом провайдере, чем verifier (nvidia).
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 10 }
+
+classifier:
+  enabled: true
+  # дешёвая модель пула владельца; не ответил — базовый класс роли (деградация без сбоя)
+  model: { provider: nvidia, model: meta/muse-glimmer-30b }
+  roles_requiring_classifier: [general, code]
+  timeout_ms: 8000
+
+# Кандидаты, которые НЕ используются до отдельного решения владельца (не удалять — вернуть при пополнении):
+#   openrouter/<...>:free  — слово владельца 07.12: маленькая квота, «лучше пока не использовать»
+#   vercel/*, mistral/*    — слово владельца 07.12: уточнить квоты прежде чем использовать
+#   zai/*                  — проверить, на какую модель дают бесплатную квоту
+#   opencode-go/deepseek-v4.1-flash-free, deepseek-v4-pro — в пуле есть, но в кандидаты попадут
+#                            после допуска (admission.json, статус pending → проба этапа 4)

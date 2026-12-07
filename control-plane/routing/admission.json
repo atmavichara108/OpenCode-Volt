@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "schema": "key-rotator/admission/1",
+    "note": "Допуск моделей к роутингу. admitted = бенч-PASS + живая проба; pending = в пуле владельца, но без допуска (не используется); blocked = отозван (фабрикация/провал). Вердикты пишут probe.py/watch.py (волт); читает плагин роутера.",
+    "updated": "2026-12-07",
+    "key": ["provider", "model"],
+    "rules": {
+      "bench_pass_required": true,
+      "live_probe_required": true,
+      "revoke_on_fabrication": true,
+      "refusal_is_not_fabrication": "03.12: отказ модели («не имею доступа к ФС») не равен выдумке — разные метки"
+    }
+  },
+  "models": [
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "status": "admitted",
+      "basis": "bench",
+      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 1.0, "fast": 1.0 },
+      "checked": "2026-12-03",
+      "source": "01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "status": "admitted",
+      "basis": "bench",
+      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "checked": "2026-12-03",
+      "source": "01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "nvidia",
+      "model": "meta/muse-glimmer-30b",
+      "status": "admitted",
+      "basis": "bench",
+      "bench": { "tools": 1.0, "build": 0.8, "reasoning": "TRUNCATED", "fast": 1.0 },
+      "checked": "2026-12-03",
+      "source": "01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "nvidia",
+      "model": "poolside/laguna-xs-2.1",
+      "status": "admitted",
+      "basis": "bench+live_acceptance",
+      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "checked": "2026-12-03",
+      "source": "Р-Д-048 (живая приёмка UI-ветки), 01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4.1-Flash",
+      "status": "admitted",
+      "basis": "bench",
+      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75 },
+      "checked": "2026-12-03",
+      "source": "01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4-Flash",
+      "status": "admitted",
+      "basis": "bench",
+      "bench": { "tools": 1.0, "build": 1.0, "reasoning": 0.75, "fast": 1.0 },
+      "checked": "2026-12-03",
+      "source": "01-Reference/model-benchmarks/"
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash-free",
+      "status": "pending",
+      "basis": "none",
+      "reason": "нет бенч-отчёта (free-пул был исчерпан, Р-Д-050); допуск — после пробы этапа 4",
+      "checked": null,
+      "source": "слово владельца 07.12 (две последние DeepSeek; бесплатная — в Zen)"
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4-pro",
+      "status": "pending",
+      "basis": "none",
+      "reason": "нет бенч-отчёта; платная подписка владельца — бережное использование, допуск после пробы этапа 4",
+      "checked": null,
+      "source": "слово владельца 07.12"
+    }
+  ],
+  "revoked": []
+}
