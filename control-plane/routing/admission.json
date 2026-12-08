@@ -46,7 +46,7 @@
     {
       "provider": "nvidia",
       "model": "meta/muse-glimmer-30b",
-      "status": "admitted",
+      "status": "absent",
       "basis": "bench",
       "bench": {
         "tools": 1.0,
@@ -54,8 +54,9 @@
         "reasoning": "TRUNCATED",
         "fast": 1.0
       },
-      "checked": "2026-12-03",
-      "source": "01-Reference/model-benchmarks/"
+      "checked": "2026-12-08",
+      "source": "кафедра вендоров: rmpp-muse-absent-1208; проверка /v1/models",
+      "reason": "в /v1/models nvidia 08.12 модель отсутствует (404); в статическом каталоге тоже нет"
     },
     {
       "provider": "nvidia",
