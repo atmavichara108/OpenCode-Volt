@@ -78,7 +78,12 @@
       "reason": "strict PASS нет (11/12, fail reasoning_hard, vision unsupported); допущена ТОЛЬКО для verify по Р-Д-048 (живая приёмка); в general/code/build/fast/reason не используется",
       "allowed_roles": [
         "verify"
-      ]
+      ],
+      "faithfulness": {
+        "status": "pending_recheck",
+        "reason": "1a F4 contaminated (ответ рассуждал о тесте); перепрогон F1-F5 новым grader'ом (изоляция 30703df, строгий F4 6a6b833)",
+        "checked": "2026-12-08"
+      }
     },
     {
       "provider": "amd-radeon",
@@ -134,6 +139,11 @@
         "fail": 0,
         "error": 0,
         "unsupported": 0
+      },
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1-F5, fabrication 0",
+        "checked": "2026-12-08"
       }
     },
     {
