@@ -123,7 +123,7 @@
       "model": "deepseek-v4.1-flash",
       "status": "admitted",
       "basis": "bench_v0.3",
-      "reason": "платная подписка владельца ($0.15/$0.60 за 1M); бенч-отчёта нет — допуск после пробы этапа 4",
+      "reason": "strict PASS 14/14 (партия 1a, k=2), faithfulness pass, fabrication 0; платная подписка владельца ($0.15/$0.60 за 1M) — бережливое использование",
       "checked": "2026-12-08",
       "source": "партия 1a, matrix.md + отчёт; faithfulness pass, fabrication 0",
       "bench": {
