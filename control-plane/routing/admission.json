@@ -126,6 +126,24 @@
       "reason": "платная ($0.66/$1.98 за 1M); бережное использование — после выбора владельца и пробы",
       "checked": null,
       "source": "слово владельца 07.12"
+    },
+    {
+      "provider": "local-deepseek",
+      "model": "deepseek-chat",
+      "status": "pending",
+      "basis": "none",
+      "reason": "нет улучшенного бенча — допуск после проверки усовершенствованными бенчами (этап улучшенных проб)",
+      "checked": null,
+      "source": "слово владельца 08.12 (восстановить local-deepseek)"
+    },
+    {
+      "provider": "local-deepseek",
+      "model": "deepseek-expert",
+      "status": "pending",
+      "basis": "none",
+      "reason": "нет улучшенного бенча — допуск после проверки усовершенствованными бенчами (этап улучшенных проб)",
+      "checked": null,
+      "source": "слово владельца 08.12 (восстановить local-deepseek)"
     }
   ],
   "revoked": []

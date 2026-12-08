@@ -897,17 +897,18 @@
       }
     },
     "local-deepseek": {
-      "enabled": false,
+      "enabled": true,
       "models": {
         "deepseek-chat": {
           "enabled": false,
-          "priority": 0
+          "priority": 50
         },
         "deepseek-expert": {
           "enabled": false,
-          "priority": 0
+          "priority": 40
         }
-      }
+      },
+      "note": "Восстановлен по слову владельца 08.12: «локаль дипсик нужно восстановить». Модели выключены по умолчанию — включите чекбоксами в пул-UI, когда будете готовы."
     },
     "mistral": {
       "enabled": false,
