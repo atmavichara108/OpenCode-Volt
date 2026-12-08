@@ -74,8 +74,11 @@ candidates:
 
 classifier:
   enabled: true
-  # дешёвая модель пула владельца; не ответил — базовый класс роли (деградация без сбоя)
-  model: { provider: nvidia, model: meta/muse-glimmer-30b }
+  # Служебный классификатор tier (не роутинг-модель, не в пуле): nano/omni/reasoning,
+  # бесплатная квота nvidia. Живая проба 08.12: ответ «code» за секунды. cost 0.
+  # Не ответил/таймаут — tier из пункта или базовый класс роли (деградация без сбоя).
+  # Резерв: local-deepseek/deepseek-chat (локальный bridge) — после логина владельца.
+  model: { provider: nvidia, model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning }
   roles_requiring_classifier: [general, code]
   timeout_ms: 8000
 

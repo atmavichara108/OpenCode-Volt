@@ -203,6 +203,17 @@
       "reason": "в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет)",
       "checked": "2026-12-08",
       "source": "прямой GET /v1/models amd-radeon"
+    },
+    {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+      "status": "admitted",
+      "basis": "live_probe",
+      "allowed_roles": [
+        "classifier"
+      ],
+      "reason": "служебный классификатор tier: nano/omni/reasoning; живая проба 08.12 — ответ «code», cost 0",
+      "checked": "2026-12-08"
     }
   ],
   "revoked": []
