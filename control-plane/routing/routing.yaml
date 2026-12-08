@@ -43,33 +43,40 @@ agent_roles:
 # Порядок в списке = порядок failover (priority: меньше — раньше).
 # Состав ограничен пулом владельца (07.12): nvidia, amd-radeon, opencode-go.
 candidates:
+  # Состав — ТОЛЬКО admitted (admission.json) + enabled (pool.json, выбор владельца 08.12).
+  # Приоритеты — из выбора владельца (выше = раньше). Nemotron владельцем не выбран и здесь отсутствует.
   general:
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
-    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,                  priority: 60 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
   code:
-    # первым — модель, на которой стоят пины (полный бенч 1.0/1.0/1.0/1.0, Р-Д-086)
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
-    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,                  priority: 60 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
   build:
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
-    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,                  priority: 60 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
   reason:
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
-    - { provider: nvidia,       model: nvidia/nemotron-3-ultra-550b-a55b,      priority: 20 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
   fast:
-    - { provider: nvidia,       model: meta/muse-glimmer-30b,           priority: 10 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,                  priority: 60 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
   vision:
-    - { provider: nvidia,       model: nvidia/nemotron-3.5-super-vl-120b-a12b, priority: 10 }
-    # DeepSeek-V4.1-Flash (vision по models_detail) — после пробы: сейчас tools-only в бенче
+    - { provider: nvidia,       model: meta/muse-glimmer-30b,                  priority: 60 }
   verify:
-    - { provider: nvidia,       model: poolside/laguna-xs-2.1,          priority: 10 }
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 50 }
   review:
-    # Р-109: reviewer не на модели автора и на другом провайдере, чем verifier (nvidia).
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 16 }
+
+  # Pending (выбраны владельцем, но ещё без admitted-бенча) — активируются после отчётов v0.3:
+  #   opencode/deepseek-v4.1-flash-free, opencode-go/deepseek-v4.1-flash, opencode-go/gpt-6-luna,
+  #   opencode/*-free (23), amd-radeon/Hy4-flash, MiMo-V2.6-Flash, Qwen4-35B-A3B, d3,
+  #   nvidia/deepseek-ai/deepseek-v4.1-flash, minimaxai/minimax-m3.1-flash, moonshotai/kimi-k3,
+  #   moonshotai/kimi-k3.1-pro, stepfun-ai/step-5-preview, z-ai/glm-5.3, z-ai/glm-5.3-flash,
+  #   zai/glm-5.3-flash, local-deepseek/deepseek-chat, deepseek-expert
 
 classifier:
   enabled: true
