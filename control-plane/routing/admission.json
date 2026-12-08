@@ -130,8 +130,8 @@
         "review"
       ],
       "faithfulness": {
-        "status": "incomplete",
-        "reason": "F2 таймаут (не вина модели), fabrication 0",
+        "status": "pending_recheck",
+        "reason": "F2 таймаут (транспорт, не вина модели); fabrication 0; перепрогон только F2",
         "checked": "2026-12-08"
       },
       "reason": "partial; допущен ТОЛЬКО для review — нужен провайдер ≠ verifier (nvidia) и модель ≠ автор (go flash); в остальные классы не ставится"
