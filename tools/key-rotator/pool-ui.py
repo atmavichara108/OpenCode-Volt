@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import threading
 import webbrowser
@@ -32,6 +33,7 @@ POOL_PATH = VAULT_ROOT / "control-plane" / "routing" / "pool.json"
 CATALOG_PATH = VAULT_ROOT / "control-plane" / "live-model-catalog.json"
 STATIC_CATALOG_PATH = VAULT_ROOT / "control-plane" / "model-catalog.json"
 HEALTH_PATH = VAULT_ROOT / "control-plane" / "telemetry" / "provider-health.jsonl"
+INCIDENTS_PATH = VAULT_ROOT / "control-plane" / "telemetry" / "provider-incidents.jsonl"
 GATEWAY_DB = VAULT_ROOT / ".local-share" / "newapi" / "one-api.db"
 
 _LOCK = threading.Lock()
@@ -172,6 +174,67 @@ def health_snapshot() -> dict:
 
 # ---------------------------------------------------------------- данные UI
 
+def model_auto_off() -> dict[tuple[str, str], dict]:
+    """Нерабочие модели: absent/blocked по admission, инцидентам и model-level health.
+    Возвращает {(provider, model): {"reason": str, "at": str}}."""
+    out: dict[tuple[str, str], dict] = {}
+    # admission.json: absent / blocked
+    try:
+        adm = json.loads((VAULT_ROOT / "control-plane" / "routing" / "admission.json").read_text(encoding="utf-8"))
+        for m in adm.get("models") or []:
+            st = (m or {}).get("status")
+            if st in ("absent", "blocked"):
+                out[(m.get("provider"), m.get("model"))] = {
+                    "reason": f"{st}: {(m.get('reason') or '')[:120]}",
+                    "at": str(m.get("checked") or ""),
+                }
+    except Exception:
+        pass
+    # provider-incidents.jsonl: model-level blocked
+    try:
+        with INCIDENTS_PATH.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except Exception:
+                    continue
+                pid, mid = row.get("provider"), row.get("model")
+                if not pid or not mid:
+                    continue
+                st = str(row.get("status") or row.get("severity") or "").lower()
+                if st in ("blocked", "absent", "fabrication"):
+                    out[(pid, mid)] = {
+                        "reason": f"{st}: {(row.get('reason') or row.get('note') or '')[:120]}",
+                        "at": str(row.get("ts") or row.get("date") or ""),
+                    }
+    except Exception:
+        pass
+    # provider-health.jsonl: model_absent:/model_error:/model_blocked:
+    try:
+        with HEALTH_PATH.open(encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except Exception:
+                    continue
+                for w in row.get("warnings") or []:
+                    m = re.match(r"model_(absent|error|blocked):([^:]+):(.+)$", str(w))
+                    if m:
+                        out[(m.group(2), m.group(3))] = {
+                            "reason": f"{m.group(1)}: {w}",
+                            "at": str(row.get("ts") or ""),
+                        }
+    except Exception:
+        pass
+    return out
+
+
 def build_data() -> dict:
     catalog = load_catalog() or {}
     pool = load_pool()
@@ -187,25 +250,58 @@ def build_data() -> dict:
         mstate = pstate.get("models") or {}
         h = health.get(pid) or {}
         models_out = []
+        auto = model_auto_off()
+        changed = False
         for mid in names:
             st = mstate.get(mid) or {}
+            reason = auto.get((pid, mid))
+            if reason:
+                override = str(st.get("manual_override_at") or "")
+                fact_at = str(reason.get("at") or "")
+                # ручное включение сильнее автоотключения, пока не пришёл новый факт
+                if override and (not fact_at or override >= fact_at):
+                    pass
+                else:
+                    if st.get("enabled") or not st.get("auto_disabled"):
+                        st["enabled"] = False
+                        st["auto_disabled"] = reason
+                        mstate[mid] = st
+                        changed = True
             models_out.append({
                 "id": mid,
                 "enabled": bool(st.get("enabled", False)),
                 "priority": int(st.get("priority", 0) or 0),
+                "auto_disabled": st.get("auto_disabled") if not st.get("enabled") else None,
             })
         # модели, которые есть только в пуле (каталог их сейчас не листит) — не теряем выбор
         known = set(names)
         for mid, st in sorted(mstate.items()):
             if mid in known:
                 continue
+            st = st or {}
+            reason = auto.get((pid, mid))
+            if reason:
+                override = str(st.get("manual_override_at") or "")
+                fact_at = str(reason.get("at") or "")
+                if not (override and (not fact_at or override >= fact_at)):
+                    if st.get("enabled") or not st.get("auto_disabled"):
+                        st["enabled"] = False
+                        st["auto_disabled"] = reason
+                        mstate[mid] = st
+                        changed = True
             models_out.append({
                 "id": mid,
-                "enabled": bool((st or {}).get("enabled", False)),
-                "priority": int((st or {}).get("priority", 0) or 0),
+                "enabled": bool(st.get("enabled", False)),
+                "priority": int(st.get("priority", 0) or 0),
+                "auto_disabled": st.get("auto_disabled") if not st.get("enabled") else None,
             })
         # порядок: приоритет по убыванию, потом имя
         models_out.sort(key=lambda m: (-m["priority"], m["id"]))
+        if changed:
+            try:
+                save_pool(pool)
+            except Exception:
+                pass
         providers_out.append({
             "id": pid,
             "enabled": bool(pstate.get("enabled", False)),
@@ -279,6 +375,11 @@ class Handler(BaseHTTPRequestHandler):
                     ms = st["models"].setdefault(mid, {"enabled": False, "priority": 0})
                     if "enabled" in mch:
                         ms["enabled"] = bool(mch["enabled"])
+                        if ms["enabled"]:
+                            ms["manual_override_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                            ms["auto_disabled"] = None
+                        else:
+                            ms.pop("auto_disabled", None)
                     if "priority" in mch:
                         try:
                             ms["priority"] = int(mch["priority"])
@@ -320,6 +421,7 @@ PAGE = """<!doctype html>
  .btn:hover{background:#2c3a4c}
  #models h2{font-size:14px;margin:4px 0 10px;color:#c9d4de}
  .hint{font-size:11px;color:#66737f;margin:6px 0 14px}
+ .auto{color:#e05252;font-size:11px;max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
 <header>
  <h1>Пул моделей — ручной выбор</h1>
@@ -359,6 +461,7 @@ function render(){
    +'<input type="checkbox" '+(m.enabled?'checked':'')+' onchange="toggleModel('+j+',this.checked)">'
    +'<span class="mid">'+esc(m.id)+'</span><span style="flex:1"></span>'
    +'<span class="meta">приоритет '+m.priority+'</span>'
+   +(m.auto_disabled?'<span class="auto" title="'+esc(m.auto_disabled.reason||'')+'">⛔ '+esc((m.auto_disabled.reason||'').slice(0,60))+'</span>':'')
    +'<button class="btn" onclick="move('+j+',-1)">▲</button><button class="btn" onclick="move('+j+',1)">▼</button>';
   list.appendChild(d);});
  box.appendChild(list);
@@ -372,6 +475,7 @@ function move(j,dir){const p=DATA.providers[SEL];const models=p.models;const k=j
  ordered.forEach(m=>{payload.models.push({id:m.id,priority:m.enabled?prio--:0});});
  update({providers:[payload]});}
 reload();
+setInterval(reload, 30000); // автообновление списка
 </script></body></html>"""
 
 
