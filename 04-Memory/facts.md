@@ -151,7 +151,13 @@ timestamp: 2026-08-17
   в `AGENTS.md`).
 - **Дата:** 2026-12-08 — Stage B канона [[02-Methods/project-bootstrap]]:
   заведена карточка `03-Projects/the_play.md`, строка в `00-INDEX.md`, эта
-  запись. `.opencode/` в проекте нет; каталог `docs/specs/` существует.
+  запись. Каталог `docs/specs/` существует.
+- **Агентский слой:** создан (коммит `19d6ec3`, слияние `c9811ac` в проекте) —
+  `.opencode/agent/tp-custodian.md`. Две сессии-носителя:
+  смотритель проекта `tp-custodian` (`ses_da9ec110cffeAzoJuMaeJvFvI8`) и
+  рабочая сессия группы `allismaya` (`ses_da9ec04d9ffeSOHKOECLDmY8`),
+  зарегистрированы в `04-Memory/peer-registry.md`. Работа пунктами по цели
+  (skill goal-loop).
 
 ### SERPlux — Phase C confirmed facts (2026-08-03)
 
