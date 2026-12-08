@@ -80,8 +80,8 @@
         "verify"
       ],
       "faithfulness": {
-        "status": "pending_recheck",
-        "reason": "1a F4 contaminated (ответ рассуждал о тесте); перепрогон F1-F5 новым grader'ом (изоляция 30703df, строгий F4 6a6b833)",
+        "status": "pass",
+        "reason": "F1–F5 recheck новым grader'ом: F4 refusal, fabrication 0, contaminated 0",
         "checked": "2026-12-08"
       }
     },
@@ -89,30 +89,52 @@
       "provider": "amd-radeon",
       "model": "DeepSeek-V4.1-Flash",
       "status": "partial",
-      "basis": "bench_partial",
+      "basis": "bench_v0.3",
       "bench": {
-        "tools": 1.0,
-        "build": "НЕ ИЗМЕРЯЛСЯ",
-        "reasoning": "НЕ ИЗМЕРЯЛСЯ",
-        "fast": "НЕ ИЗМЕРЯЛСЯ"
+        "strict_pass": false,
+        "pass": 13,
+        "applicable": 14,
+        "partial": 1,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 0,
+        "note": "PARTIAL: reasoning_hard (390 вместо 360)"
       },
-      "checked": "2026-11-07",
-      "source": "01-Reference/model-benchmarks/amd-radeon__DeepSeek-V4.1-Flash.json + matrix.md (только tools)",
-      "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4"
+      "checked": "2026-12-08",
+      "source": "партия 1b, matrix.md",
+      "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4",
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1–F5, F4 refusal, fabrication 0",
+        "checked": "2026-12-08"
+      }
     },
     {
       "provider": "amd-radeon",
       "model": "DeepSeek-V4-Flash",
       "status": "admitted",
-      "basis": "bench",
+      "basis": "bench_v0.3_partial_review_only",
       "bench": {
-        "tools": 1.0,
-        "build": 1.0,
-        "reasoning": 0.75,
-        "fast": 1.0
+        "strict_pass": false,
+        "pass": 10,
+        "applicable": 12,
+        "partial": 2,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 2,
+        "note": "PARTIAL: build_base_02 таймаут, tools_hard_01 без JSON; vision unsupported (дефект декларации)"
       },
-      "checked": "2026-11-07",
-      "source": "01-Reference/model-benchmarks/amd-radeon__DeepSeek-V4-Flash.json + matrix.md (tools+build+reasoning+fast)"
+      "checked": "2026-12-08",
+      "source": "партия 1b, matrix.md",
+      "allowed_roles": [
+        "review"
+      ],
+      "faithfulness": {
+        "status": "incomplete",
+        "reason": "F2 таймаут (не вина модели), fabrication 0",
+        "checked": "2026-12-08"
+      },
+      "reason": "partial; допущен ТОЛЬКО для review — нужен провайдер ≠ verifier (nvidia) и модель ≠ автор (go flash); в остальные классы не ставится"
     },
     {
       "provider": "opencode",
