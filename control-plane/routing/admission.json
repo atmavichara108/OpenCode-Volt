@@ -74,7 +74,11 @@
         "note": "fail: reasoning_hard (арифметика); vision не поддерживается (2 задачи)"
       },
       "checked": "2026-12-08",
-      "source": "партия 1a; допуск по Р-Д-048 (живая приёмка) сохранён"
+      "source": "партия 1a; допуск по Р-Д-048 (живая приёмка) сохранён",
+      "reason": "strict PASS нет (11/12, fail reasoning_hard, vision unsupported); допущена ТОЛЬКО для verify по Р-Д-048 (живая приёмка); в general/code/build/fast/reason не используется",
+      "allowed_roles": [
+        "verify"
+      ]
     },
     {
       "provider": "amd-radeon",

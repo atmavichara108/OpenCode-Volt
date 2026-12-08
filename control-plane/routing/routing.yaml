@@ -44,27 +44,23 @@ agent_roles:
 # Состав ограничен пулом владельца (07.12): nvidia, amd-radeon, opencode-go.
 candidates:
   # Состав — ТОЛЬКО admitted + enabled. priority: меньше = раньше.
-  # 08.12 партия 1a: opencode-go/deepseek-v4.1-flash — strict PASS 14/14 → первый кандидат.
+  # 1a: opencode-go/deepseek-v4.1-flash — strict PASS 14/14 → первый.
+  # laguna — только verify (Р-Д-048); в общих классах не используется (strict PASS нет).
   general:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   code:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   build:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   reason:
-    # laguna провалила reasoning_hard (1 fail) — в reason не ставим
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   fast:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 20 }
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 20 }
   vision:
     # admitted vision-модели в пуле нет (muse absent, Vision-Exp absent); плагин оставляет пин.
   verify:
@@ -72,11 +68,11 @@ candidates:
   review:
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
 
-  # Pending (выбраны владельцем, без admitted-бенча): opencode/deepseek-v4.1-flash-free (лимит провайдера),
-  #   opencode-go/deepseek-v4-pro, opencode/*-free, local-deepseek/*, amd-radeon/Hy4-flash, MiMo-V2.6-Flash,
-  #   Qwen4-35B-A3B, d3, nvidia/deepseek-ai/deepseek-v4.1-flash, minimaxai/minimax-m3.1-flash,
-  #   moonshotai/kimi-k3, moonshotai/kimi-k3.1-pro, stepfun-ai/step-5-preview, z-ai/glm-5.3,
-  #   z-ai/glm-5.3-flash, zai/glm-5.3-flash
+  # Pending (выбраны владельцем, без admitted-бенча): opencode/deepseek-v4.1-flash-free (лимит),
+  #   opencode-go/deepseek-v4-pro, opencode/*-free, local-deepseek/*, amd-radeon/Hy4-flash,
+  #   MiMo-V2.6-Flash, Qwen4-35B-A3B, d3, nvidia/deepseek-ai/deepseek-v4.1-flash,
+  #   minimaxai/minimax-m3.1-flash, moonshotai/kimi-k3, moonshotai/kimi-k3.1-pro,
+  #   stepfun-ai/step-5-preview, z-ai/glm-5.3, z-ai/glm-5.3-flash, zai/glm-5.3-flash
 
 classifier:
   enabled: true
