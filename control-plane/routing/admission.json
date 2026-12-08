@@ -145,6 +145,15 @@
       "reason": "нет улучшенного бенча — допуск после проверки усовершенствованными бенчами (этап улучшенных проб)",
       "checked": null,
       "source": "слово владельца 08.12 (восстановить local-deepseek)"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4-Flash-Vision-Exp",
+      "status": "absent",
+      "basis": "none",
+      "reason": "в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет)",
+      "checked": "2026-12-08",
+      "source": "прямой GET /v1/models amd-radeon"
     }
   ],
   "revoked": []
