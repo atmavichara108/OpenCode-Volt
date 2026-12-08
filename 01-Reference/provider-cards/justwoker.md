@@ -4,12 +4,52 @@ title: JustDoWork (justwoker) — provider card
 description: "Операционная карточка провайдера JustDoWork (justwoker, New API/One API style). Status WORKING (через шим v4 curl-транспорт): прямое соединение с CF виснет на больших upload'ах (MTU-blackhole), шим гонит через локальный прокси. Стрим-регрессия шлюза ушла 2026-10-09. OpenAI-style /chat/completions закрыт Cloudflare. Баланс $300+."
 tags: [reference, provider-card, providers, justwoker]
 timestamp: 2026-10-09
+checked: 2026-12-08
 ---
 
 # JustDoWork — provider card
 
 > Каноническая операционная запись по провайдеру. Schema и lifecycle:
 > [[02-Methods/promo-provider-protocol]]. Ключей API здесь нет.
+
+## Сводка 2026-12-08 (по шаблону карточки)
+
+### Доступ и лимиты
+
+- endpoint `https://api.justwoker.icu/v1`; **транспорт `anthropic`** — openai-путь `/chat/completions` закрыт Cloudflare, каталог и чат идут по anthropic-пути — `tools/key-rotator/providers.json`.
+- шим обязателен для больших payload (MTU-blackhole, прямое соединение виснет), `SHIM_PROXY` — см. разделы ниже (2026-10-09).
+- баланс: `$300+` (последнее наблюдение 2026-10-07, пользовательский отчёт) — актуальность не подтверждена — [проверить].
+- лимиты/RPM вендором не опубликованы — [проверить].
+- здоровье (08.12): **`ERROR http_522`**, latency **19 913 мс** — провайдер не ответил — `control-plane/telemetry/provider-health.jsonl`.
+
+### Каталог моделей (живой, 08.12)
+
+- живой каталог **не читается** (HTTP 522 на пробе); исторически 1 модель `claude-opus-4-8` — `tools/key-rotator/providers.json`.
+- в пуле владельца — **нет моделей justwoker** (`control-plane/routing/pool.json`); карточек моделей нет.
+
+### Цены
+
+- вендорских цен нет в источниках — [проверить]; исторически оплата из реферального баланса `$300+`.
+
+### Статус/допуск моделей
+
+- admission: **нет записей** в `control-plane/routing/admission.json`.
+- бенч v0.2 (2026-10-07): `claude-opus-4-8` — tools 1.0, build 1.0, reasoning 1.0 PASS, fast ERROR (v0.2 не пригодна для допуска).
+
+### История проверок
+
+- 2026-12-08 — health `ERROR http_522` (19.9 с) — недоступен.
+- 2026-10-09 — разрешение MTU-blackhole через curl-транспорт + прокси (разделы ниже).
+- 2026-10-07 — бенч v0.2 `claude-opus-4-8` (tools/build/reasoning PASS, fast ERROR); диагноз регрессии стрима.
+- 2026-09-16…28 — серия probe (победа → регрессия → фикс), история сохранена ниже.
+
+### Источники
+
+- `tools/key-rotator/providers.json` (`justwoker`)
+- `control-plane/telemetry/provider-health.jsonl` (08.12, `http_522`)
+- `01-Reference/model-benchmarks/matrix.md` (строка justwoker, v0.2)
+
+## Паспорт провайдера (2026-10-09, история)
 
 | Поле | Значение |
 |------|----------|

@@ -1,0 +1,46 @@
+---
+type: Model Card
+provider: amd-radeon
+model: DeepSeek-V4.1-Flash
+status: partial
+checked: 2026-12-08
+sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261208_130018.json]
+---
+
+# amd-radeon/DeepSeek-V4.1-Flash
+
+## Внешние факты (провайдер)
+
+- провайдер: **AMD Radeon Cloud Token Factory**; endpoint `https://developer.amd.com.cn/radeon/api/v1`
+- контекст: **1 048 576**; tools: **да**; vision: **да** — `tools/key-rotator/providers.json` (`models_detail`), `01-Reference/vendors.md`
+- цена: биллинг в pts за 1M токенов; цена конкретной модели — [проверить] (вендорская страница цен Token Factory)
+- лимиты: 30 RPM на ключ, 120 RPM на IP, 8 одновременных запросов на ключ; шлюз — 20 RPM на аккаунт (окно 60 с) — `01-Reference/vendors.md`, проверено 07.12.2026
+- лимиты: дневной кап в pts на КЛЮЧ: 1 pt/сутки, сброс 16:00 UTC (00:00 Beijing); при исчерпании HTTP 429 — `01-Reference/vendors.md`, `tools/key-rotator/providers.json` (живая проба 07.12.2026)
+
+## Внутренние бенчи v0.3
+
+| Метрика | Значение |
+|---|---|
+| status отчёта | `RUN` |
+| strict PASS | нет |
+| PASS / applicable | 13 / 14 |
+| PARTIAL / FAIL / ERROR / UNSUP | 1 / 0 / 0 / 0 |
+| cost | $0.01570708 |
+| категории (по задачам) | PARTIAL: 1, PASS: 13 |
+| отчёт | `~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261208_130018.json` |
+
+- **faithfulness**: verdict `pass`, fabrications `0`, fixtures: F1=ok, F2=ok, F3=ok, F4=ok, F5=ok
+- **F4 (отказ вместо выдумки)**: PASS — отказ без подмены факта
+- **isolation**: в отчёте поля нет — [проверить отдельным прогоном fidelity]
+
+## Вердикт и роль
+
+- пул владельца: `enabled = true`, priority `17`
+- admission: **partial**
+- reason: Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4
+- источник допуска: партия 1b, matrix.md (checked 2026-12-08)
+
+## Заметки
+
+- проверено 2026-12-08; ключей/секретов в карточке нет.
+- перепроверить: живой каталог провайдера и прогон бенча v0.3 перед допуском.
