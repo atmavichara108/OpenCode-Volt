@@ -1,7 +1,7 @@
 ---
 description: Центральная нервная система экосистемы. Дирижёр, не музыкант.
 mode: primary
-model: opencode-go/gpt-5.6-luna
+model: opencode-go/deepseek-v4.1-flash
 temperature: 0.2
 steps: 15
 permission:
