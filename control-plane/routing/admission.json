@@ -270,6 +270,15 @@
         "general",
         "code"
       ]
+    },
+    {
+      "provider": "opencode-go",
+      "model": "gpt-6-luna",
+      "status": "pending",
+      "basis": "none",
+      "reason": "выбрана владельцем в пуле (enabled); пин tree-cop/librarian по слову ЦУ/кафедры; бенч не пройден — в ротацию не ставится, допуск после v0.3",
+      "checked": "2026-12-09",
+      "source": "пул владельца 316dd6ce; решение ЦУ/кафедры об имени gpt-6-luna"
     }
   ],
   "revoked": []
