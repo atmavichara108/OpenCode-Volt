@@ -61,7 +61,27 @@ def edge(eid, frm, to, label=None):
 
 def load_data(source):
     data = json.loads(Path(source).read_text(encoding="utf-8"))
-    return data, data["skills"], data.get("dead_copies", [])
+    skills = data["skills"]
+    # Каталог живёт в двух редакциях: старая — dead_copies (копии с sha),
+    # новая — symlinked_copies (симлинки: путь + цель). Нормализуем к одному виду.
+    dead = []
+    for d in (data.get("dead_copies") or []):
+        dead.append({
+            "name": d.get("name") or Path(d.get("path", "?")).parent.name,
+            "path": d.get("path", "-"),
+            "sha256_12": d.get("sha256_12", "-"),
+            "kind": "мёртвая копия",
+        })
+    for d in (data.get("symlinked_copies") or []):
+        p = d.get("path", "-")
+        dead.append({
+            "name": Path(p).name or p,
+            "path": p,
+            "sha256_12": "-",
+            "kind": "симлинк на общий слой",
+            "target": d.get("target", "-"),
+        })
+    return data, skills, dead
 
 
 def load_usage(path):
@@ -107,10 +127,11 @@ def minimal_canvas(data, skills, dead):
                 {
                     "name": d["name"],
                     "layer": "dead",
-                    "description": d["path"],
+                    "description": d.get("target") or d["path"],
                     "path": d["path"],
                     "size": "-",
-                    "sha256_12": d["sha256_12"],
+                    "sha256_12": d.get("sha256_12", "-"),
+                    "kind": d.get("kind", "мёртвая копия"),
                 }
                 for d in dead
             ]
@@ -129,8 +150,7 @@ def minimal_canvas(data, skills, dead):
                 "**" + s["name"] + "**\n\n"
                 + "Слой: " + s["layer"] + "\n"
                 + "Статус: " + ("мёртвая копия" if layer == "dead" else "рабочий") + "\n"
-                + "Назначение: " + short(s.get("description", "-"), 96) + "\n"
-                + "Путь: " + s.get("path", "-") + "\n"
+                + "Назначение: " + short(s.get("description", "-"), 96) + "\n"                + "Путь: " + s.get("path", "-") + "\n"
                 + "sha/12: " + s.get("sha256_12", "-")
             )
             nodes.append(node(sid, text, 240 + col * 260, y + 80 + row * 170, 240, 150, LAYER_COLOR[layer]))
@@ -148,7 +168,8 @@ def full_canvas(data, skills, dead, usage, history, usage_evidence=""):
         "Источник: `docs/skills/catalog.json`\n"
         "Синтез каталога: " + data.get("generated", "не указан") + "\n"
         "Дата карты: 2026-12-09\n"
-        "Использование показано только если есть факты.",
+        "Использование: " + usage_evidence + "\n"
+        "Без факта — «нет факта», не выдумка.",
         0, -260, 480, 200, "6",
     ))
 
@@ -177,9 +198,9 @@ def full_canvas(data, skills, dead, usage, history, usage_evidence=""):
             utxt += "Сессий: " + str(len(u.get("agents", []))) + "\n"
             if u.get("last"):
                 utxt += "Последний: " + u["last"] + "\n"
-            utxt += "Evidence: " + (u.get("evidence") or usage_evidence or "usage-1209.csv (Spellmaster)")
+            utxt += "Источник: " + (u.get("evidence") or usage_evidence or "не указан")
         else:
-            utxt += "Вызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется."
+            utxt += "Вызовов: 0 по живой таблице\n\nНоль — это ноль вызовов инструмента; применение без вызова не логируется.\nИсточник: " + (usage_evidence or "не указан")
         uid = "u%d" % nid
         nodes.append(node(uid, utxt, x, y + 900, 340, 200, "6"))
         edges.append(edge("cu%d" % nid, sid, uid, "использование"))
@@ -198,8 +219,13 @@ def full_canvas(data, skills, dead, usage, history, usage_evidence=""):
 
     for j, d in enumerate(dead):
         did = "d%d" % j
-        text = "**мёртвая копия · " + d["name"] + "**\n\nПуть: " + d["path"] + "\nsha/12: " + d["sha256_12"]
-        nodes.append(node(did, text, 40 + (j % 5) * 360, y + 1420, 340, 160, "6"))
+        text = (
+            "**" + d.get("kind", "мёртвая копия") + " · " + d["name"] + "**\n\n"
+            + "Путь: " + d["path"] + "\n"
+            + ("Цель: " + d["target"] + "\n" if d.get("target") else "")
+            + "sha/12: " + d["sha256_12"]
+        )
+        nodes.append(node(did, text, 40 + (j % 5) * 360, y + 1420 + (j // 5) * 170, 340, 160, "6"))
 
     known = {s["name"] for s in skills}
     extras = [name for name in usage if name not in known]
@@ -213,7 +239,7 @@ def full_canvas(data, skills, dead, usage, history, usage_evidence=""):
                 "**" + name + "**\n\n"
                 + "Слой: внешний, каталогом не управляется\n"
                 + "Вызовов: " + str(u.get("calls", "-")) + "\n"
-                + "Evidence: " + (u.get("evidence") or usage_evidence or "usage-1209.csv (Spellmaster)")
+                + "Источник: " + (u.get("evidence") or usage_evidence or "не указан")
             )
             nodes.append(node(did, text, 40 + (j % 5) * 360, y + 1720, 340, 220, "4"))
             edges.append(edge("xe%d" % j, gid, did, "внешний"))
@@ -226,6 +252,7 @@ def main():
     ap.add_argument("--source", default=str(DEFAULT_SOURCE))
     ap.add_argument("--out-dir", default=str(DECK_DIR))
     ap.add_argument("--usage", default=str(DEFAULT_USAGE))
+    ap.add_argument("--usage-label", default="живая таблица session_part (V2), 26.11–09.12")
     ap.add_argument("--history", default="")
     args = ap.parse_args()
 
@@ -239,7 +266,7 @@ def main():
         encoding="utf-8",
     )
     (out / "skills-rhizome.canvas").write_text(
-        json.dumps(full_canvas(data, skills, dead, usage, history, "docs/skills/usage-1209.csv (Spellmaster)"), ensure_ascii=False, indent=2) + "\n",
+        json.dumps(full_canvas(data, skills, dead, usage, history, args.usage_label), ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print("skills:", len(skills), "dead:", len(dead))
