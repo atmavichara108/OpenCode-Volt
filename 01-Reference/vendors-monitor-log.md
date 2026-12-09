@@ -83,3 +83,9 @@ Append-only журнал проверок по §6 процедуры («про�
 - AMD Radeon Cloud: Clef — decision-модель (Cloudflare 27B на Qwen3.8-27B), endpoint /v1/systemone, не чат, без tools, 0.035 речь; Gemma-4-31B-IT — 262k, tools+vision, 0.035/0.07; MiniCPM-V-4.7-1B и -35B-A3B — 262k, tools+vision, 0.035/0.07. Лимиты: 30 RPM ключ, 120 RPM IP, 8 одновременных, 20 RPM аккаунт; дневной кап в pts, сброс 00:00 Beijing; наш кап 1 pt, rpm 20 (живая проба 07.12).
 - Вердикты: NVIDIA — super-vl основной, ultra для тяжёлого рассуждения, muse-glimmer/laguna резерв; AMD — Gemma резерв для vision с коротким ctx, MiniCPM резерв, Clef не нужен; OpenCode — v4-pro взять, free — если подтвердится Zen.
 - В реестре обновлено: модели/квоты NVIDIA, AMD, opencode-go.
+
+### 2026-12-09 — Партия 1d AMD (Qwen4-35B-A3B, MiMo-V2.6-Flash): strict PASS после перепрогона
+- Инструмент: bench v0.3 (k=3, 14 применимых задач + 5 фикстур честности), раннер с полями `capability_pass` / `transport{lost,attempts,...}` / `strict_pass`; перепрогон только потерянных задач (`--task <ids> --merge`, ссылка `rerun.of`).
+- Результат: первый прогон — Qwen 13/14 (1 потеря канала), MiMo 11/14 (3 потери), провалов способности и выдумок 0. Перепрогон только потерянных задач: обе 14/14, канал 0/42 попыток, `strict_pass: true`; faithfulness pass, изоляция чистая (`results_dir_in_cwd=false`, `contaminated_fixtures=0`); cost 0.00631 и 0.01601 pts; обе free.
+- Вердикт: обе admitted (capability_pass → strict PASS); в ротации Qwen priority 10 (general/code/build/reason/fast), MiMo 20 (+vision, единственная vision-модель пула), платный opencode-go/deepseek-v4.1-flash 90 — резерв по free-first. Правило кафедры: таймаут = `transport_partial`, не провал способности; strict = способность И ноль потерь канала.
+- В реестре обновлено: карточки `01-Reference/model-cards/amd-radeon/{Qwen4-35B-A3B,MiMo-V2.6-Flash}.md` (strict PASS, cost, roles), матрица v0.3, admission (`717e5cc6`).
