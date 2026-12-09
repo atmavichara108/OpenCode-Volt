@@ -1,0 +1,1130 @@
+{
+  "nodes": [
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "## Ризома скиллов — полный вариант\n\nИсточник: `docs/skills/catalog.json`\nСинтез каталога: 2026-12-09T14:37\nДата карты: 2026-12-09\nИспользование показано только если есть факты.",
+      "x": 0,
+      "y": -260,
+      "width": 480,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "c1",
+      "type": "text",
+      "text": "**goal-loop**\n\nСлой: global\nСтатус: рабочий\nНазначение: Работа пунктами по цели — обязательный протокол для любой задачи от трёх шагов, длинной работы, общей работы нескольких сессий и продолжения после па...\nПуть: ~/.config/opencode/skills/goal-loop/SKILL.md\nРазмер: 4730 / sha/12: c91339332c44",
+      "x": 40,
+      "y": 70,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u1",
+      "type": "text",
+      "text": "**goal-loop — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 40,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h1",
+      "type": "text",
+      "text": "**goal-loop — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 40,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c2",
+      "type": "text",
+      "text": "**tsu-comms**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №2 «Коммуникация/отладка» — мандат ведомству, калибровка адресов, диагностика канала peer-comms. Использовать при «поставь задачу ведом...\nПуть: ~/.config/opencode/skills/tsu-comms/SKILL.md\nРазмер: 1799 / sha/12: 74ce17e295d4",
+      "x": 400,
+      "y": 70,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u2",
+      "type": "text",
+      "text": "**tsu-comms — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 400,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h2",
+      "type": "text",
+      "text": "**tsu-comms — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 400,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c3",
+      "type": "text",
+      "text": "**tsu-coordination**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №5 «Координация сложносоставных действий 3+ ведомств» — мультиведомственные контуры: распределение ролей, параллельные постановки, стык...\nПуть: ~/.config/opencode/skills/tsu-coordination/SKILL.md\nРазмер: 1962 / sha/12: 1f2061e6e53a",
+      "x": 760,
+      "y": 70,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u3",
+      "type": "text",
+      "text": "**tsu-coordination — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 760,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h3",
+      "type": "text",
+      "text": "**tsu-coordination — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 760,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c4",
+      "type": "text",
+      "text": "**tsu-ministry**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №4 «Модернизация и создание ведомств» — калибровка ведомств/отделов/переездов по модели 6 шагов (repo-корень, конвенции, канал, память,...\nПуть: ~/.config/opencode/skills/tsu-ministry/SKILL.md\nРазмер: 1813 / sha/12: 84fb685c5f03",
+      "x": 1120,
+      "y": 70,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u4",
+      "type": "text",
+      "text": "**tsu-ministry — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1120,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h4",
+      "type": "text",
+      "text": "**tsu-ministry — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1120,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c5",
+      "type": "text",
+      "text": "**tsu-status**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №1 «Статус» — сводка живых линий Корабля: что работает, что ждёт слова владельца, блокеры, закрыто с evidence. Использовать при просьба...\nПуть: ~/.config/opencode/skills/tsu-status/SKILL.md\nРазмер: 838 / sha/12: e2a99da3321b",
+      "x": 1480,
+      "y": 70,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u5",
+      "type": "text",
+      "text": "**tsu-status — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1480,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h5",
+      "type": "text",
+      "text": "**tsu-status — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1480,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c6",
+      "type": "text",
+      "text": "**tsu-synthesis**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №3 «Сведение + реестр решений + конфликты» — канонизация слов владельца, ведение реестра решений, разрешение конфликтов канона и приёмк...\nПуть: ~/.config/opencode/skills/tsu-synthesis/SKILL.md\nРазмер: 2076 / sha/12: 8224e9084e03",
+      "x": 40,
+      "y": 330,
+      "width": 340,
+      "height": 230,
+      "color": "1"
+    },
+    {
+      "id": "u6",
+      "type": "text",
+      "text": "**tsu-synthesis — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 40,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h6",
+      "type": "text",
+      "text": "**tsu-synthesis — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 40,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c7",
+      "type": "text",
+      "text": "**code-over-doc**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Канон против факта (Р-121) — если документация (включая AGENTS.md и любой канон) противоречит существующему коду или факту на диске, следовать соглаш...\nПуть: .opencode/skills/code-over-doc/SKILL.md\nРазмер: 2488 / sha/12: b21691dd2462",
+      "x": 400,
+      "y": 330,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u7",
+      "type": "text",
+      "text": "**code-over-doc — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 400,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h7",
+      "type": "text",
+      "text": "**code-over-doc — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 400,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c8",
+      "type": "text",
+      "text": "**goal**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Автономное доведение задачи до результата через /goal в OpenCode 2.2.1+. Режим одной цели: objective (дословно) + criteria (проверяемые) + kill (оста...\nПуть: .opencode/skills/goal/SKILL.md\nРазмер: 5612 / sha/12: 652680485596",
+      "x": 760,
+      "y": 330,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u8",
+      "type": "text",
+      "text": "**goal — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 760,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h8",
+      "type": "text",
+      "text": "**goal — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 760,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c9",
+      "type": "text",
+      "text": "**letters-communication**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Письма-коммуникации Корабля — формат письма по Р-090, линт-гейт перед отправкой (lint_letter.py), доставка через ship-mail с адресацией по peer-regis...\nПуть: .opencode/skills/letters-communication/SKILL.md\nРазмер: 2614 / sha/12: f961eab8b733",
+      "x": 1120,
+      "y": 330,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u9",
+      "type": "text",
+      "text": "**letters-communication — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1120,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h9",
+      "type": "text",
+      "text": "**letters-communication — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1120,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c10",
+      "type": "text",
+      "text": "**parallel-coordination**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий Корабля — почта (ship-mail), ожидания (waits), сбой-захват (bugfix-capture), флеш-запись (persist). Один ход — одна т...\nПуть: .opencode/skills/parallel-coordination/SKILL.md\nРазмер: 4389 / sha/12: cbd4e4039909",
+      "x": 1480,
+      "y": 330,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u10",
+      "type": "text",
+      "text": "**parallel-coordination — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1480,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h10",
+      "type": "text",
+      "text": "**parallel-coordination — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1480,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c11",
+      "type": "text",
+      "text": "**parallel-sessions**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий — peer-registry адресация, tree-hygiene чужие правки через tree-cop, автоповещение о завершении, письма с продолжение...\nПуть: .opencode/skills/parallel-sessions/SKILL.md\nРазмер: 2106 / sha/12: d873ada12c55",
+      "x": 40,
+      "y": 590,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u11",
+      "type": "text",
+      "text": "**parallel-sessions — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 40,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h11",
+      "type": "text",
+      "text": "**parallel-sessions — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 40,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c12",
+      "type": "text",
+      "text": "**spec-driven-dev**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — спецификация → приёмка → вердиктор. Каждая реализация идёт от утверждённой спеки в docs/specs/ проекта; правка вне спеки запре...\nПуть: .opencode/skills/spec-driven-dev/SKILL.md\nРазмер: 4181 / sha/12: 542e7e126eb9",
+      "x": 400,
+      "y": 590,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u12",
+      "type": "text",
+      "text": "**spec-driven-dev — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 400,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h12",
+      "type": "text",
+      "text": "**spec-driven-dev — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 400,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c13",
+      "type": "text",
+      "text": "**spec-first**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — /spec канон, spec-home резолв, BLOCKED без fallback. Использовать при любой постановке/правке, требующей спеки, и при работе с...\nПуть: .opencode/skills/spec-first/SKILL.md\nРазмер: 1721 / sha/12: 0b8eac6bde7d",
+      "x": 760,
+      "y": 590,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u13",
+      "type": "text",
+      "text": "**spec-first — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 760,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h13",
+      "type": "text",
+      "text": "**spec-first — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 760,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c14",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Чистое рабочее дерево при параллельной работе в dotfiles — одна task-ветка = один сюжет, до смены ветки/контекста дерево чистое. Использовать при люб...\nПуть: .opencode/skills/tree-hygiene/SKILL.md\nРазмер: 2589 / sha/12: fe8b7ea098fd",
+      "x": 1120,
+      "y": 590,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u14",
+      "type": "text",
+      "text": "**tree-hygiene — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1120,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h14",
+      "type": "text",
+      "text": "**tree-hygiene — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1120,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c15",
+      "type": "text",
+      "text": "**waits-registry**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Реестр ожиданий Корабля — waits.py (add/done/list/overdue/ping), TTL, пинки, дедлайны, пришивка писем. Ни одно открытое ожидание не застаивается — пр...\nПуть: .opencode/skills/waits-registry/SKILL.md\nРазмер: 2749 / sha/12: 2f74012e7375",
+      "x": 1480,
+      "y": 590,
+      "width": 340,
+      "height": 230,
+      "color": "2"
+    },
+    {
+      "id": "u15",
+      "type": "text",
+      "text": "**waits-registry — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1480,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h15",
+      "type": "text",
+      "text": "**waits-registry — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1480,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c16",
+      "type": "text",
+      "text": "**capability-routing**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Scoped routing guidance for named capabilities.\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/capability-routing/SKILL.md\nРазмер: 3895 / sha/12: e20941915a81",
+      "x": 40,
+      "y": 850,
+      "width": 340,
+      "height": 230,
+      "color": "3"
+    },
+    {
+      "id": "u16",
+      "type": "text",
+      "text": "**capability-routing — использование**\n\nВызовов: 11\nСессий: 10\nПоследний: 2026-09-25 19:16:53\nEvidence: docs/skills/usage-1209.csv (Spellmaster)",
+      "x": 40,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h16",
+      "type": "text",
+      "text": "**capability-routing — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 40,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c17",
+      "type": "text",
+      "text": "**capture**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Извлечение постов из Telegram-группы @inbox_tools по теме и их классификация. Использовать когда пользователь просит \"достань посты\", \"вытащи из груп...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/capture/SKILL.md\nРазмер: 6834 / sha/12: fa6e30eb10d6",
+      "x": 400,
+      "y": 850,
+      "width": 340,
+      "height": 230,
+      "color": "3"
+    },
+    {
+      "id": "u17",
+      "type": "text",
+      "text": "**capture — использование**\n\nВызовов: 1\nСессий: 1\nПоследний: 2026-09-07 05:52:57\nEvidence: docs/skills/usage-1209.csv (Spellmaster)",
+      "x": 400,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h17",
+      "type": "text",
+      "text": "**capture — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 400,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c18",
+      "type": "text",
+      "text": "**decision-queue**\n\nСлой: vault\nСтатус: рабочий\nНазначение: \"Decision queue management: create, list, resolve dilemma cards. Use when permission blocked, UNROUTABLE, acceptance gate, or user asks \\\"/decisions\\...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/decision-queue/SKILL.md\nРазмер: 4289 / sha/12: 939c02cd2c87",
+      "x": 760,
+      "y": 850,
+      "width": 340,
+      "height": 230,
+      "color": "3"
+    },
+    {
+      "id": "u18",
+      "type": "text",
+      "text": "**decision-queue — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 760,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h18",
+      "type": "text",
+      "text": "**decision-queue — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 760,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c19",
+      "type": "text",
+      "text": "**spec-write-routing**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Use when the user asks to write or create an execution spec for a named project; route the file to that project's spec-home, never to Vault docs/spec...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/spec-write-routing/SKILL.md\nРазмер: 1201 / sha/12: 4cb51248d2ba",
+      "x": 1120,
+      "y": 850,
+      "width": 340,
+      "height": 230,
+      "color": "3"
+    },
+    {
+      "id": "u19",
+      "type": "text",
+      "text": "**spec-write-routing — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1120,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h19",
+      "type": "text",
+      "text": "**spec-write-routing — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1120,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c20",
+      "type": "text",
+      "text": "**bootstrap-assess**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Оценка reuse при заводе нового продукта — что переиспользуется из module-registry. Только анализ и предложение, без создания кода.\nПуть: ~/Projects/SSA/control/.opencode/skills/bootstrap-assess/SKILL.md\nРазмер: 551 / sha/12: 0f4f09c910e4",
+      "x": 1480,
+      "y": 850,
+      "width": 340,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "u20",
+      "type": "text",
+      "text": "**bootstrap-assess — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 1480,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h20",
+      "type": "text",
+      "text": "**bootstrap-assess — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1480,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c21",
+      "type": "text",
+      "text": "**cross-status**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Кросс-продуктовый свод — статусы, роадмап, задачи, решения, проблемы, техдолг. Читает product-репо только на уровне docs/статусов.\nПуть: ~/Projects/SSA/control/.opencode/skills/cross-status/SKILL.md\nРазмер: 518 / sha/12: b6e37332a823",
+      "x": 40,
+      "y": 1110,
+      "width": 340,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "u21",
+      "type": "text",
+      "text": "**cross-status — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 40,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h21",
+      "type": "text",
+      "text": "**cross-status — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 40,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c22",
+      "type": "text",
+      "text": "**module-registry**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Реестр переиспользуемых модулей и версий их схем. Использовать при оценке reuse и контроле версий контрактов.\nПуть: ~/Projects/SSA/control/.opencode/skills/module-registry/SKILL.md\nРазмер: 455 / sha/12: fdec3ce45268",
+      "x": 400,
+      "y": 1110,
+      "width": 340,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "u22",
+      "type": "text",
+      "text": "**module-registry — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 400,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h22",
+      "type": "text",
+      "text": "**module-registry — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 400,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c23",
+      "type": "text",
+      "text": "**portfolio-registry**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Читать и обновлять реестр портфеля SSA — какие продукты, где repo, где spec-home. Использовать при любом вопросе о составе портфеля.\nПуть: ~/Projects/SSA/control/.opencode/skills/portfolio-registry/SKILL.md\nРазмер: 593 / sha/12: 745f009f512a",
+      "x": 760,
+      "y": 1110,
+      "width": 340,
+      "height": 230,
+      "color": "4"
+    },
+    {
+      "id": "u23",
+      "type": "text",
+      "text": "**portfolio-registry — использование**\n\nВызовов: нет факта\n\nНоль в журнале не считать «не используют»: применение без вызова инструмента не логируется.",
+      "x": 760,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h23",
+      "type": "text",
+      "text": "**portfolio-registry — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 760,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "c24",
+      "type": "text",
+      "text": "**literary-workflow**\n\nСлой: ekstasis\nСтатус: рабочий\nНазначение: Детерминированный workflow Ekstasis: когда куратор сохраняет отчёт чтеца или критика, применяет отмеченные правки из тетради или получает каноническо...\nПуть: ~/Projects/Ekstasis/.opencode/skills/literary-workflow/SKILL.md\nРазмер: 2259 / sha/12: beafca21d57f",
+      "x": 1120,
+      "y": 1110,
+      "width": 340,
+      "height": 230,
+      "color": "5"
+    },
+    {
+      "id": "u24",
+      "type": "text",
+      "text": "**literary-workflow — использование**\n\nВызовов: 5\nСессий: 5\nПоследний: 2026-09-25 09:04:01\nEvidence: docs/skills/usage-1209.csv (Spellmaster)",
+      "x": 1120,
+      "y": 900,
+      "width": 340,
+      "height": 200,
+      "color": "6"
+    },
+    {
+      "id": "h24",
+      "type": "text",
+      "text": "**literary-workflow — эволюция**\n\nСнимков: 1 текущий\nСтарых снимков нет: только настоящий каталог.",
+      "x": 1120,
+      "y": 1140,
+      "width": 340,
+      "height": 190,
+      "color": "5"
+    },
+    {
+      "id": "d0",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/agents-a-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 40,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d1",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/agents-a-fix-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 400,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d2",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/i53-lineage-20261016/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 760,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d3",
+      "type": "text",
+      "text": "**мёртвая копия · goal**\n\nПуть: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/goal/SKILL.md\nsha/12: 939c985af7cc",
+      "x": 1120,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d4",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 1480,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d5",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/obsidian-servant-20261021/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 40,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d6",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/rudr-a2-20261021/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 400,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "d7",
+      "type": "text",
+      "text": "**мёртвая копия · tree-hygiene**\n\nПуть: ~/Projects/dotfiles-tasks/todo-exp-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 760,
+      "y": 1420,
+      "width": 340,
+      "height": 160,
+      "color": "6"
+    },
+    {
+      "id": "external-usage",
+      "type": "group",
+      "label": "07 · Внешние встроенные скиллы",
+      "x": 0,
+      "y": 1660,
+      "width": 1840,
+      "height": 300,
+      "color": "4"
+    },
+    {
+      "id": "x0",
+      "type": "text",
+      "text": "**customize-opencode**\n\nСлой: внешний, каталогом не управляется\nВызовов: 62\nEvidence: docs/skills/usage-1209.csv (Spellmaster)",
+      "x": 40,
+      "y": 1720,
+      "width": 340,
+      "height": 220,
+      "color": "4"
+    }
+  ],
+  "edges": [
+    {
+      "id": "cu1",
+      "fromNode": "c1",
+      "toNode": "u1",
+      "label": "использование"
+    },
+    {
+      "id": "ch1",
+      "fromNode": "c1",
+      "toNode": "h1",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu2",
+      "fromNode": "c2",
+      "toNode": "u2",
+      "label": "использование"
+    },
+    {
+      "id": "ch2",
+      "fromNode": "c2",
+      "toNode": "h2",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu3",
+      "fromNode": "c3",
+      "toNode": "u3",
+      "label": "использование"
+    },
+    {
+      "id": "ch3",
+      "fromNode": "c3",
+      "toNode": "h3",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu4",
+      "fromNode": "c4",
+      "toNode": "u4",
+      "label": "использование"
+    },
+    {
+      "id": "ch4",
+      "fromNode": "c4",
+      "toNode": "h4",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu5",
+      "fromNode": "c5",
+      "toNode": "u5",
+      "label": "использование"
+    },
+    {
+      "id": "ch5",
+      "fromNode": "c5",
+      "toNode": "h5",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu6",
+      "fromNode": "c6",
+      "toNode": "u6",
+      "label": "использование"
+    },
+    {
+      "id": "ch6",
+      "fromNode": "c6",
+      "toNode": "h6",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu7",
+      "fromNode": "c7",
+      "toNode": "u7",
+      "label": "использование"
+    },
+    {
+      "id": "ch7",
+      "fromNode": "c7",
+      "toNode": "h7",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu8",
+      "fromNode": "c8",
+      "toNode": "u8",
+      "label": "использование"
+    },
+    {
+      "id": "ch8",
+      "fromNode": "c8",
+      "toNode": "h8",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu9",
+      "fromNode": "c9",
+      "toNode": "u9",
+      "label": "использование"
+    },
+    {
+      "id": "ch9",
+      "fromNode": "c9",
+      "toNode": "h9",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu10",
+      "fromNode": "c10",
+      "toNode": "u10",
+      "label": "использование"
+    },
+    {
+      "id": "ch10",
+      "fromNode": "c10",
+      "toNode": "h10",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu11",
+      "fromNode": "c11",
+      "toNode": "u11",
+      "label": "использование"
+    },
+    {
+      "id": "ch11",
+      "fromNode": "c11",
+      "toNode": "h11",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu12",
+      "fromNode": "c12",
+      "toNode": "u12",
+      "label": "использование"
+    },
+    {
+      "id": "ch12",
+      "fromNode": "c12",
+      "toNode": "h12",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu13",
+      "fromNode": "c13",
+      "toNode": "u13",
+      "label": "использование"
+    },
+    {
+      "id": "ch13",
+      "fromNode": "c13",
+      "toNode": "h13",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu14",
+      "fromNode": "c14",
+      "toNode": "u14",
+      "label": "использование"
+    },
+    {
+      "id": "ch14",
+      "fromNode": "c14",
+      "toNode": "h14",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu15",
+      "fromNode": "c15",
+      "toNode": "u15",
+      "label": "использование"
+    },
+    {
+      "id": "ch15",
+      "fromNode": "c15",
+      "toNode": "h15",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu16",
+      "fromNode": "c16",
+      "toNode": "u16",
+      "label": "использование"
+    },
+    {
+      "id": "ch16",
+      "fromNode": "c16",
+      "toNode": "h16",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu17",
+      "fromNode": "c17",
+      "toNode": "u17",
+      "label": "использование"
+    },
+    {
+      "id": "ch17",
+      "fromNode": "c17",
+      "toNode": "h17",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu18",
+      "fromNode": "c18",
+      "toNode": "u18",
+      "label": "использование"
+    },
+    {
+      "id": "ch18",
+      "fromNode": "c18",
+      "toNode": "h18",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu19",
+      "fromNode": "c19",
+      "toNode": "u19",
+      "label": "использование"
+    },
+    {
+      "id": "ch19",
+      "fromNode": "c19",
+      "toNode": "h19",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu20",
+      "fromNode": "c20",
+      "toNode": "u20",
+      "label": "использование"
+    },
+    {
+      "id": "ch20",
+      "fromNode": "c20",
+      "toNode": "h20",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu21",
+      "fromNode": "c21",
+      "toNode": "u21",
+      "label": "использование"
+    },
+    {
+      "id": "ch21",
+      "fromNode": "c21",
+      "toNode": "h21",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu22",
+      "fromNode": "c22",
+      "toNode": "u22",
+      "label": "использование"
+    },
+    {
+      "id": "ch22",
+      "fromNode": "c22",
+      "toNode": "h22",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu23",
+      "fromNode": "c23",
+      "toNode": "u23",
+      "label": "использование"
+    },
+    {
+      "id": "ch23",
+      "fromNode": "c23",
+      "toNode": "h23",
+      "label": "эволюция"
+    },
+    {
+      "id": "cu24",
+      "fromNode": "c24",
+      "toNode": "u24",
+      "label": "использование"
+    },
+    {
+      "id": "ch24",
+      "fromNode": "c24",
+      "toNode": "h24",
+      "label": "эволюция"
+    },
+    {
+      "id": "xe0",
+      "fromNode": "external-usage",
+      "toNode": "x0",
+      "label": "внешний"
+    }
+  ]
+}
