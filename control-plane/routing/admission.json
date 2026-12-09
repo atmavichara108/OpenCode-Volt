@@ -236,7 +236,12 @@
         "checked": "2026-12-09"
       },
       "checked": "2026-12-09",
-      "source": "партия 1c, matrix.md"
+      "source": "партия 1c, matrix.md",
+      "reason": "partial: strict PASS нет; не для роли fast (медленная/таймауты); резерв general/code; free",
+      "allowed_roles": [
+        "general",
+        "code"
+      ]
     },
     {
       "provider": "amd-radeon",
@@ -259,7 +264,12 @@
         "checked": "2026-12-09"
       },
       "checked": "2026-12-09",
-      "source": "партия 1c, matrix.md"
+      "source": "партия 1c, matrix.md",
+      "reason": "partial: strict PASS нет; не для роли fast (медленная/таймауты); резерв general/code; free",
+      "allowed_roles": [
+        "general",
+        "code"
+      ]
     }
   ],
   "revoked": []
