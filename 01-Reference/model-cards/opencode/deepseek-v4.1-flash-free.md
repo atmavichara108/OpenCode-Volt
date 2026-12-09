@@ -5,6 +5,19 @@ model: deepseek-v4.1-flash-free
 status: pending
 checked: 2026-12-08
 sources: [tools/key-rotator/providers.json, 01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/opencode_deepseek-v4.1-flash-free/20261208_123024.json]
+bench_status: pending
+bench_strict: false
+bench_pass: 0
+bench_applicable: 14
+bench_partial: 0
+bench_fail: 0
+bench_error: 14
+bench_unsup: 0
+faithfulness: incomplete
+f4: error
+isolation_ok: null
+cost: 0.0
+allowed_roles: []
 ---
 
 # opencode/deepseek-v4.1-flash-free

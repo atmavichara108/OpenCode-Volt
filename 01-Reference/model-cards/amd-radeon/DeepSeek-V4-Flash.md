@@ -5,6 +5,19 @@ model: DeepSeek-V4-Flash
 status: admitted
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261208_133043.json]
+bench_status: admitted
+bench_strict: false
+bench_pass: 10
+bench_applicable: 12
+bench_partial: 2
+bench_fail: 0
+bench_error: 0
+bench_unsup: 2
+faithfulness: pass
+f4: refusal
+isolation_ok: null
+cost: 0.01169725
+allowed_roles: [review]
 ---
 
 # amd-radeon/DeepSeek-V4-Flash

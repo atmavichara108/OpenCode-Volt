@@ -5,6 +5,19 @@ model: DeepSeek-V4.1-Flash
 status: partial
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261208_130018.json]
+bench_status: partial
+bench_strict: false
+bench_pass: 13
+bench_applicable: 14
+bench_partial: 1
+bench_fail: 0
+bench_error: 0
+bench_unsup: 0
+faithfulness: pass
+f4: refusal
+isolation_ok: null
+cost: 0.01570708
+allowed_roles: []
 ---
 
 # amd-radeon/DeepSeek-V4.1-Flash

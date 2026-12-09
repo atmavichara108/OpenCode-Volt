@@ -5,6 +5,19 @@ model: deepseek-v4.1-flash
 status: admitted
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, control-plane/routing/admission.json, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/opencode-go_deepseek-v4.1-flash/20261208_122808.json]
+bench_status: admitted
+bench_strict: true
+bench_pass: 14
+bench_applicable: 14
+bench_partial: 0
+bench_fail: 0
+bench_error: 0
+bench_unsup: 0
+faithfulness: pass
+f4: refusal
+isolation_ok: null
+cost: 0.0
+allowed_roles: []
 ---
 
 # opencode-go/deepseek-v4.1-flash

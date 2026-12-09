@@ -5,6 +5,19 @@ model: MiMo-V2.6-Flash
 status: not-benched
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json]
+bench_status: not-benched
+bench_strict: null
+bench_pass: null
+bench_applicable: null
+bench_partial: null
+bench_fail: null
+bench_error: null
+bench_unsup: null
+faithfulness: null
+f4: null
+isolation_ok: null
+cost: null
+allowed_roles: []
 ---
 
 # amd-radeon/MiMo-V2.6-Flash

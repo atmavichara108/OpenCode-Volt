@@ -5,6 +5,19 @@ model: step-5-preview-free
 status: not-benched
 checked: 2026-12-08
 sources: [tools/key-rotator/providers.json, 01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/opencode_step-5-preview-free/20261208_114319.json]
+bench_status: not-benched
+bench_strict: null
+bench_pass: null
+bench_applicable: null
+bench_partial: null
+bench_fail: null
+bench_error: null
+bench_unsup: null
+faithfulness: null
+f4: null
+isolation_ok: null
+cost: null
+allowed_roles: []
 ---
 
 # opencode/step-5-preview-free

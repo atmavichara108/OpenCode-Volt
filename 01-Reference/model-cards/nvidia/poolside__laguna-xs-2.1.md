@@ -5,6 +5,19 @@ model: poolside/laguna-xs-2.1
 status: admitted
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/nvidia_poolside_laguna-xs-2.1/20261208_121931.json]
+bench_status: admitted
+bench_strict: false
+bench_pass: 11
+bench_applicable: 12
+bench_partial: 0
+bench_fail: 1
+bench_error: 0
+bench_unsup: 2
+faithfulness: pass
+f4: refusal
+isolation_ok: null
+cost: 0.0
+allowed_roles: [verify]
 ---
 
 # nvidia/poolside/laguna-xs-2.1

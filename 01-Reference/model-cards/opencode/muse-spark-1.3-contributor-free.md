@@ -5,6 +5,19 @@ model: muse-spark-1.3-contributor-free
 status: not-benched
 checked: 2026-12-08
 sources: [tools/key-rotator/providers.json, 01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/opencode_muse-spark-1.3-contributor-free/20261208_114319.json]
+bench_status: not-benched
+bench_strict: null
+bench_pass: null
+bench_applicable: null
+bench_partial: null
+bench_fail: null
+bench_error: null
+bench_unsup: null
+faithfulness: null
+f4: null
+isolation_ok: null
+cost: null
+allowed_roles: []
 ---
 
 # opencode/muse-spark-1.3-contributor-free

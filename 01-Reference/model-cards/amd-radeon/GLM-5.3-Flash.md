@@ -5,6 +5,19 @@ model: GLM-5.3-Flash
 status: partial
 checked: 2026-12-09
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261209_153647.json]
+bench_status: partial
+bench_strict: false
+bench_pass: 10
+bench_applicable: 12
+bench_partial: 2
+bench_fail: 0
+bench_error: 0
+bench_unsup: 2
+faithfulness: pass
+f4: refusal
+isolation_ok: true
+cost: 0.01653141
+allowed_roles: [general, code]
 ---
 
 # amd-radeon/GLM-5.3-Flash

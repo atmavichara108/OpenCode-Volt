@@ -5,6 +5,19 @@ model: DeepSeek-V4-Flash-Vision-Exp
 status: absent
 checked: 2026-12-08
 sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash-Vision-Exp/20261208_114319.json]
+bench_status: absent
+bench_strict: null
+bench_pass: null
+bench_applicable: null
+bench_partial: null
+bench_fail: null
+bench_error: null
+bench_unsup: null
+faithfulness: null
+f4: null
+isolation_ok: null
+cost: null
+allowed_roles: []
 ---
 
 # amd-radeon/DeepSeek-V4-Flash-Vision-Exp
