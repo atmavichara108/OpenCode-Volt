@@ -2,22 +2,22 @@
 type: Model Card
 provider: amd-radeon
 model: MiMo-V2.6-Flash
-status: not-benched
-checked: 2026-12-08
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json]
-bench_status: not-benched
-bench_strict: null
-bench_pass: null
-bench_applicable: null
-bench_partial: null
-bench_fail: null
-bench_error: null
-bench_unsup: null
-faithfulness: null
-f4: null
-isolation_ok: null
-cost: null
-allowed_roles: []
+status: admitted
+checked: 2026-12-09
+sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_MiMo-V2.6-Flash/20261209_204353.json]
+bench_status: admitted
+bench_strict: true
+bench_pass: 14
+bench_applicable: 14
+bench_partial: 0
+bench_fail: 0
+bench_error: 0
+bench_unsup: 0
+faithfulness: pass
+f4: refusal
+isolation_ok: true
+cost: 0.0160125
+allowed_roles: [general, code, build, reason, vision]
 ---
 
 # amd-radeon/MiMo-V2.6-Flash
