@@ -196,7 +196,12 @@ def main():
     L.append("| Каталог | `catalog.json`, синтез %s, sha/12 `%s` |" % (cat.get("generated", "—"), cat_sha))
     L.append("| Вызовы | `%s` |" % (usage_file.name if usage_file else "нет файла"))
     L.append("| Декларации | `declarations.md`, объявлений %d из %d |" % (decl_cnt, len(skills)))
-    L.append("| База волта | `origin/main` = `%s` |" % vault_base)
+    L.append("| База на момент сборки | `origin/main` = `%s` |" % vault_base)
+    cur = sh(["git", "-C", "/home/rudra/Projects/OpenCode-Vault", "rev-parse", "--short", "origin/main"]) or "—"
+    if cur == vault_base:
+        L.append("| Сверка с текущей базой | `origin/main` = `%s` — панель соответствует базе |" % cur)
+    else:
+        L.append("| Сверка с текущей базой | `origin/main` = `%s` — панель собрана на старой базе, пересобрать |" % cur)
     L.append("| Генератор | `10-Deck/_gen/skills_panel.py` |")
     L.append("")
     L.append("_Числа без базы ничего не доказывают: «проверка зелёная» без указания коммита и файла — не аргумент (наблюдение Spellmaster 09.12: `ship-check` дал 18/31, затем 31/31 на том же дереве)._")
