@@ -135,6 +135,17 @@ def load_usage():
     return out
 
 
+def skill_file_description(layer, name):
+    """Описание из frontmatter SKILL.md — факт файла, в отличие от каталога, который может отставать."""
+    folder, _, _ = LAYERS[layer]
+    path = Path(folder) / name / "SKILL.md"
+    if not path.exists():
+        return None
+    text = path.read_text(encoding="utf-8")
+    m = re.search(r"^description:\s*(.+)$", text, re.M)
+    return m.group(1).strip().strip('"') if m else None
+
+
 def agents_by_layer():
     res = {}
     for layer, d in AGENT_DIRS.items():
@@ -260,7 +271,16 @@ def main():
     if called:
         L.append("- **Вызывались:** " + ", ".join("`%s` — %d" % (n, c) for n, c in called) + ".")
     L.append("- **Дубль по смыслу:** `goal` (dotfiles) и `goal-loop` (общий). `goal` — шпаргалка команд, правила только в `goal-loop`. Держать так, иначе разъедутся.")
-    L.append("- **Тонкое место:** `capability-routing` и `spec-write-routing` описаны по-английски, остальные по-русски. Читаемость страдает — кандидат на переписывание.")
+    lag = []
+    for s in skills:
+        fd = skill_file_description(s["layer"], s["name"])
+        cd = (s.get("description") or "").strip()
+        if fd and cd and fd[:60] != cd[:60]:
+            lag.append(s["name"])
+    if lag:
+        L.append("- **Каталог отстал от файлов:** %s — описание в SKILL.md новее, чем в catalog.json. Пульт берёт описание из каталога, поэтому пересборка каталога нужна." % ", ".join("`" + n + "`" for n in lag))
+    else:
+        L.append("- **Каталог и файлы сходятся:** описание в catalog.json совпадает с frontmatter SKILL.md у всех скиллов.")
     not_in_git = []
     for s in skills:
         d, h = last_commit(s["layer"], s["name"])
