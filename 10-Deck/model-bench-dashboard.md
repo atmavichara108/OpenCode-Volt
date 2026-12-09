@@ -33,7 +33,7 @@ sources:
 Колонка **Роли**: пустой список `allowed_roles` в карточке значит «явного ограничения нет», а не «роль запрещена» — так и показано: `без ограничения`.
 
 **Два случая, где серый цвет — не дефект таблицы (подтверждено кафедрой вендоров 09.12):**
-- `newapi/free-general` и `newapi/free-code` — **алиасы шлюза**, а не модели: карточки на них не создаются, потому что алиас скрывает модель. Перепин агентов на реальные модели — зона Ротатора.
+- `newapi/free-general` и `newapi/free-code` — **алиасы шлюза**, а не модели: карточки на них не создаются, потому что алиас скрывает модель. Перепин агентов на реальные модели — зона Ротатора. На снимке от 09.12 агентов на алиасах **0** — перепин выполнен.
 - `anymodel/cx/gpt-5.6-sol` — **мёртвый пин**: провайдер выпилен, агент ещё не перепинен.
 
 ---
@@ -147,7 +147,8 @@ dv.paragraph(
 
 // ── 2. Большая таблица: агенты ──────────────────────────────────────────
 const rows = agentsRaw.map(a => {
-  const key = a.model ? String(a.model) : null;
+  const rawModel = a.model ? String(a.model).trim() : "";
+  const key = (rawModel && rawModel !== "—" && rawModel !== "-") ? rawModel : null;
   const m = key ? metrics(key) : metrics("");
   return {
     agent: a.agent || "—",
@@ -217,7 +218,9 @@ for (const role of Object.keys(byRole).sort()) {
 }
 
 // ── 3. Модели без агентов (резерв) ──────────────────────────────────────
-const used = new Set(agentsRaw.map(a => a.model).filter(Boolean));
+const used = new Set(agentsRaw
+  .map(a => (a.model ? String(a.model).trim() : ""))
+  .filter(m => m && m !== "—" && m !== "-"));
 const reserve = cardList
   .filter(c => !used.has(`${c.provider}/${c.model}`))
   .map(c => {
