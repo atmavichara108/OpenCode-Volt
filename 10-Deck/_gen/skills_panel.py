@@ -10,6 +10,7 @@
 Запуск: python3 10-Deck/_gen/skills_panel.py
 """
 import csv
+import hashlib
 import json
 import os
 import re
@@ -169,6 +170,25 @@ def main():
     L.append("> **Откуда числа.** Каталог Spellmaster (`docs/skills/catalog.json`), живые вызовы (`docs/skills/usage-*.csv`), последний коммит по файлу — из git.")
     L.append("> **Обновление.** `python3 10-Deck/_gen/skills_panel.py` — страница пересобирается целиком.")
     L.append("> **Визуальная карта слоёв и связей:** `skills-rhizome.canvas`.")
+    L.append("")
+    # Паспорт прогона: без базы «зелёная проверка» ничего не доказывает.
+    usage_file = latest_usage()
+    cat_bytes = CATALOG.read_bytes()
+    cat_sha = hashlib.sha256(cat_bytes).hexdigest()[:12]
+    decl_cnt = len(decl)
+    vault_base = sh(["git", "-C", "/home/rudra/Projects/OpenCode-Vault", "rev-parse", "--short", "origin/main"]) or "—"
+    L.append("### Паспорт прогона")
+    L.append("")
+    L.append("| Что | Значение |")
+    L.append("|---|---|")
+    L.append("| Сборка страницы | %s |" % date.today().isoformat())
+    L.append("| Каталог | `catalog.json`, синтез %s, sha/12 `%s` |" % (cat.get("generated", "—"), cat_sha))
+    L.append("| Вызовы | `%s` |" % (usage_file.name if usage_file else "нет файла"))
+    L.append("| Декларации | `declarations.md`, объявлений %d из %d |" % (decl_cnt, len(skills)))
+    L.append("| База волта | `origin/main` = `%s` |" % vault_base)
+    L.append("| Генератор | `10-Deck/_gen/skills_panel.py` |")
+    L.append("")
+    L.append("_Числа без базы ничего не доказывают: «проверка зелёная» без указания коммита и файла — не аргумент (наблюдение Spellmaster 09.12: `ship-check` дал 18/31, затем 31/31 на том же дереве)._")
     L.append("")
     L.append("## 1. Устройство: пять слоёв и кто их получает")
     L.append("")
