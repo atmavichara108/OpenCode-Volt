@@ -2,7 +2,7 @@
 type: Registry
 title: Реестр слепков /ship — версии экосистемы
 ssot: true
-timestamp: 2026-10-23
+timestamp: 2026-10-30
 ---
 # Реестр версий экосистемы (timeshift markers)
 
