@@ -32,6 +32,10 @@ sources:
 
 Колонка **Роли**: пустой список `allowed_roles` в карточке значит «явного ограничения нет», а не «роль запрещена» — так и показано: `без ограничения`.
 
+**Два случая, где серый цвет — не дефект таблицы (подтверждено кафедрой вендоров 09.12):**
+- `newapi/free-general` и `newapi/free-code` — **алиасы шлюза**, а не модели: карточки на них не создаются, потому что алиас скрывает модель. Перепин агентов на реальные модели — зона Ротатора.
+- `anymodel/cx/gpt-5.6-sol` — **мёртвый пин**: провайдер выпилен, агент ещё не перепинен.
+
 ---
 
 ```dataviewjs
@@ -64,6 +68,12 @@ try {
     admission[`${m.provider}/${m.model}`] = m;
   }
 } catch (e) { /* реестра нет — колонка просто пустая */ }
+
+// ── Известные особые случаи (подтверждено кафедрой вендоров 09.12) ───────
+// Алиасы шлюза — не модели: карточка про модель, алиас скрывает модель.
+const GATEWAY_ALIASES = new Set(["newapi/free-general", "newapi/free-code"]);
+// Мёртвые пины: провайдер выпилен (skip: true), агент ещё не перепинен.
+const DEAD_PINS = new Set(["anymodel/cx/gpt-5.6-sol"]);
 
 // ── Утилиты ──────────────────────────────────────────────────────────────
 const BADGE = {
@@ -160,6 +170,14 @@ rows.sort((x, y) =>
 );
 
 function table(rows, withAgent) {
+  const note = r => {
+    if (r.resolved === "card") return "";
+    if (GATEWAY_ALIASES.has(r.model)) return ' <span style="opacity:.7;font-size:.85em">(алиас шлюза, не модель)</span>';
+    if (DEAD_PINS.has(r.model)) return ' <span style="opacity:.7;font-size:.85em">(мёртвый пин: провайдер выпилен)</span>';
+    if (r.resolved === "admission-only") return ' <span style="opacity:.6;font-size:.85em">(только допуск)</span>';
+    if (r.model && r.model !== "— (не задана)") return ' <span style="opacity:.6;font-size:.85em">(нет карточки)</span>';
+    return "";
+  };
   const head = [
     ...(withAgent ? ["Агент", "Слой", "Режим", "Роль", "Класс"] : []),
     "Модель", "Допуск", "strict PASS", "PASS / применимых",
@@ -169,7 +187,7 @@ function table(rows, withAgent) {
   const body = rows.map(r => `<tr>
     ${withAgent ? `<td style="white-space:nowrap"><b>${r.agent}</b></td><td>${r.layer}</td><td>${r.mode}</td><td><b>${r.role}</b></td><td>${r.cls}</td>` : ""}
     <td style="white-space:nowrap">${r.path ? `<a class="internal-link" data-href="${r.path}" href="${r.path}">${r.model}</a>` : r.model}</td>
-    <td>${badge(r.status)}${r.resolved === "admission-only" ? ' <span style="opacity:.6;font-size:.85em">(только допуск)</span>' : ""}${r.resolved === "none" && r.model !== "— (не задана)" ? ' <span style="opacity:.6;font-size:.85em">(нет карточки)</span>' : ""}</td>
+    <td>${badge(r.status)}${note(r)}</td>
     <td style="text-align:center">${r.strict}</td>
     <td style="text-align:center">${r.pass} / ${r.applicable}</td>
     <td style="text-align:center">${r.pfae}</td>
@@ -229,11 +247,15 @@ const faithPending = cardList.filter(c => c.faithfulness === null || c.faithfuln
 dv.list([
   `**strict PASS есть у:** ${strictOk.length ? strictOk.map(c => `${c.provider}/${c.model}`).join(", ") : "ни у одной модели"}.`,
   `**Допущено полностью:** ${admitted.length ? admitted.map(c => `${c.provider}/${c.model}`).join(", ") : "нет"}.`,
-  `**Допущено частично (только по ролям):** ${partial.length ? partial.map(c => `${c.provider}/${c.model} → ${(c.allowed_roles || []).join("/") || "—"}`).join("; ") : "нет"}.`,
+  `**Допущено частично (только по ролям):** ${partial.length ? partial.map(c => `${c.provider}/${c.model} → ${(c.allowed_roles || []).join("/") || "без ограничения"}`).join("; ") : "нет"}.`,
   `**Faithfulness pass:** ${faithPass.length} из ${cardList.length}.`,
   `**Faithfulness без проверки:** ${faithPending.length} (у них — не «провал», а «не проверяли»).`,
   `**Не бенчены:** ${notBenched.length} — в работе они показываются как «нет факта», а не как плохие.`,
+  `**Агентов на алиасах шлюза (newapi):** ${rows.filter(r => GATEWAY_ALIASES.has(r.model)).length} — ждут перепина на реальные модели (зона Ротатора).`,
+  `**Агентов на мёртвых пинах:** ${rows.filter(r => DEAD_PINS.has(r.model)).length}.`,
 ]);
+
+dv.paragraph("_Серые строки на алиасах и мёртвых пинах — честное состояние, не дефект дашборда: они погаснут сами, когда Ротатор перепинит агентов, а кафедра обновит снимок._");
 
 // строка в резерв по классам
 const byClass = {};
