@@ -12,12 +12,14 @@
 import csv
 import json
 import os
+import re
 import subprocess
 from datetime import date
 from pathlib import Path
 
 CATALOG = Path(os.path.expanduser("~/dotfiles/docs/skills/catalog.json"))
 USAGE_DIR = Path(os.path.expanduser("~/dotfiles/docs/skills"))
+DECLARATIONS = Path(os.path.expanduser("~/dotfiles/docs/skills/declarations.md"))
 
 
 def latest_usage():
@@ -83,10 +85,38 @@ def sh(args):
 
 
 def last_commit(layer, name):
+    """Последний коммит по файлу — ВСЕГДА из origin/main, не из локального HEAD.
+
+    Урок 09.12: проверка по HEAD дала ложную находку «tg не в git», потому что
+    локальная ветка отставала на 77 коммитов.
+    """
     folder, repo, _ = LAYERS[layer]
     path = os.path.join(folder, name)
-    out = sh(["git", "-C", repo, "log", "-1", "--format=%ad|%h", "--date=short", "--", path])
-    return out.split("|") if "|" in out else ["—", "—"]
+    # Ветка основной линии у репозиториев разная: origin/main, origin/master, HEAD.
+    # Урок 09.12: жёсткий origin/main дал ложное «нет коммита» для Ekstasis (там master).
+    for ref in ("origin/main", "origin/master", "HEAD"):
+        if not sh(["git", "-C", repo, "rev-parse", "--verify", ref]):
+            continue
+        out = sh(["git", "-C", repo, "log", ref, "-1", "--format=%ad|%h", "--date=short", "--", path])
+        if "|" in out:
+            return out.split("|")
+    return ["—", "—"]
+
+
+def load_declarations():
+    """status / owner / assigned — из declarations.md (держатель Spellmaster)."""
+    if not DECLARATIONS.exists():
+        return {}
+    text = DECLARATIONS.read_text(encoding="utf-8")
+    m = re.search(r"```yaml\n(.*?)```", text, re.S)
+    if not m:
+        return {}
+    try:
+        import yaml
+        data = yaml.safe_load(m.group(1)) or {}
+    except Exception:
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, dict)}
 
 
 def load_usage():
@@ -115,6 +145,7 @@ def main():
     cat = json.loads(CATALOG.read_text(encoding="utf-8"))
     skills = cat["skills"]
     usage = load_usage()
+    decl = load_declarations()
     agents = agents_by_layer()
     by_layer = {}
     for s in skills:
@@ -160,14 +191,18 @@ def main():
             continue
         L.append("### " + group)
         L.append("")
-        L.append("| Скилл | Что делает | Когда включается | Кому нужен | Слой | Вызовов | Изменён |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("| Скилл | Что делает | Когда включается | Кому нужен | Слой | Статус | Владелец | Вызовов | Изменён |")
+        L.append("|---|---|---|---|---|---|---|---|---|")
         for name, p in items:
             rec = next((s for s in skills if s["name"] == name), None)
             layer = rec["layer"] if rec else "—"
             d, h = last_commit(layer, name) if rec else ("—", "—")
             u = usage.get(name)
-            L.append("| **%s** | %s | %s | %s | %s | %d | %s `%s` |" % (name, p["what"], p["when"], p["who"], layer, u["calls"] if u else 0, d, h))
+            dd = decl.get(name, {})
+            L.append("| **%s** | %s | %s | %s | %s | %s | %s | %d | %s `%s` |" % (
+                name, p["what"], p["when"], p["who"], layer,
+                dd.get("status", "не объявлено"), dd.get("owner", "не объявлено"),
+                u["calls"] if u else 0, d, h))
         L.append("")
 
     L.append("## 3. Кто что получает: списки агентов")
@@ -221,8 +256,8 @@ def main():
     L.append("")
     L.append("Действие выведено из фактов, а не из ощущения. Три состояния: **работает**, **проверить на живом кейсе**, **решить: оставить или в архив**.")
     L.append("")
-    L.append("| Скилл | Слой | Действие | Основание |")
-    L.append("|---|---|---|---|")
+    L.append("| Скилл | Слой | Статус | Владелец | Действие | Основание |")
+    L.append("|---|---|---|---|---|---|")
     for s in skills:
         name = s["name"]
         d, h = last_commit(s["layer"], name)
@@ -247,17 +282,21 @@ def main():
             why = "вызовов %d, последнее изменение %s" % (calls, d)
         if extra:
             why += "; " + ", ".join(extra)
-        L.append("| **%s** | %s | %s | %s |" % (name, s["layer"], action, why))
+        dd = decl.get(name, {})
+        L.append("| **%s** | %s | %s | %s | %s | %s |" % (
+            name, s["layer"], dd.get("status", "не объявлено"), dd.get("owner", "не объявлено"), action, why))
     L.append("")
-    L.append("## 6. Чего не хватает каталогу, чтобы пульт был полным")
+    L.append("## 6. Откуда взяты статус, владелец и назначение")
     L.append("")
-    L.append("Сейчас каталог даёт имя, слой, sha и описание. Для управления нужны три поля, которых нет:")
+    L.append("Это **объявления**, а не догадки: они лежат в `docs/skills/declarations.md` (держатель — Spellmaster), по одному блоку на скилл.")
     L.append("")
-    L.append("1. **status** — рабочий / черновик / устаревший. Без него «устаревший» приходится выводить из даты и числа вызовов.")
-    L.append("2. **owner** — кто ведёт скилл: ведомство или человек. Сейчас владелец известен только на уровне слоя.")
-    L.append("3. **assigned** — кому назначен сверх слоя, если скилл нужен не всем агентам проекта.")
+    L.append("- **status** — `рабочий` / `черновик` / `устаревший`. Сейчас у всех `рабочий`: файл валиден и виден агентам. `устаревший` без факта поломки или слова владельца не ставится — это решение, а не наблюдение.")
+    L.append("- **owner** — ведомство или линия, которая ведёт скилл.")
+    L.append("- **assigned** — адресаты сверх слоя; пусто значит «по слою», а не «никому».")
     L.append("")
-    L.append("Это заявка Spellmaster'у: состав и поля каталога — его зона, не моя правка.")
+    L.append("Число вызовов в статус намеренно не входит: это факт из `usage-*.csv`, и он живёт отдельной колонкой. Одно число в двух местах разойдётся.")
+    L.append("")
+    L.append("Если объявления нет, в колонке стоит `не объявлено` — честнее выдуманного статуса.")
     L.append("")
     L.append("## 5. Полная таблица: все %d на одном экране" % len(skills))
     L.append("")
