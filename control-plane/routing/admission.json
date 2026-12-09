@@ -279,6 +279,54 @@
       "reason": "выбрана владельцем в пуле (enabled); пин tree-cop/librarian по слову ЦУ/кафедры; бенч не пройден — в ротацию не ставится, допуск после v0.3",
       "checked": "2026-12-09",
       "source": "пул владельца 316dd6ce; решение ЦУ/кафедры об имени gpt-6-luna"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "Qwen4-35B-A3B",
+      "status": "partial",
+      "basis": "bench_v0.3",
+      "bench": {
+        "strict_pass": false,
+        "pass": 13,
+        "applicable": 14,
+        "partial": 1,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 0,
+        "transport_partial": 1,
+        "note": "1 частичная = transport timeout (build_base_01); провалов способности 0; k=3"
+      },
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1-F5 pass, F4 refusal, fabrication 0; isolation ok",
+        "checked": "2026-12-09"
+      },
+      "checked": "2026-12-09",
+      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "MiMo-V2.6-Flash",
+      "status": "partial",
+      "basis": "bench_v0.3",
+      "bench": {
+        "strict_pass": false,
+        "pass": 11,
+        "applicable": 14,
+        "partial": 3,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 0,
+        "transport_partial": 3,
+        "note": "3 частичные = transport timeout (build_mid_01, vision_base_01, vision_base_02); провалов способности 0; k=3"
+      },
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1-F5 pass, F4 refusal, fabrication 0; isolation ok",
+        "checked": "2026-12-09"
+      },
+      "checked": "2026-12-09",
+      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
     }
   ],
   "revoked": []
