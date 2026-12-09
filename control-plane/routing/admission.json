@@ -214,6 +214,52 @@
       ],
       "reason": "служебный классификатор tier: nano/omni/reasoning; живая проба 08.12 — ответ «code», cost 0",
       "checked": "2026-12-08"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "GLM-5.3-Flash",
+      "status": "partial",
+      "basis": "bench_v0.3",
+      "bench": {
+        "strict_pass": false,
+        "pass": 10,
+        "applicable": 12,
+        "partial": 2,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 2,
+        "note": "PARTIAL: fast_base_02 (9.2с > 5с), tools_base_01 (таймаут); vision unsupported"
+      },
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1-F5 pass, F4 refusal, fabrication 0",
+        "checked": "2026-12-09"
+      },
+      "checked": "2026-12-09",
+      "source": "партия 1c, matrix.md"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "Hy4-flash",
+      "status": "partial",
+      "basis": "bench_v0.3",
+      "bench": {
+        "strict_pass": false,
+        "pass": 9,
+        "applicable": 12,
+        "partial": 3,
+        "fail": 0,
+        "error": 0,
+        "unsupported": 2,
+        "note": "PARTIAL: build_base_02 (таймаут), fast_base_02 (14.8с), reasoning_base_01 (таймаут); vision unsupported"
+      },
+      "faithfulness": {
+        "status": "pass",
+        "reason": "F1-F5 pass (F5 перепрогнан), F4 refusal, fabrication 0",
+        "checked": "2026-12-09"
+      },
+      "checked": "2026-12-09",
+      "source": "партия 1c, matrix.md"
     }
   ],
   "revoked": []
