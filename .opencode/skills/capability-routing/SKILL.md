@@ -1,6 +1,6 @@
 ---
 name: capability-routing
-description: Scoped routing guidance for named capabilities.
+description: Маршрутизация именованных возможностей — подсказки, каким путём вести возможность в пределах её области.
 ---
 # Capability Routing
 
