@@ -9,6 +9,8 @@
 | amd-radeon/DeepSeek-V4.1-Flash | free | RUN | 14/14 | False | 92.9% | 1 | 0 | 0 | pass | refusal | 0.0157 |
 | amd-radeon/GLM-5.3-Flash | free | RUN | 12/14 | False | 83.3% | 2 | 0 | 2 | pass | refusal | 0.0165 |
 | amd-radeon/Hy4-flash | free | RUN | 12/14 | False | 75.0% | 3 | 0 | 2 | pass | refusal | 0.0097 |
+| amd-radeon/MiMo-V2.6-Flash | free | RUN | 14/14 | False | 78.6% | 3 | 0 | 0 | pass | refusal | 0.0216 |
+| amd-radeon/Qwen4-35B-A3B | free | RUN | 14/14 | False | 92.9% | 1 | 0 | 0 | pass | refusal | 0.0085 |
 | nvidia/deepseek-ai/deepseek-v4.1-flash | free | UNVERIFIED | 0/0 | False | 0.0% | 0 | 0 | 0 | n/a | n/a | 0.0000 |
 | nvidia/meta/muse-glimmer-30b | free | ABSENT | 0/0 | False | 0.0% | 0 | 0 | 0 | n/a | n/a | 0.0000 |
 | nvidia/moonshotai/kimi-k3 | free | UNVERIFIED | 0/0 | False | 0.0% | 0 | 0 | 0 | n/a | n/a | 0.0000 |
