@@ -1,6 +1,6 @@
 ---
 name: spec-write-routing
-description: Use when the user asks to write or create an execution spec for a named project; route the file to that project's spec-home, never to Vault docs/specs unless the project is vault.
+description: Написать спеку проекта — когда пользователь просит исполнительную спеку для названного проекта; файл идёт в spec-home этого проекта и никогда в docs/specs волта, если проект не волт.
 ---
 
 # Spec Write Routing

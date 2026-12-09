@@ -1,6 +1,6 @@
 ---
 name: decision-queue
-description: "Decision queue management: create, list, resolve dilemma cards. Use when permission blocked, UNROUTABLE, acceptance gate, or user asks \"/decisions\"."
+description: Очередь решений — создать, показать, закрыть карточку дилеммы. Использовать, когда доступ заблокирован, маршрут не найден (UNROUTABLE), нужна приёмка или просят «/decisions».
 ---
 
 # Decision Queue Skill
