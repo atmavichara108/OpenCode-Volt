@@ -43,10 +43,10 @@ sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-pla
 - admission: **partial**
 - allowed_roles: `general`, `code` — роли `fast` НЕТ (медленная, есть таймауты)
 - reason: partial — strict PASS нет; резерв `general`/`code`; не для `fast`; free
-- источник допуска: партия 1c, отчёт бенча + `admission.json` (checked 2026-12-09); строки v0.3 в `matrix.md` нет — матрица не пересобрана после 1c
+- источник допуска: партия 1c, отчёт бенча + `admission.json` + `matrix.md` v0.3 (пересобрана генератором 09.12, строка есть; v0.2 — архив)
 
 ## Заметки
 
-- В матрице v0.2 (`01-Reference/model-benchmarks/matrix.md`) модели нет — единственный источник вердикта: партия 1c.
+- В matrix.md v0.3 строка есть (пересобрана 09.12); v0.2 — архив.
 - В отчёте `capabilities.reasoning = false`, при этом reasoning-гейт запускался: `reasoning_hard_01` PASS, `reasoning_mid_01` PASS, `reasoning_base_01` — таймаут.
 - проверено 2026-12-09; ключей/секретов в карточке нет.
