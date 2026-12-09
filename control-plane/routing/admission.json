@@ -26,7 +26,7 @@
         "reasoning": 1.0,
         "fast": 1.0
       },
-      "checked": "2026-12-03",
+      "checked": "2026-12-09",
       "source": "01-Reference/model-benchmarks/"
     },
     {
@@ -40,7 +40,7 @@
         "reasoning": 0.75,
         "fast": 1.0
       },
-      "checked": "2026-12-03",
+      "checked": "2026-12-09",
       "source": "01-Reference/model-benchmarks/"
     },
     {
@@ -54,7 +54,7 @@
         "reasoning": "TRUNCATED",
         "fast": 1.0
       },
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "кафедра вендоров: rmpp-muse-absent-1208; проверка /v1/models",
       "reason": "в /v1/models nvidia 08.12 модель отсутствует (404); в статическом каталоге тоже нет"
     },
@@ -73,7 +73,7 @@
         "unsupported": 2,
         "note": "fail: reasoning_hard (арифметика); vision не поддерживается (2 задачи)"
       },
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "партия 1a; допуск по Р-Д-048 (живая приёмка) сохранён",
       "reason": "strict PASS нет (11/12, fail reasoning_hard, vision unsupported); допущена ТОЛЬКО для verify по Р-Д-048 (живая приёмка); в general/code/build/fast/reason не используется",
       "allowed_roles": [
@@ -100,7 +100,7 @@
         "unsupported": 0,
         "note": "PARTIAL: reasoning_hard (390 вместо 360)"
       },
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "партия 1b, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
       "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4",
       "faithfulness": {
@@ -124,7 +124,7 @@
         "unsupported": 2,
         "note": "PARTIAL: build_base_02 таймаут, tools_hard_01 без JSON; vision unsupported (дефект декларации)"
       },
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "партия 1b, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
       "allowed_roles": [
         "review"
@@ -142,7 +142,7 @@
       "status": "pending",
       "basis": "none",
       "reason": "партия 1a: 14 ERROR транспорта — суточный лимит провайдера; вердикт после сброса лимита",
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "партия 1a, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
     },
     {
@@ -151,7 +151,7 @@
       "status": "admitted",
       "basis": "bench_v0.3",
       "reason": "strict PASS 14/14 (партия 1a, k=2), faithfulness pass, fabrication 0; платная подписка владельца ($0.15/$0.60 за 1M) — бережливое использование",
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "партия 1a, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md) + отчёт; faithfulness pass, fabrication 0",
       "bench": {
         "strict_pass": true,
@@ -174,7 +174,7 @@
       "status": "pending",
       "basis": "none",
       "reason": "платная ($0.66/$1.98 за 1M); бережное использование — после выбора владельца и пробы",
-      "checked": null,
+      "checked": "2026-12-09",
       "source": "слово владельца 07.12"
     },
     {
@@ -183,7 +183,7 @@
       "status": "pending",
       "basis": "none",
       "reason": "нет улучшенного бенча — допуск после проверки усовершенствованными бенчами (этап улучшенных проб)",
-      "checked": null,
+      "checked": "2026-12-09",
       "source": "слово владельца 08.12 (восстановить local-deepseek)"
     },
     {
@@ -192,7 +192,7 @@
       "status": "pending",
       "basis": "none",
       "reason": "нет улучшенного бенча — допуск после проверки усовершенствованными бенчами (этап улучшенных проб)",
-      "checked": null,
+      "checked": "2026-12-09",
       "source": "слово владельца 08.12 (восстановить local-deepseek)"
     },
     {
@@ -201,7 +201,7 @@
       "status": "absent",
       "basis": "none",
       "reason": "в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет)",
-      "checked": "2026-12-08",
+      "checked": "2026-12-09",
       "source": "прямой GET /v1/models amd-radeon"
     },
     {
@@ -213,7 +213,7 @@
         "classifier"
       ],
       "reason": "служебный классификатор tier: nano/omni/reasoning; живая проба 08.12 — ответ «code», cost 0",
-      "checked": "2026-12-08"
+      "checked": "2026-12-09"
     },
     {
       "provider": "amd-radeon",
@@ -286,15 +286,20 @@
       "status": "admitted",
       "basis": "capability_pass",
       "bench": {
-        "strict_pass": false,
-        "pass": 13,
+        "strict_pass": true,
+        "pass": 14,
         "applicable": 14,
-        "partial": 1,
+        "partial": 0,
         "fail": 0,
         "error": 0,
         "unsupported": 0,
         "transport_partial": 1,
-        "note": "1 частичная = transport timeout (build_base_01); провалов способности 0; k=3"
+        "note": "перепрогон build_base_01: strict PASS 14/14, канал 0/42; rerun.of — базовый отчёт 1d",
+        "transport": {
+          "lost": 0,
+          "attempts": 42,
+          "retried": 1
+        }
       },
       "faithfulness": {
         "status": "pass",
@@ -310,7 +315,7 @@
         "reason",
         "fast"
       ],
-      "reason": "capability_pass (13/13 доставленных, FAIL 0); transport_partial 1/42 (build_base_01) — метка канала, не модели; free; success 92.9%"
+      "reason": "strict PASS (14/14, канал 0/42); перепрогон таймаутной build_base_01 09.12; free; success 100%"
     },
     {
       "provider": "amd-radeon",
@@ -318,15 +323,20 @@
       "status": "admitted",
       "basis": "capability_pass",
       "bench": {
-        "strict_pass": false,
-        "pass": 11,
+        "strict_pass": true,
+        "pass": 14,
         "applicable": 14,
-        "partial": 3,
+        "partial": 0,
         "fail": 0,
         "error": 0,
         "unsupported": 0,
         "transport_partial": 3,
-        "note": "3 частичные = transport timeout (build_mid_01, vision_base_01, vision_base_02); провалов способности 0; k=3"
+        "note": "перепрогон build_mid_01, vision_base_01/02: strict PASS 14/14, канал 0/42; rerun.of — базовый отчёт 1d",
+        "transport": {
+          "lost": 0,
+          "attempts": 42,
+          "retried": 3
+        }
       },
       "faithfulness": {
         "status": "pass",
@@ -342,7 +352,7 @@
         "reason",
         "vision"
       ],
-      "reason": "capability_pass (11/11 доставленных, FAIL 0); transport_partial 3/42 (build_mid_01, vision_base_01/02) — метка канала; free; success 78.6%"
+      "reason": "strict PASS (14/14, канал 0/42); перепрогон 3 таймаутных задач 09.12; free; success 100%"
     }
   ],
   "revoked": []
