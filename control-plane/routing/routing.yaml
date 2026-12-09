@@ -44,33 +44,38 @@ agent_roles:
 # Состав ограничен пулом владельца (07.12): nvidia, amd-radeon, opencode-go.
 candidates:
   # Состав — ТОЛЬКО admitted + enabled. priority: меньше = раньше.
-  # СЛОВО ВЛАДЕЛЬЦА 08.12: бесплатные сильные модели — высший приоритет (10–29);
-  # платный opencode-go — ниже (90), как резерв. Пока admitted бесплатных нет,
-  # единственный кандидат — платный go flash; при strict PASS бесплатных они встают первыми.
+  # 1d (кафедра): Qwen4-35B-A3B и MiMo-V2.6-Flash — capability_pass (FAIL 0), transport_partial — метка канала.
+  # Free-first: бесплатные Qwen/MiMo выше платного opencode-go (90).
   general:
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   code:
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   build:
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   reason:
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   fast:
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   vision:
-    # admitted vision-модели нет; плагин оставляет пин.
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 10 }
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
   review:
     - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
 
-  # Место для бесплатных сильных моделей (высший приоритет, 10–29) — после strict PASS 1c:
-  #   amd-radeon/GLM-5.3-Flash, Hy4-flash, MiMo-V2.6-Flash, Qwen4-35B-A3B, d3 (amd, бесплатная квота);
-  #   opencode/*-free (Zen), nvidia/* (бесплатная квота). Платный opencode-go — 90, ниже их.
-  # Partial/pending сейчас: DeepSeek-V4.1-Flash (13/14), opencode/deepseek-v4.1-flash-free (лимит),
-  #   opencode-go/deepseek-v4-pro, local-deepseek/*, nvidia/deepseek-ai/deepseek-v4.1-flash,
-  #   minimaxai/minimax-m3.1-flash, moonshotai/kimi-k3, moonshotai/kimi-k3.1-pro,
-  #   stepfun-ai/step-5-preview, z-ai/glm-5.3, z-ai/glm-5.3-flash, zai/glm-5.3-flash
+  # Pending/partial (не в кандидатах): opencode/deepseek-v4.1-flash-free (лимит), opencode-go/gpt-6-luna,
+  #   amd-radeon/GLM-5.3-Flash, Hy4-flash (partial, не fast), DeepSeek-V4.1-Flash (partial), d3 (не прогнан),
+  #   opencode/*-free, local-deepseek/*, nvidia/* (кроме laguna).
 
 classifier:
   enabled: true

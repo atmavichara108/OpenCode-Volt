@@ -283,8 +283,8 @@
     {
       "provider": "amd-radeon",
       "model": "Qwen4-35B-A3B",
-      "status": "partial",
-      "basis": "bench_v0.3",
+      "status": "admitted",
+      "basis": "capability_pass",
       "bench": {
         "strict_pass": false,
         "pass": 13,
@@ -302,13 +302,21 @@
         "checked": "2026-12-09"
       },
       "checked": "2026-12-09",
-      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
+      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "allowed_roles": [
+        "general",
+        "code",
+        "build",
+        "reason",
+        "fast"
+      ],
+      "reason": "capability_pass (13/13 доставленных, FAIL 0); transport_partial 1/42 (build_base_01) — метка канала, не модели; free; success 92.9%"
     },
     {
       "provider": "amd-radeon",
       "model": "MiMo-V2.6-Flash",
-      "status": "partial",
-      "basis": "bench_v0.3",
+      "status": "admitted",
+      "basis": "capability_pass",
       "bench": {
         "strict_pass": false,
         "pass": 11,
@@ -326,7 +334,15 @@
         "checked": "2026-12-09"
       },
       "checked": "2026-12-09",
-      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
+      "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "allowed_roles": [
+        "general",
+        "code",
+        "build",
+        "reason",
+        "vision"
+      ],
+      "reason": "capability_pass (11/11 доставленных, FAIL 0); transport_partial 3/42 (build_mid_01, vision_base_01/02) — метка канала; free; success 78.6%"
     }
   ],
   "revoked": []
