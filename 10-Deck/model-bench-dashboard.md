@@ -30,6 +30,8 @@ sources:
 
 Колонка **Вывод** — сводка по правилам допуска: `admitted` (пропущена), `partial` (частично, только указанные роли), `pending` (ждёт), `absent` (нет), `not-benched` (не проверялась).
 
+Колонка **Роли**: пустой список `allowed_roles` в карточке значит «явного ограничения нет», а не «роль запрещена» — так и показано: `без ограничения`.
+
 ---
 
 ```dataviewjs
@@ -96,7 +98,7 @@ function metrics(key) {
       f4: card.f4 ? String(card.f4) : "—",
       iso: card.isolation_ok === true ? "ок" : (card.isolation_ok === false ? "грязно" : "—"),
       cost: card.cost === null || card.cost === undefined ? "—" : "$" + Number(card.cost).toFixed(6),
-      roles: Array.isArray(card.allowed_roles) && card.allowed_roles.length ? card.allowed_roles.join(", ") : "—",
+      roles: Array.isArray(card.allowed_roles) && card.allowed_roles.length ? card.allowed_roles.join(", ") : "без ограничения",
       checked: card.checked ? String(card.checked) : "—",
       path: card.path,
     };
