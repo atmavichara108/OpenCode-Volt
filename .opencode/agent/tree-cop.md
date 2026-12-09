@@ -1,7 +1,7 @@
 ---
 description: Коп чистоты дерева и выкладки ветки. Зовётся на параллельных сессиях и /ship.
 mode: subagent
-model: anymodel/cx/gpt-5.6-sol
+model: opencode-go/deepseek-v4.1-flash
 temperature: 0.1
 steps: 20
 permission:
