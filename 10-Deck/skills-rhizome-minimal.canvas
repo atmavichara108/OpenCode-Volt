@@ -3,7 +3,7 @@
     {
       "id": "legend",
       "type": "text",
-      "text": "## Ризома скиллов — минимальный вариант\n\nИсточник: `docs/skills/catalog.json`\nСинтез каталога: 2026-12-09T16:46\nДата карты: 2026-12-09\nНет фактов вызовов — метка «вызовов: нет факта».",
+      "text": "## Ризома скиллов — минимальный вариант\n\nИсточник: `docs/skills/catalog.json`\nСинтез каталога: 2026-12-09T17:21\nДата карты: 2026-12-09\nНет фактов вызовов — метка «вызовов: нет факта».",
       "x": 0,
       "y": -240,
       "width": 460,
@@ -133,7 +133,7 @@
     {
       "id": "s11",
       "type": "text",
-      "text": "**parallel-coordination**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий Корабля — почта (ship-mail), ожидания (waits), сбой-захват (bug...\nПуть: .opencode/skills/parallel-coordination/SKILL.md\nsha/12: cbd4e4039909",
+      "text": "**parallel-coordination**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Держать общий такт работы — почта (ship-mail), ожидания (waits), сбой-захват (bugfix-capture), ...\nПуть: .opencode/skills/parallel-coordination/SKILL.md\nsha/12: 14d8eeb6c2e8",
       "x": 1020,
       "y": 540,
       "width": 240,
@@ -143,7 +143,7 @@
     {
       "id": "s12",
       "type": "text",
-      "text": "**parallel-sessions**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий — peer-registry адресация, tree-hygiene чужие правки через tree...\nПуть: .opencode/skills/parallel-sessions/SKILL.md\nsha/12: d873ada12c55",
+      "text": "**parallel-sessions**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Развести сессии по адресам — peer-registry адресация, tree-hygiene чужие правки через tree-cop,...\nПуть: .opencode/skills/parallel-sessions/SKILL.md\nsha/12: e32bb327ea9e",
       "x": 1280,
       "y": 540,
       "width": 240,
@@ -153,7 +153,7 @@
     {
       "id": "s13",
       "type": "text",
-      "text": "**spec-driven-dev**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — спецификация → приёмка → вердиктор. Каждая реализация идёт от утверждённ...\nПуть: .opencode/skills/spec-driven-dev/SKILL.md\nsha/12: 542e7e126eb9",
+      "text": "**spec-driven-dev**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Вести реализацию от спеки — спецификация → приёмка → вердиктор. Каждая реализация идёт от утвер...\nПуть: .opencode/skills/spec-driven-dev/SKILL.md\nsha/12: 25343991361c",
       "x": 1540,
       "y": 540,
       "width": 240,
@@ -163,7 +163,7 @@
     {
       "id": "s14",
       "type": "text",
-      "text": "**spec-first**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — /spec канон, spec-home резолв, BLOCKED без fallback. Использовать при лю...\nПуть: .opencode/skills/spec-first/SKILL.md\nsha/12: 0b8eac6bde7d",
+      "text": "**spec-first**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Найти спеку перед работой — /spec канон, spec-home резолв, BLOCKED без fallback. Использовать п...\nПуть: .opencode/skills/spec-first/SKILL.md\nsha/12: 7c6743b9cff8",
       "x": 240,
       "y": 710,
       "width": 240,
