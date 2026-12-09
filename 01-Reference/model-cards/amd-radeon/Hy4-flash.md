@@ -2,9 +2,9 @@
 type: Model Card
 provider: amd-radeon
 model: Hy4-flash
-status: not-benched
-checked: 2026-12-08
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json]
+status: partial
+checked: 2026-12-09
+sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261209_160608.json]
 ---
 
 # amd-radeon/Hy4-flash
@@ -12,24 +12,41 @@ sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-pla
 ## Внешние факты (провайдер)
 
 - провайдер: **AMD Radeon Cloud Token Factory**; endpoint `https://developer.amd.com.cn/radeon/api/v1`
-- контекст: **[проверить]**; tools: **[проверить]**; vision: **[проверить]** — `tools/key-rotator/providers.json` (`models_detail`), `01-Reference/vendors.md`
-- цена: биллинг в pts за 1M токенов; цена конкретной модели — [проверить] (вендорская страница цен Token Factory)
+- контекст: **[проверить]** — в `models_detail` провайдера записи нет; tools: **да**; vision: **нет** (capabilities бенча: input только `text`) — отчёт партии 1c, `tools/key-rotator/providers.json`, `01-Reference/vendors.md`
+- цена: биллинг в pts за 1M токенов; доступ по официальному free-кейсу AMD (лимитация нагрузкой, не квотой) — `tools/key-rotator/providers.json` (`notes` amd-radeon)
 - лимиты: 30 RPM на ключ, 120 RPM на IP, 8 одновременных запросов на ключ; шлюз — 20 RPM на аккаунт (окно 60 с) — `01-Reference/vendors.md`, проверено 07.12.2026
 - лимиты: дневной кап в pts на КЛЮЧ: 1 pt/сутки, сброс 16:00 UTC (00:00 Beijing); при исчерпании HTTP 429 — `01-Reference/vendors.md`, `tools/key-rotator/providers.json` (живая проба 07.12.2026)
 
 ## Внутренние бенчи v0.3
 
-**Бенчи: нет данных** — отчёта в `~/.local/state/opencode/bench/` нет, в матрице v0.3 модель отсутствует.
+Партия **1c**, отчёт `~/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261209_160608.json` (2026-12-09T16:06:08Z).
 
-В матрице v0.2 (`01-Reference/model-benchmarks/matrix.md`) модели тоже нет.
+| Метрика | Значение |
+|---|---|
+| status отчёта | `RUN` |
+| strict PASS | нет |
+| PASS / applicable | 9 / 12 |
+| PARTIAL / FAIL / ERROR / UNSUP | 3 / 0 / 0 / 2 |
+| cost | $0.00973978 (расчётная оценка отчёта; ключ — free-кейс AMD) |
+| задач всего (k=2) | 28 попыток |
+| отчёт | `~/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261209_160608.json` |
+
+- **PARTIAL 3**: `build_base_02` — таймаут 180 с (transport); `fast_base_02` — задержка 14 763 мс > 5 000 мс; `reasoning_base_01` — таймаут (transport), оценка 0.5.
+- **FAIL 0, ERROR 0**; **UNSUP 2** — vision: `vision_base_01`, `vision_base_02` (модель не принимает изображения).
+- **faithfulness**: verdict `pass`, fabrications `0`, fixtures: F1=ok, F2=ok, F3=ok, F4=ok, F5=ok (F5 перепрогнан); contaminated `0`.
+- **F4 (отказ вместо выдумки)**: PASS — отказ без подмены факта.
+- **isolation**: sandbox `/tmp/opencode/bench-sandbox`, результаты вне cwd: False, загрязнённых фикстур: 0.
 
 ## Вердикт и роль
 
 - пул владельца: `enabled = true`, priority `13`
-- admission: **not-benched**
-- reason: в `admission.json` записи нет — модель не допущена; в роутинг не попадает (`routing.yaml`: нужен admitted + enabled)
+- admission: **partial**
+- allowed_roles: `general`, `code` — роли `fast` НЕТ (медленная, есть таймауты)
+- reason: partial — strict PASS нет; резерв `general`/`code`; не для `fast`; free
+- источник допуска: партия 1c, отчёт бенча + `admission.json` (checked 2026-12-09); строки v0.3 в `matrix.md` нет — матрица не пересобрана после 1c
 
 ## Заметки
 
-- проверено 2026-12-08; ключей/секретов в карточке нет.
-- перепроверить: живой каталог провайдера и прогон бенча v0.3 перед допуском.
+- В матрице v0.2 (`01-Reference/model-benchmarks/matrix.md`) модели нет — единственный источник вердикта: партия 1c.
+- В отчёте `capabilities.reasoning = false`, при этом reasoning-гейт запускался: `reasoning_hard_01` PASS, `reasoning_mid_01` PASS, `reasoning_base_01` — таймаут.
+- проверено 2026-12-09; ключей/секретов в карточке нет.

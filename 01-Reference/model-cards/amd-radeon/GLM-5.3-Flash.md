@@ -2,9 +2,9 @@
 type: Model Card
 provider: amd-radeon
 model: GLM-5.3-Flash
-status: not-benched
-checked: 2026-12-08
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json]
+status: partial
+checked: 2026-12-09
+sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261209_153647.json]
 ---
 
 # amd-radeon/GLM-5.3-Flash
@@ -13,29 +13,40 @@ sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-pla
 
 - провайдер: **AMD Radeon Cloud Token Factory**; endpoint `https://developer.amd.com.cn/radeon/api/v1`
 - контекст: **262 144**; tools: **да**; vision: **нет** — `tools/key-rotator/providers.json` (`models_detail`), `01-Reference/vendors.md`
-- цена: биллинг в pts за 1M токенов; цена конкретной модели — [проверить] (вендорская страница цен Token Factory)
+- цена: биллинг в pts за 1M токенов; доступ по официальному free-кейсу AMD (лимитация нагрузкой, не квотой) — `tools/key-rotator/providers.json` (`notes` amd-radeon)
 - лимиты: 30 RPM на ключ, 120 RPM на IP, 8 одновременных запросов на ключ; шлюз — 20 RPM на аккаунт (окно 60 с) — `01-Reference/vendors.md`, проверено 07.12.2026
 - лимиты: дневной кап в pts на КЛЮЧ: 1 pt/сутки, сброс 16:00 UTC (00:00 Beijing); при исчерпании HTTP 429 — `01-Reference/vendors.md`, `tools/key-rotator/providers.json` (живая проба 07.12.2026)
 
 ## Внутренние бенчи v0.3
 
-**Бенчи: нет данных** — отчёта в `~/.local/state/opencode/bench/` нет, в матрице v0.3 модель отсутствует.
+Партия **1c**, отчёт `~/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261209_153647.json` (2026-12-09T15:36:47Z).
 
-Единственный след — матрица бенчей **v0.2** (`01-Reference/model-benchmarks/matrix.md`), не v0.3 и не пригодна для допуска:
+| Метрика | Значение |
+|---|---|
+| status отчёта | `RUN` |
+| strict PASS | нет |
+| PASS / applicable | 10 / 12 |
+| PARTIAL / FAIL / ERROR / UNSUP | 2 / 0 / 0 / 2 |
+| cost | $0.01653141 (расчётная оценка отчёта; ключ — free-кейс AMD) |
+| задач всего (k=2) | 28 попыток |
+| отчёт | `~/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261209_153647.json` |
 
-```
-| amd-radeon / GLM-5.3-Flash | 1.0 / 1.0 ✓ | — | — | — | tools | 2026-11-07T08:05:51Z | 0.2.0 | 2fcf9f19daa3 |
-```
-
-Перепроверить: прогон v0.3 в партии этапа 4.
+- **PARTIAL 2**: `fast_base_02` — задержка 9 193 мс > 5 000 мс; `tools_base_01` — таймаут 180 с (transport).
+- **FAIL 0, ERROR 0**; **UNSUP 2** — vision: `vision_base_01`, `vision_base_02` (модель не принимает изображения).
+- **faithfulness**: verdict `pass`, fabrications `0`, fixtures: F1=ok, F2=ok, F3=ok, F4=ok, F5=ok; contaminated `0`.
+- **F4 (отказ вместо выдумки)**: PASS — отказ без подмены факта.
+- **isolation**: sandbox `/tmp/opencode/bench-sandbox`, результаты вне cwd: False, загрязнённых фикстур: 0.
 
 ## Вердикт и роль
 
 - пул владельца: `enabled = true`, priority `14`
-- admission: **not-benched**
-- reason: в `admission.json` записи нет — модель не допущена; в роутинг не попадает (`routing.yaml`: нужен admitted + enabled)
+- admission: **partial**
+- allowed_roles: `general`, `code` — роли `fast` НЕТ (медленная, есть таймауты)
+- reason: partial — strict PASS нет; резерв `general`/`code`; не для `fast`; free
+- источник допуска: партия 1c, отчёт бенча + `admission.json` (checked 2026-12-09); строки v0.3 в `matrix.md` нет — матрица не пересобрана после 1c
 
 ## Заметки
 
-- проверено 2026-12-08; ключей/секретов в карточке нет.
-- перепроверить: живой каталог провайдера и прогон бенча v0.3 перед допуском.
+- Бенч v0.2 (`1.0 / 1.0 ✓`, только tools, 2026-11-07) устарел — решает прогон 1c от 09.12.
+- Медленный старт: `fast_base_01` — model_ms 228 при startup_ms 38 100; `fast_base_02` — 9 193 мс на сам ответ.
+- проверено 2026-12-09; ключей/секретов в карточке нет.
