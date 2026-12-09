@@ -1,0 +1,588 @@
+{
+  "nodes": [
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "## Ризома скиллов — минимальный вариант\n\nИсточник: `docs/skills/catalog.json`\nСинтез каталога: 2026-12-09T14:37\nДата карты: 2026-12-09\nНет фактов вызовов — метка «вызовов: нет факта».",
+      "x": 0,
+      "y": -240,
+      "width": 460,
+      "height": 190,
+      "color": "6"
+    },
+    {
+      "id": "layer-global",
+      "type": "group",
+      "label": "01 · Общий слой",
+      "x": 0,
+      "y": 0,
+      "width": 1560,
+      "height": 420,
+      "color": "1"
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "**goal-loop**\n\nСлой: global\nСтатус: рабочий\nНазначение: Работа пунктами по цели — обязательный протокол для любой задачи от трёх шагов, длинной работы,...\nПуть: ~/.config/opencode/skills/goal-loop/SKILL.md\nsha/12: c91339332c44",
+      "x": 240,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "**tsu-comms**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №2 «Коммуникация/отладка» — мандат ведомству, калибровка адресов, диагностика кан...\nПуть: ~/.config/opencode/skills/tsu-comms/SKILL.md\nsha/12: 74ce17e295d4",
+      "x": 500,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "s3",
+      "type": "text",
+      "text": "**tsu-coordination**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №5 «Координация сложносоставных действий 3+ ведомств» — мультиведомственные конту...\nПуть: ~/.config/opencode/skills/tsu-coordination/SKILL.md\nsha/12: 1f2061e6e53a",
+      "x": 760,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "s4",
+      "type": "text",
+      "text": "**tsu-ministry**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №4 «Модернизация и создание ведомств» — калибровка ведомств/отделов/переездов по ...\nПуть: ~/.config/opencode/skills/tsu-ministry/SKILL.md\nsha/12: 84fb685c5f03",
+      "x": 1020,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "s5",
+      "type": "text",
+      "text": "**tsu-status**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №1 «Статус» — сводка живых линий Корабля: что работает, что ждёт слова владельца,...\nПуть: ~/.config/opencode/skills/tsu-status/SKILL.md\nsha/12: e2a99da3321b",
+      "x": 1280,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "s6",
+      "type": "text",
+      "text": "**tsu-synthesis**\n\nСлой: global\nСтатус: рабочий\nНазначение: Сверхнавык ЦУ №3 «Сведение + реестр решений + конфликты» — канонизация слов владельца, ведение ...\nПуть: ~/.config/opencode/skills/tsu-synthesis/SKILL.md\nsha/12: 8224e9084e03",
+      "x": 1540,
+      "y": 80,
+      "width": 240,
+      "height": 150,
+      "color": "1"
+    },
+    {
+      "id": "layer-dotfiles",
+      "type": "group",
+      "label": "02 · Dotfiles",
+      "x": 0,
+      "y": 460,
+      "width": 1560,
+      "height": 420,
+      "color": "2"
+    },
+    {
+      "id": "s7",
+      "type": "text",
+      "text": "**code-over-doc**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Канон против факта (Р-121) — если документация (включая AGENTS.md и любой канон) противоречит с...\nПуть: .opencode/skills/code-over-doc/SKILL.md\nsha/12: b21691dd2462",
+      "x": 240,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s8",
+      "type": "text",
+      "text": "**goal**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Автономное доведение задачи до результата через /goal в OpenCode 2.2.1+. Режим одной цели: obje...\nПуть: .opencode/skills/goal/SKILL.md\nsha/12: 652680485596",
+      "x": 500,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s9",
+      "type": "text",
+      "text": "**letters-communication**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Письма-коммуникации Корабля — формат письма по Р-090, линт-гейт перед отправкой (lint_letter.py...\nПуть: .opencode/skills/letters-communication/SKILL.md\nsha/12: f961eab8b733",
+      "x": 760,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s10",
+      "type": "text",
+      "text": "**parallel-coordination**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий Корабля — почта (ship-mail), ожидания (waits), сбой-захват (bug...\nПуть: .opencode/skills/parallel-coordination/SKILL.md\nsha/12: cbd4e4039909",
+      "x": 1020,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s11",
+      "type": "text",
+      "text": "**parallel-sessions**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Координация параллельных сессий — peer-registry адресация, tree-hygiene чужие правки через tree...\nПуть: .opencode/skills/parallel-sessions/SKILL.md\nsha/12: d873ada12c55",
+      "x": 1280,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s12",
+      "type": "text",
+      "text": "**spec-driven-dev**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — спецификация → приёмка → вердиктор. Каждая реализация идёт от утверждённ...\nПуть: .opencode/skills/spec-driven-dev/SKILL.md\nsha/12: 542e7e126eb9",
+      "x": 1540,
+      "y": 540,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s13",
+      "type": "text",
+      "text": "**spec-first**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Разработка по спекам — /spec канон, spec-home резолв, BLOCKED без fallback. Использовать при лю...\nПуть: .opencode/skills/spec-first/SKILL.md\nsha/12: 0b8eac6bde7d",
+      "x": 240,
+      "y": 710,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s14",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Чистое рабочее дерево при параллельной работе в dotfiles — одна task-ветка = один сюжет, до сме...\nПуть: .opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 500,
+      "y": 710,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "s15",
+      "type": "text",
+      "text": "**waits-registry**\n\nСлой: dotfiles\nСтатус: рабочий\nНазначение: Реестр ожиданий Корабля — waits.py (add/done/list/overdue/ping), TTL, пинки, дедлайны, пришивка...\nПуть: .opencode/skills/waits-registry/SKILL.md\nsha/12: 2f74012e7375",
+      "x": 760,
+      "y": 710,
+      "width": 240,
+      "height": 150,
+      "color": "2"
+    },
+    {
+      "id": "layer-vault",
+      "type": "group",
+      "label": "03 · Волт",
+      "x": 0,
+      "y": 920,
+      "width": 1560,
+      "height": 420,
+      "color": "3"
+    },
+    {
+      "id": "s16",
+      "type": "text",
+      "text": "**capability-routing**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Scoped routing guidance for named capabilities.\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/capability-routing/SKILL.md\nsha/12: e20941915a81",
+      "x": 240,
+      "y": 1000,
+      "width": 240,
+      "height": 150,
+      "color": "3"
+    },
+    {
+      "id": "s17",
+      "type": "text",
+      "text": "**capture**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Извлечение постов из Telegram-группы @inbox_tools по теме и их классификация. Использовать когд...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/capture/SKILL.md\nsha/12: fa6e30eb10d6",
+      "x": 500,
+      "y": 1000,
+      "width": 240,
+      "height": 150,
+      "color": "3"
+    },
+    {
+      "id": "s18",
+      "type": "text",
+      "text": "**decision-queue**\n\nСлой: vault\nСтатус: рабочий\nНазначение: \"Decision queue management: create, list, resolve dilemma cards. Use when permission blocked, U...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/decision-queue/SKILL.md\nsha/12: 939c02cd2c87",
+      "x": 760,
+      "y": 1000,
+      "width": 240,
+      "height": 150,
+      "color": "3"
+    },
+    {
+      "id": "s19",
+      "type": "text",
+      "text": "**spec-write-routing**\n\nСлой: vault\nСтатус: рабочий\nНазначение: Use when the user asks to write or create an execution spec for a named project; route the file...\nПуть: ~/Projects/OpenCode-Vault/.opencode/skills/spec-write-routing/SKILL.md\nsha/12: 4cb51248d2ba",
+      "x": 1020,
+      "y": 1000,
+      "width": 240,
+      "height": 150,
+      "color": "3"
+    },
+    {
+      "id": "layer-ssa",
+      "type": "group",
+      "label": "04 · SSA",
+      "x": 0,
+      "y": 1380,
+      "width": 1560,
+      "height": 420,
+      "color": "4"
+    },
+    {
+      "id": "s20",
+      "type": "text",
+      "text": "**bootstrap-assess**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Оценка reuse при заводе нового продукта — что переиспользуется из module-registry. Только анали...\nПуть: ~/Projects/SSA/control/.opencode/skills/bootstrap-assess/SKILL.md\nsha/12: 0f4f09c910e4",
+      "x": 240,
+      "y": 1460,
+      "width": 240,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "s21",
+      "type": "text",
+      "text": "**cross-status**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Кросс-продуктовый свод — статусы, роадмап, задачи, решения, проблемы, техдолг. Читает product-р...\nПуть: ~/Projects/SSA/control/.opencode/skills/cross-status/SKILL.md\nsha/12: b6e37332a823",
+      "x": 500,
+      "y": 1460,
+      "width": 240,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "s22",
+      "type": "text",
+      "text": "**module-registry**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Реестр переиспользуемых модулей и версий их схем. Использовать при оценке reuse и контроле верс...\nПуть: ~/Projects/SSA/control/.opencode/skills/module-registry/SKILL.md\nsha/12: fdec3ce45268",
+      "x": 760,
+      "y": 1460,
+      "width": 240,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "s23",
+      "type": "text",
+      "text": "**portfolio-registry**\n\nСлой: ssa\nСтатус: рабочий\nНазначение: Читать и обновлять реестр портфеля SSA — какие продукты, где repo, где spec-home. Использовать ...\nПуть: ~/Projects/SSA/control/.opencode/skills/portfolio-registry/SKILL.md\nsha/12: 745f009f512a",
+      "x": 1020,
+      "y": 1460,
+      "width": 240,
+      "height": 150,
+      "color": "4"
+    },
+    {
+      "id": "layer-ekstasis",
+      "type": "group",
+      "label": "05 · Экстазис",
+      "x": 0,
+      "y": 1840,
+      "width": 1560,
+      "height": 420,
+      "color": "5"
+    },
+    {
+      "id": "s24",
+      "type": "text",
+      "text": "**literary-workflow**\n\nСлой: ekstasis\nСтатус: рабочий\nНазначение: Детерминированный workflow Ekstasis: когда куратор сохраняет отчёт чтеца или критика, применяет...\nПуть: ~/Projects/Ekstasis/.opencode/skills/literary-workflow/SKILL.md\nsha/12: beafca21d57f",
+      "x": 240,
+      "y": 1920,
+      "width": 240,
+      "height": 150,
+      "color": "5"
+    },
+    {
+      "id": "layer-dead",
+      "type": "group",
+      "label": "06 · Мёртвые копии",
+      "x": 0,
+      "y": 2300,
+      "width": 1560,
+      "height": 420,
+      "color": "6"
+    },
+    {
+      "id": "s25",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/agents-a-20261020/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/agents-a-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 240,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s26",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/agents-a-fix-20261020/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/agents-a-fix-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 500,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s27",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/i53-lineage-20261016/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/i53-lineage-20261016/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 760,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s28",
+      "type": "text",
+      "text": "**goal**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/goal/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/goal/SKILL.md\nsha/12: 939c985af7cc",
+      "x": 1020,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s29",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/mcode-launcher-20261101/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 1280,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s30",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/obsidian-servant-20261021/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/obsidian-servant-20261021/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 1540,
+      "y": 2380,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s31",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/rudr-a2-20261021/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/rudr-a2-20261021/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 240,
+      "y": 2550,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    },
+    {
+      "id": "s32",
+      "type": "text",
+      "text": "**tree-hygiene**\n\nСлой: dead\nСтатус: мёртвая копия\nНазначение: ~/Projects/dotfiles-tasks/todo-exp-20261020/.opencode/skills/tree-hygiene/SKILL.md\nПуть: ~/Projects/dotfiles-tasks/todo-exp-20261020/.opencode/skills/tree-hygiene/SKILL.md\nsha/12: fe8b7ea098fd",
+      "x": 500,
+      "y": 2550,
+      "width": 240,
+      "height": 150,
+      "color": "6"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "layer-global",
+      "toNode": "s1",
+      "label": "слой"
+    },
+    {
+      "id": "e2",
+      "fromNode": "layer-global",
+      "toNode": "s2",
+      "label": "слой"
+    },
+    {
+      "id": "e3",
+      "fromNode": "layer-global",
+      "toNode": "s3",
+      "label": "слой"
+    },
+    {
+      "id": "e4",
+      "fromNode": "layer-global",
+      "toNode": "s4",
+      "label": "слой"
+    },
+    {
+      "id": "e5",
+      "fromNode": "layer-global",
+      "toNode": "s5",
+      "label": "слой"
+    },
+    {
+      "id": "e6",
+      "fromNode": "layer-global",
+      "toNode": "s6",
+      "label": "слой"
+    },
+    {
+      "id": "e7",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s7",
+      "label": "слой"
+    },
+    {
+      "id": "e8",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s8",
+      "label": "слой"
+    },
+    {
+      "id": "e9",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s9",
+      "label": "слой"
+    },
+    {
+      "id": "e10",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s10",
+      "label": "слой"
+    },
+    {
+      "id": "e11",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s11",
+      "label": "слой"
+    },
+    {
+      "id": "e12",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s12",
+      "label": "слой"
+    },
+    {
+      "id": "e13",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s13",
+      "label": "слой"
+    },
+    {
+      "id": "e14",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s14",
+      "label": "слой"
+    },
+    {
+      "id": "e15",
+      "fromNode": "layer-dotfiles",
+      "toNode": "s15",
+      "label": "слой"
+    },
+    {
+      "id": "e16",
+      "fromNode": "layer-vault",
+      "toNode": "s16",
+      "label": "слой"
+    },
+    {
+      "id": "e17",
+      "fromNode": "layer-vault",
+      "toNode": "s17",
+      "label": "слой"
+    },
+    {
+      "id": "e18",
+      "fromNode": "layer-vault",
+      "toNode": "s18",
+      "label": "слой"
+    },
+    {
+      "id": "e19",
+      "fromNode": "layer-vault",
+      "toNode": "s19",
+      "label": "слой"
+    },
+    {
+      "id": "e20",
+      "fromNode": "layer-ssa",
+      "toNode": "s20",
+      "label": "слой"
+    },
+    {
+      "id": "e21",
+      "fromNode": "layer-ssa",
+      "toNode": "s21",
+      "label": "слой"
+    },
+    {
+      "id": "e22",
+      "fromNode": "layer-ssa",
+      "toNode": "s22",
+      "label": "слой"
+    },
+    {
+      "id": "e23",
+      "fromNode": "layer-ssa",
+      "toNode": "s23",
+      "label": "слой"
+    },
+    {
+      "id": "e24",
+      "fromNode": "layer-ekstasis",
+      "toNode": "s24",
+      "label": "слой"
+    },
+    {
+      "id": "e25",
+      "fromNode": "layer-dead",
+      "toNode": "s25",
+      "label": "слой"
+    },
+    {
+      "id": "e26",
+      "fromNode": "layer-dead",
+      "toNode": "s26",
+      "label": "слой"
+    },
+    {
+      "id": "e27",
+      "fromNode": "layer-dead",
+      "toNode": "s27",
+      "label": "слой"
+    },
+    {
+      "id": "e28",
+      "fromNode": "layer-dead",
+      "toNode": "s28",
+      "label": "слой"
+    },
+    {
+      "id": "e29",
+      "fromNode": "layer-dead",
+      "toNode": "s29",
+      "label": "слой"
+    },
+    {
+      "id": "e30",
+      "fromNode": "layer-dead",
+      "toNode": "s30",
+      "label": "слой"
+    },
+    {
+      "id": "e31",
+      "fromNode": "layer-dead",
+      "toNode": "s31",
+      "label": "слой"
+    },
+    {
+      "id": "e32",
+      "fromNode": "layer-dead",
+      "toNode": "s32",
+      "label": "слой"
+    }
+  ]
+}
