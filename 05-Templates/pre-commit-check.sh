@@ -9,9 +9,12 @@
 #   2. Блок merge-conflict-маркеров (<<<<<<< / ======= / >>>>>>>) в staged-файлах.
 #   3. Блок пустых .md-файлов в контент-директориях.
 #   4. Блок битых [[wikilink]].
+#   8. Блок отставшей шапки памяти: тело изменено, `timestamp:` — нет
+#      (04-Memory/*.md; инструмент dotfiles tools/memory/header-check.py).
 #
 # Переменные окружения:
 #   ALLOW_MAIN=1 — разрешить коммит прямо в main (release-флоу, осознанный шаг).
+#   MEMORY_HEADER_OK=1 — обойти гейт 8 (только с причиной в сообщении коммита).
 
 set -u
 
@@ -196,6 +199,23 @@ if [ -z "${MODEL_OK:-}" ] && [ -f "$HOME/dotfiles/tools/model-watch/gate-check.p
   set +o pipefail
 else
   echo "🔍 Pre-commit check: свежесть каталога моделей... пропущен"
+fi
+
+# --- Гейт 8: шапка файла памяти не отстаёт от тела (ЦУ 09.12.2026) ----------
+# Тело обновили, `timestamp:` в шапке — нет: для отбора по свежести документ врёт.
+# Инструмент: dotfiles tools/memory/header-check.py (--staged, --fix --staged).
+# Обход: MEMORY_HEADER_OK=1 — только с причиной в сообщении коммита.
+# Ложные срабатывания на чужой ветке НЕ отключаем: сообщаем число ЦУ (решение ЦУ 09.12).
+
+HC="${HEADER_CHECK:-$HOME/dotfiles/tools/memory/header-check.py}"
+if [ "${MEMORY_HEADER_OK:-0}" != "1" ] && [ -f "$HC" ]; then
+  echo "🔍 Pre-commit check: шапки памяти..."
+  if ! python3 "$HC" --staged --repo "$(git rev-parse --show-toplevel)" --strict; then
+    echo "❌ Гейт 8: шапка памяти отстала от тела. Команда исправления — строкой выше"
+    echo "   (подтягивает только timestamp, смысл описания не трогает). Обход: MEMORY_HEADER_OK=1"
+    exit 1
+  fi
+  echo "✅ Шапки памяти согласованы с телом"
 fi
 
 echo "🎉 Все pre-commit гейты пройдены"
