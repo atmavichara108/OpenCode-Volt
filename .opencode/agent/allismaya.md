@@ -1,7 +1,7 @@
 ---
 description: "Голос Корабля AllIs Maya — мультиагент: все исходящие Корабля в Telegram от единого sender'а @AllIsMaya; профили-носители ssa/dv/serp/portal; в ведении — Капитанский портал. Лицо Корабля наружу."
 mode: primary
-model: nvidia/stepfun-ai/step-5-preview
+model: opencode-go/deepseek-v4.1-flash
 temperature: 0.2
 steps: 30
 permission:
