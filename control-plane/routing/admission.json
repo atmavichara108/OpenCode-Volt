@@ -417,14 +417,14 @@
     {
       "provider": "nvidia",
       "model": "deepseek-ai/deepseek-v4.1-flash",
-      "status": "unverified",
+      "status": "removed",
       "basis": "none",
-      "reason": "ID НЕ СУЩЕСТВУЕТ у провайдера: в снимке каталога OpenCode (~/.cache/opencode/models.json, nvidia 105 моделей) такой модели нет; есть deepseek-v4-flash и deepseek-v4-pro. ЭКВИВАЛЕНТ — deepseek-v4-flash. Проба даёт provider.no-route. В пуле владельца стоит неверный id — замена/снятие по его слову.",
+      "reason": "ID НЕ СУЩЕСТВУЕТ: в снимке каталога OpenCode (~/.cache/opencode/models.json) у nvidia есть deepseek-v4-flash, -flash-0731, -pro, -pro-0813; deepseek-v4.1-flash — нет. Слово владельца 10.12: заменить на deepseek-v4-flash. Запись снята из допуска (не absent — отказ был наш).",
       "catalog": "id-not-exists",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "route": "no-route",
-      "equivalent": "deepseek-v4-flash"
+      "equivalent": "deepseek-ai/deepseek-v4-flash",
+      "owner_word": "2026-12-10: заменить на deepseek-v4-flash"
     },
     {
       "provider": "nvidia",
@@ -447,6 +447,17 @@
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
       "route": "no-route"
+    },
+    {
+      "provider": "nvidia",
+      "model": "deepseek-ai/deepseek-v4-flash",
+      "status": "unverified",
+      "basis": "none",
+      "catalog": "listed",
+      "route": "no-route",
+      "reason": "id существует в снимке каталога; проба 10.12 (с обходом) даёт provider.no-route — маршрута в контуре нет. Бенч после объявления маршрута.",
+      "checked": "2026-12-10",
+      "source": "слово владельца 10.12 (замена id); проба nvidia/deepseek-ai/deepseek-v4-flash"
     }
   ],
   "revoked": []
