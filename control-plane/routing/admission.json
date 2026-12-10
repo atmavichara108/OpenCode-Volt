@@ -350,9 +350,11 @@
         "code",
         "build",
         "reason",
-        "vision"
+        "vision",
+        "fast"
       ],
-      "reason": "strict PASS (14/14, канал 0/42); перепрогон 3 таймаутных задач 09.12; free; success 100%"
+      "reason": "strict PASS (14/14, канал 0/42); перепрогон 3 таймаутных задач 09.12; free; success 100%",
+      "note_roles": "F-1 review 10.12: fast добавлен — бенч v0.3 включает fast_base_01/02, strict PASS 14/14"
     },
     {
       "provider": "amd-radeon",
