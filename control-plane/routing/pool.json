@@ -1,0 +1,219 @@
+{
+  "meta": {
+    "schema": "key-rotator/pool/1",
+    "note": "Восстановлено из снимка выбора владельца 08.12 (316dd6ce) после потери каталога routing в общем дереве; pool.json пишет только pool-ui.",
+    "word": "кликабельный список с чекбоксами вкл/откл + порядок (владелец, 07.12.2026)"
+  },
+  "updated": "2026-12-10T11:31:26Z",
+  "providers": {
+    "opencode": {
+      "enabled": true,
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "enabled": true,
+          "priority": 85
+        },
+        "deepseek-v4-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "fledge-alpha-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "flint-40b-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "glm-5-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "glm-5.3-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "hy3-preview-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "hy4-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "laguna-s-2.1-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "ling-3.0-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "ling-3.1-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "ll-alpha-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "longcat-2.5-preview-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "mimo-v2-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "mimo-v2-pro-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "mimo-v2.6-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "minimax-m3-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "minimax-m3.1-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "muse-spark-1.3-contributor-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "pulse-alpha-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "qwen4-max-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "seaglass-alpha-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "step-5-preview-free": {
+          "enabled": true,
+          "priority": 0
+        }
+      }
+    },
+    "opencode-go": {
+      "enabled": true,
+      "models": {
+        "deepseek-v4.1-flash": {
+          "enabled": true,
+          "priority": 70
+        },
+        "deepseek-v4.1-flash-free": {
+          "enabled": true,
+          "priority": 0
+        },
+        "gpt-6-luna": {
+          "enabled": true,
+          "priority": 0
+        }
+      }
+    },
+    "nvidia": {
+      "enabled": true,
+      "models": {
+        "meta/muse-glimmer-30b": {
+          "enabled": false,
+          "priority": 60,
+          "auto_disabled": {
+            "reason": "absent: в /v1/models nvidia 08.12 модель отсутствует (404); в статическом каталоге тоже нет",
+            "at": "2026-12-08"
+          }
+        },
+        "poolside/laguna-xs-2.1": {
+          "enabled": true,
+          "priority": 50
+        },
+        "deepseek-ai/deepseek-v4.1-flash": {
+          "enabled": true,
+          "priority": 0
+        },
+        "minimaxai/minimax-m3.1-flash": {
+          "enabled": true,
+          "priority": 0
+        },
+        "moonshotai/kimi-k3": {
+          "enabled": true,
+          "priority": 0
+        },
+        "moonshotai/kimi-k3.1-pro": {
+          "enabled": true,
+          "priority": 0
+        },
+        "stepfun-ai/step-5-preview": {
+          "enabled": true,
+          "priority": 0
+        },
+        "z-ai/glm-5.3": {
+          "enabled": true,
+          "priority": 0
+        },
+        "z-ai/glm-5.3-flash": {
+          "enabled": true,
+          "priority": 0
+        }
+      }
+    },
+    "amd-radeon": {
+      "enabled": true,
+      "models": {
+        "DeepSeek-V4.1-Flash": {
+          "enabled": true,
+          "priority": 17
+        },
+        "DeepSeek-V4-Flash": {
+          "enabled": true,
+          "priority": 16
+        },
+        "DeepSeek-V4-Flash-Vision-Exp": {
+          "enabled": false,
+          "priority": 15,
+          "auto_disabled": {
+            "reason": "absent: в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет)",
+            "at": "2026-12-08"
+          }
+        },
+        "GLM-5.3-Flash": {
+          "enabled": true,
+          "priority": 14
+        },
+        "Hy4-flash": {
+          "enabled": true,
+          "priority": 13
+        },
+        "MiMo-V2.6-Flash": {
+          "enabled": true,
+          "priority": 12
+        },
+        "Qwen4-35B-A3B": {
+          "enabled": true,
+          "priority": 11
+        },
+        "d3": {
+          "enabled": false,
+          "priority": 10
+        }
+      }
+    },
+    "zai": {
+      "enabled": true,
+      "models": {
+        "glm-5.3-flash": {
+          "enabled": true,
+          "priority": 0
+        }
+      }
+    }
+  }
+}
