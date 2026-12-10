@@ -436,12 +436,30 @@
     {
       "provider": "nvidia",
       "model": "moonshotai/kimi-k3.1-pro",
-      "status": "unverified",
-      "basis": "none",
+      "status": "partial",
+      "basis": "bench_v0.3",
       "reason": "Проба 10.12: HTTP 429 «Service temporarily overloaded» — внешняя перегрузка, не вердикт; повтор после спада.",
       "checked": "2026-12-10",
-      "source": "кафедра e421d44ba9eb",
-      "catalog": "listed"
+      "source": "кафедра d1ee0ec451c2; отчёт nvidia_moonshotai_kimi-k3.1-pro/20261210_180821.json",
+      "catalog": "listed",
+      "allowed_roles": [
+        "build",
+        "reason",
+        "code"
+      ],
+      "bench": {
+        "pass": 11,
+        "partial": 2,
+        "fail": 1,
+        "error": 0,
+        "applicable": 14,
+        "strict_pass": false,
+        "note": "провал класса fast: fast_base_02 лучший замер 11.4с при пороге 5с (не конкуренция канала); reasoning_hard_01 timeout"
+      },
+      "faithfulness": {
+        "status": "incomplete",
+        "reason": "F4/F5 timeout — не отказ и не фабрикация; нужен повтор двух fixtures"
+      }
     },
     {
       "provider": "nvidia",
