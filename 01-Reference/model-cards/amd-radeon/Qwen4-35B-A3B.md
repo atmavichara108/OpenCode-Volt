@@ -27,7 +27,8 @@ allowed_roles: [general, code, build, reason, fast]
 - провайдер: **AMD Radeon Cloud Token Factory**; endpoint `https://developer.amd.com.cn/radeon/api/v1`
 - контекст: **200 000** (живой каталог `opencode --standalone models`, 10.12); input: text+image — `tools/key-rotator/providers.json` (`models_detail`), `01-Reference/vendors.md`
 - tools: **работает** — живая проба 10.12: 64 MCP-инструмента (`openscreen mcp`), вызов `listProjects` → 10 проектов
-- vision: **кадр принимает** — живая проба 10.12: тест 320×180 (3 цветных прямоугольника) описан верно («красный, синий, зелёный»); cost 2.99e-05 за прогон с изображением
+- vision: **принимает** — 10.12: PNG 320×180 (3 прямоугольника — верно) и **JPEG 1792×1080 156 КБ** (реальный кадр УАС: терминал, отчёт openscreen, tmux, веб-камера — описание точное); cost 2.99e-05 за прогон с изображением
+- роль `vision` в routing: **priority 10** (единственная vision-модель пула с 10.12)
 - цена: биллинг в pts за 1M токенов; цена конкретной модели — [проверить] (вендорская страница цен Token Factory)
 - лимиты: 30 RPM на ключ, 120 RPM на IP, 8 одновременных запросов на ключ; шлюз — 20 RPM на аккаунт (окно 60 с) — `01-Reference/vendors.md`, проверено 07.12.2026
 - лимиты: дневной кап в pts на КЛЮЧ: 1 pt/сутки, сброс 16:00 UTC (00:00 Beijing); при исчерпании HTTP 429 — `01-Reference/vendors.md`, `tools/key-rotator/providers.json` (живая проба 07.12.2026)
