@@ -68,7 +68,7 @@ step-5-preview-free
 
 `nvidia` (2): `moonshotai/kimi-k3`, `z-ai/glm-5.3`
 
-### ALIVE — 8 строк, работают
+### ALIVE — 9 строк, работают (8 в первом проходе + 1 после повтора)
 
 ```text
 opencode/deepseek-v4.1-flash-free        ← самая ценная: бесплатная, priority 85
@@ -79,6 +79,7 @@ opencode-go/deepseek-v4.1-flash          ← платная подписка в�
 opencode-go/gpt-6-luna                   ← нужна для решения по пину tree-cop/librarian
 nvidia/poolside/laguna-xs-2.1
 nvidia/stepfun-ai/step-5-preview
+nvidia/minimaxai/minimax-m3.1-flash   ← после повтора: первый таймаут был конкуренцией
 ```
 
 Живой каталог `opencode` — 13 моделей, из них 4 в пуле; остальные 9 вне выбора
