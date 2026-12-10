@@ -143,3 +143,9 @@ Append-only журнал проверок по §6 процедуры («про�
 - Результат: ключи хранятся в БД: `nvidia | Nvidia | active=1`, а также `zai`, `opencode-go`, `groq`, `github-copilot`, `amd`, `lunaroute`, `newapi`. Файл `~/.local/share/opencode/auth.json` — устаревший путь: 13 провайдеров, nvidia и zai отсутствуют.
 - Вердикт: утверждение «ключа nvidia нет» неверно (проверялось по устаревшему файлу). Объявление `glm-5.3`/`kimi-k3` не заблокировано ключом. Инструмент `~/dotfiles/tools/bench/providers.py` читает `auth.json` → для nvidia и zai всегда `UNVERIFIED`; дефект инструмента, не провайдера.
 - В реестре обновлено: `01-Reference/model-benchmarks/catalog-vs-pool-20261210.md` — раздел «Откуда берётся список маршрутов».
+
+### 2026-12-10 (16:18) — прямой /models nvidia: 33 модели; каталог показывал 17; deepseek/kimi-k3/glm-5.3 у провайдера отсутствуют
+- Инструмент: `providers.availability()` после починки `providers.py` (ключ берётся из `credential` в `opencode.db`), прямой `/models` у nvidia.
+- Результат: у провайдера 33 модели (каталог OpenCode — 17). RUNNABLE: glm-5.3-flash, kimi-k3.1-pro, step-5-preview, minimax-m3.1-flash, laguna-xs-2.1, nemotron-серия. GONE (нет у провайдера): deepseek-v4.1-flash, deepseek-v4-flash (deepseek у nvidia отсутствует вовсе), kimi-k3, glm-5.3 (есть только flash и k3.1-pro).
+- Вердикт: по трём спорным id объявлять в контуре нечего — их нет у провайдера; строку `deepseek-v4.1-flash` в пуле снять, замены нет. `zai`: ключ активен, базовый адрес по каталогу `https://api.z.ai/api/paas/v4`.
+- В реестре обновлено: `01-Reference/model-benchmarks/catalog-vs-pool-20261210.md` — раздел «Итог по трём nvidia-id».

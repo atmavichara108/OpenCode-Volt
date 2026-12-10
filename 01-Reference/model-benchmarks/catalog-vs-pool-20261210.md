@@ -99,6 +99,23 @@ nvidia glm-5.3             → ответ, cost 0.00048, in 13710
 
 Итог по трём nvidia-id, которые я заказывал в бенч: `glm-5.3` и `kimi-k3` — известны каталогу, но не маршрутизируются; `deepseek-v4.1-flash` — неверный id, его не существует.
 
+## ИТОГ ПО ТРЁМ NVIDIA-ID (проверено прямым `/models` у провайдера, 16:18)
+
+После починки `providers.py` (ключ из `opencode.db`) список провайдера стал доступен: **у nvidia 33 модели** против 17 в каталоге OpenCode.
+
+```
+nvidia/z-ai/glm-5.3-flash                → RUNNABLE  (в очереди, молчит 200 с — отдельная история)
+nvidia/moonshotai/kimi-k3.1-pro          → RUNNABLE  (бенчится сегодня)
+nvidia/moonshotai/kimi-k3                → GONE      (у провайдера нет; есть только kimi-k3.1-pro)
+nvidia/z-ai/glm-5.3                      → GONE      (у провайдера нет; есть только glm-5.3-flash)
+nvidia/deepseek-ai/deepseek-v4.1-flash   → GONE      (deepseek у nvidia отсутствует вовсе)
+nvidia/deepseek-ai/deepseek-v4-flash     → GONE      (замены тоже нет)
+```
+
+Значит по этим трём id объявлять в контуре нечего: их нет у провайдера, а не «не хватает маршрута». Строку `deepseek-v4.1-flash` в пуле владельца нужно **снять**, а не заменять — у nvidia deepseek нет ни одной модели.
+
+Побочно: `zai` ключ активен, базовый адрес по каталогу — `https://api.z.ai/api/paas/v4`; в `providers.py` его не было (ИЦ просил адрес, не угадывая).
+
 ## СКОЛЬКО РЕАЛЬНО БЕНЧИТЬ
 
 ```
