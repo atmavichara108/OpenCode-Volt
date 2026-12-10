@@ -308,11 +308,11 @@
     {
       "provider": "opencode-go",
       "model": "gpt-6-luna",
-      "status": "pending",
-      "basis": "none",
-      "reason": "выбрана владельцем в пуле (enabled); пин tree-cop/librarian по слову ЦУ/кафедры; бенч не пройден — в ротацию не ставится, допуск после v0.3",
-      "checked": "2026-12-09",
-      "source": "пул владельца 316dd6ce; решение ЦУ/кафедры об имени gpt-6-luna"
+      "status": "excluded",
+      "basis": "owner_word",
+      "reason": "Слово владельца 2026-12-10 (дословно): «Бенч gpt-6-luna — пропускаем эту модель, не используем пока и бенчить не надо». Исключена до нового слова; пин tree-cop/librarian на неё не ставить.",
+      "checked": "2026-12-10",
+      "source": "слово владельца в чате"
     },
     {
       "provider": "amd-radeon",
