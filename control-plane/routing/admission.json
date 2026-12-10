@@ -419,19 +419,20 @@
       "model": "deepseek-ai/deepseek-v4.1-flash",
       "status": "unverified",
       "basis": "none",
-      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
-      "catalog": "not listed",
+      "reason": "ID НЕ СУЩЕСТВУЕТ у провайдера: в снимке каталога OpenCode (~/.cache/opencode/models.json, nvidia 105 моделей) такой модели нет; есть deepseek-v4-flash и deepseek-v4-pro. ЭКВИВАЛЕНТ — deepseek-v4-flash. Проба даёт provider.no-route. В пуле владельца стоит неверный id — замена/снятие по его слову.",
+      "catalog": "id-not-exists",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "route": "no-route"
+      "route": "no-route",
+      "equivalent": "deepseek-v4-flash"
     },
     {
       "provider": "nvidia",
       "model": "moonshotai/kimi-k3",
       "status": "unverified",
       "basis": "none",
-      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
-      "catalog": "not listed",
+      "reason": "В снимке каталога OpenCode ЕСТЬ (1M контекста, tools, reasoning), но маршрута в контуре нет (provider.no-route): nvidia идёт через шлюз, блока nvidia в конфиге нет, auth нет. Не списываем; лечится объявлением в контуре + проба с обходом.",
+      "catalog": "listed",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
       "route": "no-route"
@@ -441,8 +442,8 @@
       "model": "z-ai/glm-5.3",
       "status": "unverified",
       "basis": "none",
-      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
-      "catalog": "not listed",
+      "reason": "В снимке каталога OpenCode ЕСТЬ (1M контекста, tools, reasoning), но маршрута в контуре нет (provider.no-route): nvidia идёт через шлюз, блока nvidia в конфиге нет, auth нет. Не списываем; лечится объявлением в контуре + проба с обходом.",
+      "catalog": "listed",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
       "route": "no-route"
