@@ -363,6 +363,72 @@
       "measured_tasks": 0,
       "checked": "2026-12-10",
       "source": "партия d3 10.12; вердикт кафедры"
+    },
+    {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "stepfun-ai/step-5-preview",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3-flash",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "deepseek-ai/deepseek-v4.1-flash",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в пуле prio=0 и НЕТ в живом каталоге провайдера (4 из 7 доступны); не absent по 404 — каталог, не прямой отказ; бенч даст ABSENT",
+      "catalog": "missing",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в пуле prio=0 и НЕТ в живом каталоге провайдера (4 из 7 доступны); не absent по 404 — каталог, не прямой отказ; бенч даст ABSENT",
+      "catalog": "missing",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; opencode --standalone models"
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3",
+      "status": "unverified",
+      "basis": "none",
+      "reason": "в пуле prio=0 и НЕТ в живом каталоге провайдера (4 из 7 доступны); не absent по 404 — каталог, не прямой отказ; бенч даст ABSENT",
+      "catalog": "missing",
+      "checked": "2026-12-10",
+      "source": "ИЦ ic-nv1-start-1210; opencode --standalone models"
     }
   ],
   "revoked": []
