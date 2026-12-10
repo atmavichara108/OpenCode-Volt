@@ -458,6 +458,16 @@
       "reason": "GONE у провайдера (прямой /models 10.12) — замены deepseek-v4.1-flash нет; запись снята вместе с исходной.",
       "checked": "2026-12-10",
       "source": "слово владельца 10.12 (замена id); проба nvidia/deepseek-ai/deepseek-v4-flash"
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash-free",
+      "status": "removed",
+      "basis": "provider_contract",
+      "catalog": "provider: gone",
+      "reason": "ПРОБА с обходом (10.12, сверка model_id): `Model unavailable: opencode-go/deepseek-v4.1-flash-free`. У платного провайдера суффикс -free бессмыслен; строка дублирует живую линию opencode/deepseek-v4.1-flash-free (priority 85, PROBE-OK). Снять из пула.",
+      "checked": "2026-12-10",
+      "source": "кафедра rmpp-two-answers-1210; проба с ROTATOR_DISABLED=1"
     }
   ],
   "revoked": []
