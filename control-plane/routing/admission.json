@@ -222,9 +222,10 @@
       "model": "DeepSeek-V4-Flash-Vision-Exp",
       "status": "absent",
       "basis": "none",
-      "reason": "в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет)",
-      "checked": "2026-12-09",
-      "source": "прямой GET /v1/models amd-radeon"
+      "reason": "в /v1/models amd-radeon 08.12 отсутствует (16 моделей, Vision-Exp нет). Отметка: при пробе 19:06 модель не входила в список ALIVE 6 — это другой статус (нет в каталоге), не квота",
+      "checked": "2026-12-10",
+      "source": "прямой GET /v1/models amd-radeon",
+      "ttl": null
     },
     {
       "provider": "nvidia",
@@ -464,11 +465,29 @@
     {
       "provider": "nvidia",
       "model": "stepfun-ai/step-5-preview",
-      "status": "unverified",
-      "basis": "none",
+      "status": "partial",
+      "basis": "bench_v0.3",
       "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
       "checked": "2026-12-10",
-      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+      "source": "кафедра 042781c23f02; отчёт nvidia_stepfun-ai_step-5-preview/20261210_185649.json",
+      "allowed_roles": [
+        "build",
+        "reason",
+        "code"
+      ],
+      "bench": {
+        "pass": 12,
+        "partial": 2,
+        "fail": 0,
+        "error": 0,
+        "applicable": 14,
+        "strict_pass": false,
+        "note": "обе PARTIAL формальные: fast_base_02 лишний постфикс ('40 кв. ед' vs '40'), vision_base_01 objects/facts ok; провалов нет"
+      },
+      "faithfulness": {
+        "status": "incomplete",
+        "reason": "повтор после партий"
+      }
     },
     {
       "provider": "nvidia",
