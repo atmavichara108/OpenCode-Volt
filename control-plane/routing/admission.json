@@ -353,6 +353,16 @@
         "vision"
       ],
       "reason": "strict PASS (14/14, канал 0/42); перепрогон 3 таймаутных задач 09.12; free; success 100%"
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "d3",
+      "status": "unsupported",
+      "basis": "provider_contract",
+      "reason": "не chat-модель: /v1/systemone; 42/42 канал, 0 доставлено",
+      "measured_tasks": 0,
+      "checked": "2026-12-10",
+      "source": "партия d3 10.12; вердикт кафедры"
     }
   ],
   "revoked": []
