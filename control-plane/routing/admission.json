@@ -419,20 +419,20 @@
       "model": "deepseek-ai/deepseek-v4.1-flash",
       "status": "removed",
       "basis": "none",
-      "reason": "ID НЕ СУЩЕСТВУЕТ: в снимке каталога OpenCode (~/.cache/opencode/models.json) у nvidia есть deepseek-v4-flash, -flash-0731, -pro, -pro-0813; deepseek-v4.1-flash — нет. Слово владельца 10.12: заменить на deepseek-v4-flash. Запись снята из допуска (не absent — отказ был наш).",
+      "reason": "ID НЕ СУЩЕСТВУЕТ у провайдера (прямой /models nvidia 10.12, 33 модели: deepseek отсутствует вовсе). Замены у nvidia НЕТ — deepseek-v4-flash тоже GONE. Строку в пуле снять (слово владельца: «заменить» технически невозможно; зафиксировано как removed).",
       "catalog": "id-not-exists",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "equivalent": "deepseek-ai/deepseek-v4-flash",
-      "owner_word": "2026-12-10: заменить на deepseek-v4-flash"
+      "owner_word": "2026-12-10: заменить на deepseek-v4-flash",
+      "replacement": "none"
     },
     {
       "provider": "nvidia",
       "model": "moonshotai/kimi-k3",
       "status": "unverified",
       "basis": "none",
-      "reason": "В снимке каталога OpenCode ЕСТЬ (1M контекста, tools, reasoning), но маршрута в контуре нет (provider.no-route): nvidia идёт через шлюз, блока nvidia в конфиге нет, auth нет. Не списываем; лечится объявлением в контуре + проба с обходом.",
-      "catalog": "listed",
+      "reason": "GONE у провайдера (прямой /models nvidia 10.12): в снимке каталога OpenCode есть, у провайдера нет. Объявлять в контуре нечего. Ближайшие живые: kimi-k3.1-pro, glm-5.3-flash (RUNNABLE).",
+      "catalog": "provider: gone",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
       "route": "no-route"
@@ -442,8 +442,8 @@
       "model": "z-ai/glm-5.3",
       "status": "unverified",
       "basis": "none",
-      "reason": "В снимке каталога OpenCode ЕСТЬ (1M контекста, tools, reasoning), но маршрута в контуре нет (provider.no-route): nvidia идёт через шлюз, блока nvidia в конфиге нет, auth нет. Не списываем; лечится объявлением в контуре + проба с обходом.",
-      "catalog": "listed",
+      "reason": "GONE у провайдера (прямой /models nvidia 10.12): в снимке каталога OpenCode есть, у провайдера нет. Объявлять в контуре нечего. Ближайшие живые: kimi-k3.1-pro, glm-5.3-flash (RUNNABLE).",
+      "catalog": "provider: gone",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
       "route": "no-route"
@@ -451,11 +451,11 @@
     {
       "provider": "nvidia",
       "model": "deepseek-ai/deepseek-v4-flash",
-      "status": "unverified",
+      "status": "removed",
       "basis": "none",
-      "catalog": "listed",
+      "catalog": "provider: gone",
       "route": "no-route",
-      "reason": "id существует в снимке каталога; проба 10.12 (с обходом) даёт provider.no-route — маршрута в контуре нет. Бенч после объявления маршрута.",
+      "reason": "GONE у провайдера (прямой /models 10.12) — замены deepseek-v4.1-flash нет; запись снята вместе с исходной.",
       "checked": "2026-12-10",
       "source": "слово владельца 10.12 (замена id); проба nvidia/deepseek-ai/deepseek-v4-flash"
     }
