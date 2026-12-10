@@ -8,7 +8,7 @@
 # Выключенное владельцем не используется, даже если модель бенч-PASS.
 
 version: 2
-updated: 2026-12-07
+updated: 2026-12-10
 owner_word: "07.12.2026 — владелец сам выбирает модели (pool.json, чекбоксы + порядок)"
 
 default:
@@ -48,21 +48,30 @@ candidates:
   # 1d (кафедра): Qwen4-35B-A3B и MiMo-V2.6-Flash — capability_pass (FAIL 0), transport_partial — метка канала.
   # Free-first: бесплатные Qwen/MiMo выше платного opencode-go (90).
   general:
+    # Быстрые/короткие задачи: свободный слой вперёд (free-first), он тут справляется.
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
     - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   code:
-    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
-    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
+    # Сложные классы (10.12, дефект «всем подставляется слабая 35B-A3B»):
+    # сильное бесплатное первым, платное — вторым, малое бесплатное — только резерв.
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 80 }
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 90 }
   build:
-    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
-    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 80 }
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 90 }
   reason:
-    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
-    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 80 }
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 90 }
   fast:
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
     - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
