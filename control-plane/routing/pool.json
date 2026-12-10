@@ -4,7 +4,7 @@
     "note": "Восстановлено из снимка выбора владельца 08.12 (316dd6ce) после потери каталога routing в общем дереве; pool.json пишет только pool-ui.",
     "word": "кликабельный список с чекбоксами вкл/откл + порядок (владелец, 07.12.2026)"
   },
-  "updated": "2026-12-10T11:31:26Z",
+  "updated": "2026-12-10T13:49:47Z",
   "providers": {
     "opencode": {
       "enabled": true,
@@ -136,7 +136,7 @@
           "priority": 50
         },
         "deepseek-ai/deepseek-v4.1-flash": {
-          "enabled": true,
+          "enabled": false,
           "priority": 0
         },
         "minimaxai/minimax-m3.1-flash": {
