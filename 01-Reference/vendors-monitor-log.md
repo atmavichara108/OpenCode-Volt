@@ -101,3 +101,9 @@ Append-only журнал проверок по §6 процедуры («про�
 - Результат: 14 ERROR, канал 42/42 попыток потеряно, cost 0.0, faithfulness `incomplete`. Ответ провайдера дословно на каждой попытке: «Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions».
 - Вердикт: **d3 — decision-модель** (endpoint `/v1/systemone`), класс тот же, что Clef; чат-бенч неприменим, агентская роль невозможна. Допуск к роутингу не обсуждается; в пуле владельца стоит `enabled = true, priority 10` — ошибка состояния, снять галочку через pool-UI с причиной.
 - В реестре обновлено: карточка `01-Reference/model-cards/amd-radeon/d3.md` (status/bench_status `unsupported`, 14 ERROR, faithfulness incomplete, факт провайдера).
+
+### 2026-12-10 — Дрейф каталога: 23 из 41 id пула исчезли у провайдеров
+- Инструмент: `opencode --standalone models` (96 id по пяти провайдерам) + `~/.local/state/opencode/bench/caps-cache.json` (17 id nvidia, обновлён 15:00) + сверка с `control-plane/routing/pool.json` (составлен 08.12).
+- Результат: включено в пуле 41, живых 18, мёртвых 23 (opencode 19, opencode-go 1, nvidia 3); живых вне пула 77 (opencode-go 31, zai 23, nvidia 12, opencode 9, amd-radeon 2). У nvidia живы 17 id, но нет deepseek-v4.1-flash, kimi-k3, glm-5.3; у opencode линейка `-free` сменилась почти целиком (13 живых, 19 пуловых исчезли).
+- Вердикт: **пул — выбор владельца, каталог — единственное подтверждение существования.** Бенч-партия заказывается только по живому каталогу на текущий день; из «32 без бенча» реально измеримы 9, остальные дали бы ABSENT. Мёртвые 23 — на снятие галочек через pool-UI с причиной; живые 77 вне пула — решение владельца.
+- В реестре обновлено: снимок сверки `01-Reference/model-benchmarks/catalog-vs-pool-20261210.md` (коммит вместе с этой записью).
