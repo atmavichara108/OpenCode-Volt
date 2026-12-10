@@ -407,45 +407,33 @@
       "model": "deepseek-ai/deepseek-v4.1-flash",
       "status": "unverified",
       "basis": "none",
-      "reason": "каталог провайдера их НЕ показывает, но живая проба 10.12 отвечает: «тест», step_finish, cost 0.00171/0/0.00048, tokens in 11873/14276/13710. Это не absent — absent только по прямому 404. Готовы к бенчу.",
+      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
       "catalog": "not listed",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "probe": {
-        "at": "2026-12-10",
-        "result": "works",
-        "source": "ИЦ ic-nv1-probe-1210"
-      }
+      "route": "no-route"
     },
     {
       "provider": "nvidia",
       "model": "moonshotai/kimi-k3",
       "status": "unverified",
       "basis": "none",
-      "reason": "каталог провайдера их НЕ показывает, но живая проба 10.12 отвечает: «тест», step_finish, cost 0.00171/0/0.00048, tokens in 11873/14276/13710. Это не absent — absent только по прямому 404. Готовы к бенчу.",
+      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
       "catalog": "not listed",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "probe": {
-        "at": "2026-12-10",
-        "result": "works",
-        "source": "ИЦ ic-nv1-probe-1210"
-      }
+      "route": "no-route"
     },
     {
       "provider": "nvidia",
       "model": "z-ai/glm-5.3",
       "status": "unverified",
       "basis": "none",
-      "reason": "каталог провайдера их НЕ показывает, но живая проба 10.12 отвечает: «тест», step_finish, cost 0.00171/0/0.00048, tokens in 11873/14276/13710. Это не absent — absent только по прямому 404. Готовы к бенчу.",
+      "reason": "КАТАЛОГ: не показывает. ПРОБА С ОБХОДОМ (10.12): `provider.no-route — Model unavailable: nvidia/<id>` — маршрута в контуре нет. Это НЕ absent (нет 404) и НЕ «жива»: первая серия проб была подменена ротатором (46 переключений в сессиях проб) и отозвана.",
       "catalog": "not listed",
       "checked": "2026-12-10",
       "source": "ИЦ ic-nv1-start-1210; opencode --standalone models",
-      "probe": {
-        "at": "2026-12-10",
-        "result": "works",
-        "source": "ИЦ ic-nv1-probe-1210"
-      }
+      "route": "no-route"
     }
   ],
   "revoked": []
