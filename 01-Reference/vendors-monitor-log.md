@@ -137,3 +137,9 @@ Append-only журнал проверок по §6 процедуры («про�
 - Результат: маршрутизирует снимок каталога OpenCode, не наш ключ. `z-ai/glm-5.3` и `moonshotai/kimi-k3` в снимке есть (1M ctx, tools+reasoning), но маршрута нет → `no-route` = «не объявлена», а не «умерла». `deepseek-ai/deepseek-v4.1-flash` в снимке отсутствует: у nvidia есть `deepseek-v4-flash` и `deepseek-v4-pro` — id в пуле владельца неверный.
 - Вердикт: `no-route` лечится декларацией провайдера/модели в конфиге (зона ИЦ) и перепроверкой пробой с обходом; для nvidia доказательство живости у провайдера недоступно без ключа — статус остаётся `UNVERIFIED`.
 - В реестре обновлено: `01-Reference/model-benchmarks/catalog-vs-pool-20261210.md` — раздел «Откуда берётся список маршрутов».
+
+### 2026-12-10 (16:12) — ключ nvidia есть: хранилище ключей переехало в opencode.db, auth.json устарел
+- Инструмент: `opencode auth list` (18 строк, Nvidia — stored) и чтение БД `~/.local/share/opencode/opencode.db` (таблица `credential`, 20 строк, секреты не печатались).
+- Результат: ключи хранятся в БД: `nvidia | Nvidia | active=1`, а также `zai`, `opencode-go`, `groq`, `github-copilot`, `amd`, `lunaroute`, `newapi`. Файл `~/.local/share/opencode/auth.json` — устаревший путь: 13 провайдеров, nvidia и zai отсутствуют.
+- Вердикт: утверждение «ключа nvidia нет» неверно (проверялось по устаревшему файлу). Объявление `glm-5.3`/`kimi-k3` не заблокировано ключом. Инструмент `~/dotfiles/tools/bench/providers.py` читает `auth.json` → для nvidia и zai всегда `UNVERIFIED`; дефект инструмента, не провайдера.
+- В реестре обновлено: `01-Reference/model-benchmarks/catalog-vs-pool-20261210.md` — раздел «Откуда берётся список маршрутов».

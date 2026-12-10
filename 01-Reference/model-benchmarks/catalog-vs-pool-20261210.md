@@ -93,7 +93,7 @@ nvidia glm-5.3             → ответ, cost 0.00048, in 13710
 
 ## ОТКУДА БЕРЁТСЯ СПИСОК МАРШРУТОВ (проверено 16:05)
 
-- Каталог, по которому маршрутизирует OpenCode, — снимок `~/.cache/opencode/models.json` (223 провайдера; у nvidia 105 моделей) плюс декларации `~/.config/opencode/opencode.jsonc`. **В `opencode.jsonc` блока `nvidia` нет**, ключа nvidia нет и в `~/.local/share/opencode/auth.json` — значит nvidia-маршрут идёт через шлюз OpenCode, а не нашим ключом, и список провайдера раннер получить не может (`UNVERIFIED`).
+- Каталог, по которому маршрутизирует OpenCode, — снимок `~/.cache/opencode/models.json` (223 провайдера; у nvidia 105 моделей) плюс декларации `~/.config/opencode/opencode.jsonc`. Блока `nvidia` в конфиге нет, **но ключ nvidia у нас есть**: он лежит в `~/.local/share/opencode/opencode.db`, таблица `credential`, строка `nvidia | Nvidia | active=1` (там же живые `zai`, `opencode-go`, `groq`, `github-copilot`). Файл `~/.local/share/opencode/auth.json` — **устаревший путь** (13 провайдеров, без nvidia/zai). Отсюда два следствия: объявление `glm-5.3`/`kimi-k3` возможно (ключ есть), а `~/dotfiles/tools/bench/providers.py` читает старый `auth.json` и потому всегда даёт `UNVERIFIED` для nvidia и zai — это дефект инструмента, не отсутствие ключа.
 - В снимке каталога **есть** `z-ai/glm-5.3` и `moonshotai/kimi-k3` (у обоих 1M контекста, tools+reasoning), но маршрута по ним нет → `no-route`. То есть это не «модели нет», а «не объявлена в контуре»: лечится декларацией, а не списанием.
 - `deepseek-ai/deepseek-v4.1-flash` **в каталоге отсутствует вовсе**; у nvidia есть `deepseek-ai/deepseek-v4-flash` и `deepseek-ai/deepseek-v4-pro`. Значит id в пуле владельца неверный — модели с таким именем у провайдера нет.
 
