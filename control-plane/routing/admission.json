@@ -151,11 +151,21 @@
     {
       "provider": "opencode",
       "model": "deepseek-v4.1-flash-free",
-      "status": "pending",
-      "basis": "none",
-      "reason": "партия 1a: 14 ERROR транспорта — суточный лимит провайдера; вердикт после сброса лимита",
-      "checked": "2026-12-09",
-      "source": "партия 1a, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)"
+      "status": "transport_partial",
+      "basis": "protocol_limit",
+      "reason": "Способность не измерена: прогон 10.12 дал PASS 10 / FAIL 0, но free-tier рвёт прогон — «Free usage limit reached» после 33 успешных вызовов из 42. Потолок бесплатного слоя = 33 вызова/сутки; протокол v0.3 (14×k=3 + faithfulness) для него невыполним. Это вердикт НАШЕГО протокола, не модели.",
+      "checked": "2026-12-10",
+      "source": "кафедра 7d82b63b0433; отчёт opencode_deepseek-v4.1-flash-free/20261210_174041.json",
+      "allowed_roles": [],
+      "bench": {
+        "pass": 10,
+        "partial": 2,
+        "fail": 0,
+        "error": 2,
+        "applicable": 14,
+        "limit_reached": 9,
+        "protocol": "v0.3 (несовместим с free-tier)"
+      }
     },
     {
       "provider": "opencode-go",
