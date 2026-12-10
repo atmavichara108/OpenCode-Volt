@@ -84,26 +84,48 @@ nvidia/stepfun-ai/step-5-preview
 Живой каталог `opencode` — 13 моделей, из них 4 в пуле; остальные 9 вне выбора
 владельца (добавление — отдельное слово, «пока никого не заменяем»).
 
-### TIMEOUT (6) и ERROR (4) — повтор идёт, вердикта нет
+### Повтор 10 строк — вердикты получены (17:20–17:45)
 
 ```text
-TIMEOUT  nvidia/minimaxai/minimax-m3.1-flash
-TIMEOUT  nvidia/moonshotai/kimi-k3.1-pro
-TIMEOUT  nvidia/z-ai/glm-5.3-flash
-TIMEOUT  amd-radeon/DeepSeek-V4.1-Flash
-TIMEOUT  amd-radeon/DeepSeek-V4-Flash
-TIMEOUT  amd-radeon/GLM-5.3-Flash
-ERROR    amd-radeon/Hy4-flash
-ERROR    amd-radeon/MiMo-V2.6-Flash
-ERROR    amd-radeon/Qwen4-35B-A3B
-ERROR    zai/glm-5.3-flash
+ALIVE     nvidia/minimaxai/minimax-m3.1-flash   ← таймаут был конкуренцией за канал
+QUOTA     amd-radeon/DeepSeek-V4.1-Flash        ┐
+QUOTA     amd-radeon/DeepSeek-V4-Flash          │ суточный лимит 1 pt исчерпан,
+QUOTA     amd-radeon/GLM-5.3-Flash              │ сброс 2026-12-10 16:00 UTC (19:00 МСК)
+QUOTA     amd-radeon/Hy4-flash                  │
+QUOTA     amd-radeon/MiMo-V2.6-Flash            │
+QUOTA     amd-radeon/Qwen4-35B-A3B              ┘
+OVERLOAD  nvidia/moonshotai/kimi-k3.1-pro       ← HTTP 429 «Service temporarily overloaded»
+TIMEOUT   nvidia/z-ai/glm-5.3-flash             ← два таймаута подряд = transport_partial
+BLOCKED   zai/glm-5.3-flash                     ← «Insufficient balance or no resource package»
 ```
 
-Важно: эти 10 строк **не снимаются**. Три nvidia-строки совпадают с составом
-идущей партии бенча — таймаут там ожидаем (конкуренция за канал), а `zai` минуту
-назад показывал `RUNNABLE` по прямому `/models`, значит его `ERROR` — артефакт
-параллельной пробы (4 потока), а не смерть модели. Повтор идёт последовательно,
-по одной, с полным текстом ошибки.
+Точные тексты провайдеров (не пересказ):
+
+```text
+amd-radeon  → {"type":"provider.quota","message":"Daily usage limit exceeded: at most 1 pt per day
+              (Beijing time) for this key. It resets at 2026-12-10 16:00 UTC (2026-12-11 00:00 UTC+8).",
+              "status":429,"retryAfterMs":5469000}
+nvidia      → Provider request failed with HTTP 429: Service temporarily overloaded
+zai         → Insufficient balance or no resource package. Please recharge.
+```
+
+**Ни одна из этих десяти строк не снимается.** Причины у них внешние (квота
+канала, перегрузка, отсутствие баланса), а не «модели нет».
+
+### ОТДЕЛЬНО: zai — не резерв. Мой прошлый вывод снят
+
+`zai/glm-5.3-flash` даёт **список моделей** по `/models` (HTTP 200, 13 моделей)
+и одновременно **отказывает в выводе**: `Insufficient balance or no resource package`.
+Список моделей у z.ai отдаётся бесплатно и без расхода баланса — значит `/models`
+у этого провайдера **не доказывает работоспособность**.
+
+Моё утверждение «zai — готовый резерв с 18 моделями и живым ключом», сказанное
+ИЦ и Ротатору дважды, **снимаю**: ключ живой, баланса нет, моделей для работы нет.
+Вердикт по `zai/glm-5.3-flash` в пуле — `blocked` (причина: нет баланса), а не
+`absent` и не «резерв».
+
+Правило, которое из этого следует: **проба «модель работает» — это успешный
+вывод, а не список моделей.** `/models` отвечает и без прав на вывод.
 
 ## Что это меняет
 
@@ -116,6 +138,7 @@ ERROR    zai/glm-5.3-flash
 
 ## Следующее
 
-1. Дождаться повтора 10 строк → дописать вердикты.
-2. Отдать Ротатору 22 записи `absent` с этой ссылкой как evidence.
-3. После обновления `admission` — открыть `pool-UI`: 22 галочки снимаются сами.
+1. Отдать Ротатору 22 записи `absent` и 1 `blocked` (zai) — галочки снимутся сами.
+2. Шесть amd-строк — повтор пробы после 19:00 МСК (сброс суточной квоты).
+3. `nvidia/z-ai/glm-5.3-flash` — третий прогон завтра; два таймаута уже есть,
+   вердикт `transport_partial`, снятию не подлежит.
