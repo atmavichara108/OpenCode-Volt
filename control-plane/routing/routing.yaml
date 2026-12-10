@@ -38,6 +38,7 @@ agent_roles:
   reverse-craft: code
   senior-dev: code
   system-ops: code
+  video-editor: code  # монтаж = tool-calling + планирование (УАС 10.12)
   # остальные агенты — general по умолчанию (default.role)
 
 # Порядок в списке = порядок failover (priority: меньше — раньше).
