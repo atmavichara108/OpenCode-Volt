@@ -68,7 +68,8 @@ candidates:
     - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   vision:
-    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 10 }
+    # 10.12 проба реального кадра (JPEG 1792x1080): Qwen видит, MiMo — NO_IMAGE.
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 10 }
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
   review:

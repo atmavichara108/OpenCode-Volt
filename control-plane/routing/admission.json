@@ -313,9 +313,16 @@
         "code",
         "build",
         "reason",
-        "fast"
+        "fast",
+        "vision"
       ],
-      "reason": "strict PASS (14/14, канал 0/42); перепрогон таймаутной build_base_01 09.12; free; success 100%"
+      "reason": "strict PASS (14/14, канал 0/42); перепрогон таймаутной build_base_01 09.12; free; success 100%",
+      "vision_probe": {
+        "at": "2026-12-10",
+        "input": "JPEG 1792x1080 156KB (реальный кадр УАС)",
+        "result": "видит",
+        "note": "описал терминал/отчёт openscreen/tmux/веб-камеру — точно"
+      }
     },
     {
       "provider": "amd-radeon",
@@ -350,11 +357,16 @@
         "code",
         "build",
         "reason",
-        "vision",
         "fast"
       ],
       "reason": "strict PASS (14/14, канал 0/42); перепрогон 3 таймаутных задач 09.12; free; success 100%",
-      "note_roles": "F-1 review 10.12: fast добавлен — бенч v0.3 включает fast_base_01/02, strict PASS 14/14"
+      "note_roles": "F-1 review 10.12: fast добавлен — бенч v0.3 включает fast_base_01/02, strict PASS 14/14",
+      "vision_probe": {
+        "at": "2026-12-10",
+        "input": "JPEG 1792x1080 156KB (реальный кадр УАС)",
+        "result": "NO_IMAGE",
+        "note": "PNG принимает, JPEG — нет; vision снят из ролей"
+      }
     },
     {
       "provider": "amd-radeon",
