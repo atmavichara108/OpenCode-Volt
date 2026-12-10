@@ -2,7 +2,7 @@
 type: Execution Spec
 kind: task
 title: Ротатор моделей v2 — подстановка моделей по задачам внутри OpenCode (вариант A)
-status: draft (на слово владельца от 03.12.2026)
+status: done (приёмка 10.12.2026: reviewer amd V4-Flash + verifier nvidia laguna, один хеш)
 project: uas-special-rotator
 spec-home: /home/rudra/Projects/OpenCode-Vault/docs/specs/
 scope: vault (таблица маршрутизации, допуск, телеметрия, probe/watch) + dotfiles (плагин OpenCode, пины 36 агентов)
@@ -387,3 +387,10 @@ classifier:
 - `docs/org/chain-admission.md` — реестр допуска цепей (Р-Д-047/048/052).
 - `docs/org/decision-registry.md` — Р-Д-047…067.
 - `04-Memory/facts.md` — инциденты фабрикации 28.11–02.12 и детектор правдоподобного вывода.
+
+## Приёмка (10.12.2026)
+
+- Хеш пакета: волт `11b994ed`, dotfiles `main` `66957d5`, плагин sha256 `cab0cae9522b`.
+- Independent reviewer: `amd-radeon/DeepSeek-V4-Flash` — вердикт **clear**; замечания F-1 (MiMo в `fast` без роли) и F-2 (плагин не проверяет `allowed_roles`) — F-1 исправлено (`5112461d`), F-2 вынесено в следующую итерацию.
+- Independent verifier: `nvidia/poolside/laguna-xs-2.1` — **PASS** по 6 пунктам с командами и выводом.
+- Результат: 34 агента на `opencode-go · deepseek-v4.1-flash`, reviewer `amd-radeon/DeepSeek-V4-Flash`, verifier `nvidia/poolside/laguna-xs-2.1`; free-first в ротаторе (Qwen 10 / MiMo 20 / платный 90); разнообразие по hash-сдвигу (`2f509fa`); d3 — `unsupported` (не chat-модель).
