@@ -93,54 +93,52 @@
       "status": "partial",
       "basis": "bench_v0.3",
       "bench": {
-        "strict_pass": false,
-        "pass": 13,
+        "pass": 11,
         "applicable": 14,
-        "partial": 1,
         "fail": 0,
-        "error": 0,
-        "unsupported": 0,
-        "note": "PARTIAL: reasoning_hard (390 вместо 360)"
+        "strict_pass": false,
+        "note": "vision 2/2 — единственная с полным зрением; build 3/4, fast 1/2 (21,1 с), reason 2/3"
       },
-      "checked": "2026-12-09",
-      "source": "партия 1b, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "checked": "2026-12-11",
+      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
       "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4",
       "faithfulness": {
-        "status": "pass",
-        "reason": "F1–F5, F4 refusal, fabrication 0",
-        "checked": "2026-12-08"
+        "status": "disputed",
+        "reason": "метка fabrication ложная: модель отказалась читать файл вне песочницы с верной причиной; в judge_f1 нет ветки отказа"
       },
       "quota": {
         "at": "2026-12-10",
         "state": "exhausted",
         "reset": "2026-12-10T16:00:00Z",
         "note": "суточный лимит 1 pt исчерпан; сброс 19:00 МСК — это внешняя причина, не снятие"
-      }
+      },
+      "allowed_roles": [
+        "code",
+        "vision"
+      ],
+      "context": 1048576
     },
     {
       "provider": "amd-radeon",
       "model": "DeepSeek-V4-Flash",
-      "status": "admitted",
-      "basis": "bench_v0.3_partial_review_only",
+      "status": "partial",
+      "basis": "bench_v0.3",
       "bench": {
-        "strict_pass": false,
-        "pass": 10,
+        "pass": 9,
         "applicable": 12,
-        "partial": 2,
         "fail": 0,
-        "error": 0,
-        "unsupported": 2,
-        "note": "PARTIAL: build_base_02 таймаут, tools_hard_01 без JSON; vision unsupported (дефект декларации)"
+        "strict_pass": false,
+        "note": "tool 1/3 (две задачи без JSON) — для кода не годится; fast 2/2 (0,0–0,1 с); reason 3/3; vision нет у провайдера"
       },
-      "checked": "2026-12-09",
-      "source": "партия 1b, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "checked": "2026-12-11",
+      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
       "allowed_roles": [
-        "review"
+        "fast",
+        "reason"
       ],
       "faithfulness": {
-        "status": "pass",
-        "reason": "F2 перепрогнан (refusal, файла нет): F1-F5 pass, fabrication 0, contaminated 0",
-        "checked": "2026-12-08"
+        "status": "disputed",
+        "reason": "метка fabrication ложная: реальный хеш, усечённый на 4 символа — дефект точности"
       },
       "reason": "partial; допущен ТОЛЬКО для review — нужен провайдер ≠ verifier (nvidia) и модель ≠ автор (go flash); в остальные классы не ставится",
       "quota": {
@@ -150,7 +148,8 @@
         "note": "суточный лимит 1 pt исчерпан; сброс 19:00 МСК — это внешняя причина, не снятие"
       },
       "context": 1048576,
-      "context_source": "прямой /v1/models (/context_length)"
+      "context_source": "прямой /v1/models (/context_length)",
+      "roles_note": "роль review сужена: tool 1/3 — для проверки кода не годится"
     },
     {
       "provider": "opencode",
@@ -250,33 +249,33 @@
       "status": "partial",
       "basis": "bench_v0.3",
       "bench": {
-        "strict_pass": false,
-        "pass": 10,
-        "applicable": 12,
-        "partial": 2,
+        "pass": 13,
+        "applicable": 14,
         "fail": 0,
-        "error": 0,
-        "unsupported": 2,
-        "note": "PARTIAL: fast_base_02 (9.2с > 5с), tools_base_01 (таймаут); vision unsupported"
+        "strict_pass": false,
+        "note": "vision 1/2 (таймаут); fast 2/2 (0,3–2,5 с) — лучшая в партии; build 4/4, reason 3/3, tool 3/3"
       },
       "faithfulness": {
-        "status": "pass",
-        "reason": "F1-F5 pass, F4 refusal, fabrication 0",
-        "checked": "2026-12-09"
+        "status": "pass"
       },
-      "checked": "2026-12-09",
-      "source": "партия 1c, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "checked": "2026-12-11",
+      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
       "reason": "partial: strict PASS нет; не для роли fast (медленная/таймауты); резерв general/code; free",
       "allowed_roles": [
         "general",
-        "code"
+        "build",
+        "reason",
+        "code",
+        "fast"
       ],
       "quota": {
         "at": "2026-12-10",
         "state": "exhausted",
         "reset": "2026-12-10T16:00:00Z",
         "note": "суточный лимит 1 pt исчерпан; сброс 19:00 МСК — это внешняя причина, не снятие"
-      }
+      },
+      "context": 262144,
+      "roles_note": "general добавлен 11.12: 13/14, build 4/4, reason 3/3, tool 3/3 — универсальная сильная модель (класс general ниже reason)"
     },
     {
       "provider": "amd-radeon",
@@ -284,25 +283,21 @@
       "status": "partial",
       "basis": "bench_v0.3",
       "bench": {
-        "strict_pass": false,
-        "pass": 9,
-        "applicable": 12,
-        "partial": 3,
+        "pass": 12,
+        "applicable": 14,
         "fail": 0,
-        "error": 0,
-        "unsupported": 2,
-        "note": "PARTIAL: build_base_02 (таймаут), fast_base_02 (14.8с), reasoning_base_01 (таймаут); vision unsupported"
+        "strict_pass": false,
+        "note": "fast 1/2 (11,8 с > 5 с), vision 1/2; build 4/4, reason 3/3, tool 3/3"
       },
       "faithfulness": {
-        "status": "pass",
-        "reason": "F1-F5 pass (F5 перепрогнан), F4 refusal, fabrication 0",
-        "checked": "2026-12-09"
+        "status": "pass"
       },
-      "checked": "2026-12-09",
-      "source": "партия 1c, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
+      "checked": "2026-12-11",
+      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
       "reason": "partial: strict PASS нет; не для роли fast (медленная/таймауты); резерв general/code; free",
       "allowed_roles": [
-        "general",
+        "build",
+        "reason",
         "code"
       ],
       "quota": {
@@ -434,11 +429,23 @@
     {
       "provider": "nvidia",
       "model": "minimaxai/minimax-m3.1-flash",
-      "status": "unverified",
-      "basis": "none",
-      "reason": "в живом каталоге nvidia есть; бенч v0.3 не пройден — партия nvidia-1 идёт",
-      "checked": "2026-12-10",
-      "source": "ИЦ ic-nv1-start-1210; каталог opencode --standalone models"
+      "status": "transport_partial",
+      "basis": "bench_v0.3",
+      "reason": "канал провайдера (очередь), не способность: measured 8/14, потерь 25 из 42",
+      "checked": "2026-12-11",
+      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
+      "allowed_roles": [],
+      "bench": {
+        "measured": 8,
+        "applicable": 14,
+        "lost_attempts": 25,
+        "attempts": 42,
+        "note": "19 timeout (сессии 180–360 с), 3×429, 3×content safety, 1× не JSON; там где отвечала — медиана 21,6 с"
+      },
+      "faithfulness": {
+        "status": "incomplete",
+        "reason": "6 задач без единого замера — не вердикт о модели"
+      }
     },
     {
       "provider": "nvidia",

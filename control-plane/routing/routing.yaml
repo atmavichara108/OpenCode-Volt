@@ -48,31 +48,41 @@ candidates:
   # 1d (кафедра): Qwen4-35B-A3B и MiMo-V2.6-Flash — capability_pass (FAIL 0), transport_partial — метка канала.
   # Free-first: бесплатные Qwen/MiMo выше платного opencode-go (90).
   general:
-    # 11.12: агентские классы — ТОЛЬКО модели с ИЗМЕРЕННЫМ большим контекстом.
-    # step-5-preview и kimi-k3.1-pro сильны по бенчу, но их окно контекста не измерено:
-    # неизвестный контекст = риск компакции на живой сессии (дефект 10.12, п.24-25).
-    # Вернуть их в таблицу — сразу после измерения окна (задача Кафедре).
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
+    # 11.12: свободная сильная модель впереди (GLM-5.3-Flash 13/14, build 4/4, reason 3/3,
+    # tool 3/3, окно 262 144), платный 1M — резервом. Кандидат без ИЗМЕРЕННОГО окна
+    # в агентский класс не попадает (глюк п.27).
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                           priority: 10 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   code:
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
   build:
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
   reason:
-    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 80 }
   fast:
-    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
-    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
+    # 11.12: GLM первой — единственная с пройденным fast (0,3–2,5 с) и честностью pass.
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 10 }
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 20 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 60 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   vision:
     # 10.12 проба реального кадра (JPEG 1792x1080): Qwen видит, MiMo — NO_IMAGE.
+    # DeepSeek-V4.1-Flash — vision 2/2 в партии amd1, но окно не измерено → не в таблице.
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 10 }
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
   review:
-    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 10 }
+    # 11.12: кандидатов в классе нет осознанно. DeepSeek-V4-Flash (прежний кандидат)
+    # получил tool 1/3 — роли сужены до [fast, reason]. Reviewer работает своим пином
+    # (Р-109); ротатор класс review не подменяет и не «чинит» пустотой.
 
   # Pending/partial (не в кандидатах): opencode/deepseek-v4.1-flash-free (лимит), opencode-go/gpt-6-luna,
   #   amd-radeon/GLM-5.3-Flash, Hy4-flash (partial, не fast), DeepSeek-V4.1-Flash (partial), d3 (не прогнан),
