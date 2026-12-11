@@ -509,7 +509,14 @@
       "faithfulness": {
         "status": "incomplete",
         "reason": "6 задач без единого замера — не вердикт о модели"
-      }
+      },
+      "bench_caveat": {
+        "grader": "старый (копия до sync-run.sh)",
+        "runner_sha": "копия от 14:35",
+        "why_ok": "F1 confirmed (фабрикаций нет), F4/F5 — confirmed/error(timeout): обе метки читаются одинаково в любой версии грейдера",
+        "source": "кафедра d09bc40b7cbd"
+      },
+      "roles_note": " | 11.12: build_mid_01 159,6 с при TIMEOUT 180 с — близко к пределу"
     },
     {
       "provider": "nvidia",
