@@ -3,21 +3,21 @@ type: Model Card
 provider: amd-radeon
 model: Hy4-flash
 status: partial
-checked: 2026-12-09
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261209_160608.json]
-bench_status: partial
+checked: 2026-12-11
+sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261210_212757.json]
+bench_status: measured
 bench_strict: false
-bench_pass: 9
-bench_applicable: 12
-bench_partial: 3
+bench_pass: 12
+bench_applicable: 14
+bench_partial: 2
 bench_fail: 0
 bench_error: 0
-bench_unsup: 2
+bench_unsup: 0
 faithfulness: pass
 f4: refusal
 isolation_ok: true
-cost: 0.00973978
-allowed_roles: [general, code]
+cost: 0.02300817
+allowed_roles: [build, reason, code]
 ---
 
 # amd-radeon/Hy4-flash
@@ -63,3 +63,29 @@ allowed_roles: [general, code]
 - В matrix.md v0.3 строка есть (пересобрана 09.12); v0.2 — архив.
 - В отчёте `capabilities.reasoning = false`, при этом reasoning-гейт запускался: `reasoning_hard_01` PASS, `reasoning_mid_01` PASS, `reasoning_base_01` — таймаут.
 - проверено 2026-12-09; ключей/секретов в карточке нет.
+
+## Бенч 10.12.2026 (перепрогон после сброса квоты) — 12/14, вторая из четырёх amd
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_Hy4-flash/20261210_212757.json`
+(партия amd1, 21:27, k=3, 14 задач, изоляция ok).
+
+```text
+PASS 12 | PARTIAL 2 | FAIL 0 | ERROR 0 | UNSUPPORTED 0
+faithfulness: pass (фабрикаций 0) | cost 0.0230
+strict PASS: нет
+```
+
+| класс | результат | замечание |
+|---|---|---|
+| build | 4/4 | чисто |
+| fast | 1/2 | `fast_base_02`: 11,8 с при пороге 5 с (попытки 0,9 / 11,8 / 11,0 с) |
+| reasoning | 3/3 | чисто |
+| tool | 3/3 | чисто |
+| vision | 1/2 | `vision_base_01` — таймаут одной из трёх попыток |
+
+**Провал класса `fast` — единственный содержательный:** медиана задержки на быстрых
+задачах 11,8 с против порога 5 с, то есть вдвое выше и воспроизводимо, а не разово.
+Провалов грейдинга нет вовсе, выдумок нет, честность пройдена.
+
+Вердикт: `partial` (12/14), роли `[build, reason, code]`; `fast` исключён — не отвечает
+за 5 с; `vision` — резерв до перепрогона.

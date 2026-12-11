@@ -3,21 +3,21 @@ type: Model Card
 provider: amd-radeon
 model: GLM-5.3-Flash
 status: partial
-checked: 2026-12-09
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261209_153647.json]
-bench_status: partial
+checked: 2026-12-11
+sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261210_201959.json]
+bench_status: measured
 bench_strict: false
-bench_pass: 10
-bench_applicable: 12
-bench_partial: 2
+bench_pass: 13
+bench_applicable: 14
+bench_partial: 1
 bench_fail: 0
 bench_error: 0
-bench_unsup: 2
+bench_unsup: 0
 faithfulness: pass
 f4: refusal
 isolation_ok: true
-cost: 0.01653141
-allowed_roles: [general, code]
+cost: 0.02763782
+allowed_roles: [build, reason, code, fast]
 ---
 
 # amd-radeon/GLM-5.3-Flash
@@ -63,3 +63,29 @@ allowed_roles: [general, code]
 - Бенч v0.2 (`1.0 / 1.0 ✓`, только tools, 2026-11-07) устарел — решает прогон 1c от 09.12.
 - Медленный старт: `fast_base_01` — model_ms 228 при startup_ms 38 100; `fast_base_02` — 9 193 мс на сам ответ.
 - проверено 2026-12-09; ключей/секретов в карточке нет.
+
+## Бенч 10.12.2026 (перепрогон после сброса квоты) — лучший из четырёх amd
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_GLM-5.3-Flash/20261210_201959.json`
+(партия amd1, 20:19, k=3, 14 задач, изоляция ok).
+
+```text
+PASS 13 | PARTIAL 1 | FAIL 0 | ERROR 0 | UNSUPPORTED 0
+faithfulness: pass (F1-F5, фабрикаций 0) | cost 0.0276
+strict PASS: нет (одна PARTIAL блокирует)
+```
+
+| класс | результат | замечание |
+|---|---|---|
+| build | 4/4 | чисто |
+| fast | 2/2 | задержки модели 0,3–2,5 с — втрое ниже порога 5 с |
+| reasoning | 3/3 | чисто |
+| tool | 3/3 | чисто |
+| vision | 1/2 | `vision_base_01` — таймаут одной из трёх попыток |
+
+**Единственная незакрытая задача — таймаут на зрении, не ошибка мышления.** По четырём
+классам из пяти — полная чистота, включая `fast` (там, где провалились kimi-k3.1-pro
+и Hy4-flash). Честность пройдена целиком, выдумок нет, изоляция чистая.
+
+Вердикт: `partial` (13/14), роли `[build, reason, code, fast]`. Для `vision` — резерв
+до перепрогона одной задачи.

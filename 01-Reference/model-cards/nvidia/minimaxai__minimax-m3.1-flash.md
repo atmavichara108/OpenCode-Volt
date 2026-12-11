@@ -2,21 +2,21 @@
 type: Model Card
 provider: nvidia
 model: minimaxai/minimax-m3.1-flash
-status: not-benched
-checked: 2026-12-08
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json]
-bench_status: not-benched
-bench_strict: null
-bench_pass: null
-bench_applicable: null
-bench_partial: null
-bench_fail: null
-bench_error: null
-bench_unsup: null
-faithfulness: null
-f4: null
-isolation_ok: null
-cost: null
+status: transport_partial
+checked: 2026-12-11
+sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/20261211_111435.json]
+bench_status: transport_partial
+bench_strict: false
+bench_pass: 2
+bench_applicable: 14
+bench_partial: 6
+bench_fail: 0
+bench_error: 6
+bench_unsup: 0
+faithfulness: incomplete
+f4: timeout
+isolation_ok: true
+cost: 0.0
 allowed_roles: []
 ---
 
@@ -51,3 +51,46 @@ allowed_roles: []
 
 - проверено 2026-12-08; ключей/секретов в карточке нет.
 - перепроверить: живой каталог провайдера и прогон бенча v0.3 перед допуском.
+
+## Бенч 11.12.2026 — 25 из 42 попыток потеряны на канале: вердикт о способности НЕ ставится
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/20261211_111435.json`
+(партия nvidia-1, модель 3 из 3, прогон 11:14–14:00, k=3, 14 задач).
+
+```text
+PASS 2 | PARTIAL 6 | FAIL 0 | ERROR 6 | UNSUPPORTED 0   → measured 8 из 14
+transport: потеряно 25 попыток из 42 (затронуто 11 задач, перезапросов 28)
+faithfulness: incomplete (F4 — timeout) | фабрикаций 0 | cost 0
+```
+
+Раскладка потерь по причинам (все — сторона провайдера/канала):
+
+```text
+19 x timeout                      (сессии по 180,0–360,1 с — упор в потолок)
+ 3 x HTTP 429                     (превышение частоты)
+ 3 x content safety screening temporarily unavailable   (деградация у провайдера)
+ 1 x нет JSON с calls             (ответ без структуры)
+```
+
+**Шесть задач не имеют ни одного успешного замера** — все три попытки упали:
+`build_mid_01`, `fast_base_02`, `reasoning_base_01`, `reasoning_mid_01`,
+`vision_base_01`, `vision_base_02`.
+
+## Почему это не вердикт о модели
+
+По действующему правилу (и по INC-28 «отсутствие данных как вердикт») 8 измеренных задач
+из 14 — недостаточная база: 6 задач вообще не измерены. Ставить «слабая» по 2 прошедшим
+и 6 частичным было бы третьим случаем за двое суток, когда потерю канала записывают
+в свойство модели.
+
+Дополнительный довод в пользу канала: там, где модель отвечала, медиана «времени модели»
+составила **21,6 с** (p90 — 97 с), то есть ответы были, но очередь провайдера держала
+сессии до 180 с. Это поведение перегруженного бесплатного слоя NVIDIA, а не свойство модели.
+
+**Окно моей вчерашней помехи (10.12, 17:15–17:45) к этому прогону не относится** — прогон
+шёл 11.12 с 11:14. Потери не мои.
+
+## Что нужно, чтобы поставить вердикт
+
+Чистый перепрогон на свободном канале nvidia (ни одной параллельной пробы в окне прогона),
+плюс повтор F4. До этого `allowed_roles: []` — не «запрещена», а «не измерена».

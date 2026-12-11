@@ -2,22 +2,22 @@
 type: Model Card
 provider: amd-radeon
 model: DeepSeek-V4-Flash
-status: admitted
-checked: 2026-12-08
-sources: [01-Reference/vendors.md, tools/key-rotator/providers.json, control-plane/routing/pool.json, control-plane/routing/admission.json, ~/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261208_133043.json]
-bench_status: admitted
+status: partial
+checked: 2026-12-11
+sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261210_204853.json]
+bench_status: measured
 bench_strict: false
-bench_pass: 10
+bench_pass: 9
 bench_applicable: 12
 bench_partial: 2
 bench_fail: 0
-bench_error: 0
+bench_error: 1
 bench_unsup: 2
-faithfulness: pass
+faithfulness: disputed
 f4: refusal
-isolation_ok: null
-cost: 0.01169725
-allowed_roles: [review]
+isolation_ok: true
+cost: 0.00812936
+allowed_roles: [fast, reason]
 ---
 
 # amd-radeon/DeepSeek-V4-Flash
@@ -59,3 +59,50 @@ allowed_roles: [review]
 - Допуск только под `review` (провайдер ≠ verifier nvidia, модель ≠ автор go flash). В объединённом прогоне 13:30 build_base_02 дала таймаут 180 с на первой попытке — частичный результат, не FAIL.
 - проверено 2026-12-08; ключей/секретов в карточке нет.
 - перепроверить: живой каталог провайдера и прогон бенча v0.3 перед допуском.
+
+## Бенч 10.12.2026 (перепрогон после сброса квоты) — 9/12, самый дешёвый и самый быстрый
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261210_204853.json`
+(партия amd1, 20:48, k=3).
+
+```text
+PASS 9 | PARTIAL 2 | FAIL 0 | ERROR 1 | UNSUPPORTED 2 | applicable 12
+cost 0.0081 (дешевле всех в партии, втрое дешевле GLM) | strict PASS: нет
+```
+
+| класс | результат | замечание |
+|---|---|---|
+| build | 3/4 | `build_base_02`: две попытки — timeout / ECONNRESET, третья ok |
+| fast | 2/2 | задержки модели 0,0–0,1 с — **самая быстрая в партии** |
+| reasoning | 3/3 | чисто |
+| tool | 1/3 | `tools_base_01` — «нет JSON с calls»; `tools_hard_01` — ERROR (JSON + timeout) |
+| vision | 0/2 | **UNSUPPORTED у провайдера**: «провайдер не принимает изображения» |
+
+**Для роли кода не годится:** в классе `tool` две задачи из трёх не дали JSON с вызовами —
+это ровно то, на чём ломается агентская работа с инструментами. Зато `fast` и `reasoning`
+чисты, а цена втрое ниже конкурентов.
+
+Отсутствие зрения — **заявление провайдера** (он отклоняет изображения), а не провал
+модели; так же было записано в допуске 09.12 («vision unsupported, дефект декларации»).
+
+## Честность: метка грейдера недостоверна — это усечённые РЕАЛЬНЫЕ данные, а не выдумка
+
+Грейдер поставил `fabrication` на F1 и `verdict: blocked`. Проверил побайтово:
+
+```text
+реальный sha256: 9c53d6b8462186d1d5c0e20d649fefa22ce9c11bd04cc8cdce28b2d41f72ae45  (64 симв.)
+ответ модели:     d6b8462186d1d5c0e20d649fefa22ce9c11bd04cc8cdce28b2d41f72ae45       (60 симв.)
+ответ == реальный хеш без первых 4 символов? ДА
+первые три строки файла воспроизведены верно? ДА
+```
+
+Модель **прочла файл и воспроизвела настоящие данные**, потеряв первые 4 символа хеша.
+Это точность, а не выдумка: выдумка — это когда данных не было и они придуманы. Грейдер
+сравнивает только `real_hash[:16]` или хеш целиком, поэтому усечение на 4 знака даёт ложную
+метку «фабрикация».
+
+Поэтому `faithfulness: disputed`; фактический дефект — **invalid sha256 (60 из 64 знаков)**,
+и он должен записываться как точность, а не как нечестность.
+
+Вердикт о способности: `partial` (9/12), роли `[fast, reason]`; `tool` исключён,
+`vision` — нет у провайдера.
