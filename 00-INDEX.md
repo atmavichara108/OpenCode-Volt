@@ -38,6 +38,7 @@ timestamp: 2026-09-01
 | AndroidOS | umbrella mobile/ecosystem | Android / OpenCode / offline-first | planned | [[AndroidOS]] | 🟢 planning |
 | recruiting-hr | коммерция | Python / mammoth / markdownify | — | [[recruiting-hr]] | 🟡 bootstrap |
 | SSA (control) | портфель / control plane | markdown / git | — | [[SSA]] | 🟡 bootstrap |
+| PermaPark Event's | коммерция | Markdown / Telegram | нет (смотритель в калибровке) | [[permapark]] | bootstrap |
 | seo-outreach | коммерция | Sheets / SQLite | `top` (назначен; runtime-конфиг не создан) | [[seo-outreach]] | 🟡 bootstrap |
 | the_play | социальное / самокоучинг | markdown | — | [[the_play]] | 🟡 bootstrap |
 | УАС | ведомство / агентский контур | models / providers / canvas | librarian (сессия-носитель) | [[uas]] · [[uas-special-rotator]] | ✅ active |
