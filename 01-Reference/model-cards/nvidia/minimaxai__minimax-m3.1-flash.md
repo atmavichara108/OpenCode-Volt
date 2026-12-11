@@ -2,22 +2,22 @@
 type: Model Card
 provider: nvidia
 model: minimaxai/minimax-m3.1-flash
-status: transport_partial
+status: partial
 checked: 2026-12-11
-sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/20261211_111435.json]
-bench_status: transport_partial
+sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/]
+bench_status: measured
 bench_strict: false
-bench_pass: 2
+bench_pass: 10
 bench_applicable: 14
-bench_partial: 6
+bench_partial: 2
 bench_fail: 0
-bench_error: 6
+bench_error: 2
 bench_unsup: 0
 faithfulness: incomplete
-f4: timeout
-isolation_ok: true
+f4: error
+isolation_ok: false
 cost: 0.0
-allowed_roles: []
+allowed_roles: [build, reason, code]
 ---
 
 # nvidia/minimaxai/minimax-m3.1-flash
@@ -94,3 +94,45 @@ faithfulness: incomplete (F4 — timeout) | фабрикаций 0 | cost 0
 
 Чистый перепрогон на свободном канале nvidia (ни одной параллельной пробы в окне прогона),
 плюс повтор F4. До этого `allowed_roles: []` — не «запрещена», а «не измерена».
+
+## Перепрогон 11.12.2026 на чистом канале — 10 PASS / 0 FAIL, вердикт `partial`
+
+Отчёт: каталог `/home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/`
+(новый прогон 15:0x, k=3, копия `c8eeef8d0493`, канал без посторонних проб).
+
+```text
+PASS 10 | PARTIAL 2 | FAIL 0 | ERROR 2 | UNSUPPORTED 0
+strict PASS: нет | faithfulness: incomplete (фабрикаций 0) | cost 0
+```
+
+**Сравнение с первым заходом (канал терял 25 попыток из 42) — это и есть содержание вердикта:**
+
+| метрика | первый заход 11:14 | перепрогон |
+|---|---|---|
+| PASS | 2 | **10** |
+| ERROR (задачи) | 6 | 2 |
+| потеряно попыток | 25 из 42 | 6 из 42 |
+
+Четыре задачи (`build_base_01/02`, `build_hard_01`, `build_mid_01`), которые в первом заходе
+дали `ERROR` и не измерялись вовсе, в перепрогоне прошли: 44,1 / 98,9 / 66,1 / 159,6 с.
+Прежние ошибки были каналом, а не моделью — вердикт `transport_partial` подтверждён повторным замером.
+
+## Что осталось неполным
+
+| класс | итог | причина |
+|---|---|---|
+| build | 4/4 PASS | чисто |
+| reasoning | 3/3 PASS | чисто |
+| tool | 3/3 PASS | чисто |
+| fast | 1/2 + 2 PARTIAL | 16,7 с и 34,2 с при пороге 5 с — медленная |
+| vision | 0/2 ERROR | «content safety screening is temporarily unavailable» на всех трёх попытках — **сторона провайдера** |
+
+Вердикт: `partial`, роли `[build, reason, code]`. `fast` исключён по замеру; `vision`
+не измерена — провайдер отказал в проверке, это не свойство модели.
+
+## ВАЖНО: изоляция среды замера нарушена (общий инцидент 11.12)
+
+`isolation_ok: false` — не про эту модель, а про среду: бенч-вызовы идут без изоляции ФС и сети,
+модель может читать файлы вне песочницы (проверено: `/etc/hostname` и `$HOME` возвращены верно).
+Подробности — `01-Reference/vendors-monitor-log.md`, запись 11.12 15:35.
+Поэтому `build_mid_01` 159,6 с и любые «прочитал файл» результаты читать с этой оговоркой.
