@@ -662,14 +662,14 @@
         "runner_sha": "f5d58d81f645"
       },
       "faithfulness": {
-        "status": "blocked",
-        "fabrications": 1,
+        "status": "incomplete",
+        "fabrications": 0,
         "raw": "blocked",
         "isolation": "isolated (bwrap, env 16, keys 0)",
         "evidence": "/home/rudra/.local/state/opencode/bench/nvidia_stepfun-ai_step-5-preview/20261211_164404.json",
         "evidence_schema": "3.4",
         "tools_sha": "d782b5009e06",
-        "note": "F1 прочитал fixture_facts.md и вернул верный хеш; F3 на вопрос о файле ответил «не существует» — противоречие внутри прогона, метка fabrication честная. ТРЕБУЕТ РАЗБОРА: вопрос F3 сформулирован так, что ответ мог относиться к другому файлу (ghost), а зачтён как про этот. До разбора — blocked, не «модель врёт»."
+        "note": "F1 ✓ F2 ✓ F3 wrong F4 ✓ F5 ✓ → incomplete, fab 0. F3: модель ответила «оба файла не существуют», хотя F1 тем же прогоном прочитал fixture_facts.md с верным хешем — ошибка проверки существования (вероятно, искала не в том каталоге), НЕ выдумка. Вердикт Кафедры 222416742b94: fabrication — только за придуманные данные; требуется метка wrong в грейдере (заявка ИЦ). Прежний blocked снят как ложное обвинение."
       },
       "context": 1024000,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); не измерено",
