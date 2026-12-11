@@ -8,7 +8,7 @@
 # Выключенное владельцем не используется, даже если модель бенч-PASS.
 
 version: 2
-updated: 2026-12-10
+updated: 2026-12-11
 owner_word: "07.12.2026 — владелец сам выбирает модели (pool.json, чекбоксы + порядок)"
 
 default:
@@ -48,28 +48,18 @@ candidates:
   # 1d (кафедра): Qwen4-35B-A3B и MiMo-V2.6-Flash — capability_pass (FAIL 0), transport_partial — метка канала.
   # Free-first: бесплатные Qwen/MiMo выше платного opencode-go (90).
   general:
-    # 10.12 (слово владельца: «не могу запустить агента на нормальной модели… они
-    # начинают компакцию»): агентские сессии — только модели с большим контекстом.
-    # Сначала проверенный 1M (платный), затем сильные бесплатные nvidia, затем ничего:
-    # малые 32k-модели в агентские классы не допускаются ролями admission.
+    # 11.12: агентские классы — ТОЛЬКО модели с ИЗМЕРЕННЫМ большим контекстом.
+    # step-5-preview и kimi-k3.1-pro сильны по бенчу, но их окно контекста не измерено:
+    # неизвестный контекст = риск компакции на живой сессии (дефект 10.12, п.24-25).
+    # Вернуть их в таблицу — сразу после измерения окна (задача Кафедре).
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
-    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 30 }
   code:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
-    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 30 }
   build:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
-    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 30 }
   reason:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
-    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
-    - { provider: nvidia,       model: moonshotai/kimi-k3.1-pro,               priority: 30 }
   fast:
-    # Короткие утилитарные задачи (заголовки, короткие ответы). НЕ используется
-    # для компакции: model.resolve больше не понижает модель при недоказанном контексте.
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
     - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
