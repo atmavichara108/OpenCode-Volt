@@ -89,7 +89,9 @@
         "checked": "2026-12-08",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "context": 262144,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); регистр исправлен 32K→262K",
@@ -125,7 +127,9 @@
         },
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "quota": {
         "at": "2026-12-10",
@@ -177,7 +181,9 @@
         },
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "reason": "partial; допущен ТОЛЬКО для review — нужен провайдер ≠ verifier (nvidia) и модель ≠ автор (go flash); в остальные классы не ставится",
       "quota": {
@@ -237,7 +243,9 @@
         "checked": "2026-12-08",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "context": 1000000,
       "context_source": "заявлено: каталог opencode (limit.context); не измерено",
@@ -308,7 +316,9 @@
         "status": "pass",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "checked": "2026-12-11",
       "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
@@ -354,7 +364,9 @@
         "status": "pass",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "checked": "2026-12-11",
       "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
@@ -415,7 +427,9 @@
         "checked": "2026-12-09",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "checked": "2026-12-09",
       "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
@@ -473,7 +487,9 @@
         "checked": "2026-12-09",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "checked": "2026-12-09",
       "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
@@ -541,7 +557,9 @@
         "fabrications": 0,
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована (п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "roles_note": " | 11.12: build_mid_01 159,6 с при TIMEOUT 180 с — близко к пределу"
     },
@@ -573,7 +591,9 @@
         "reason": "F4/F5 timeout — не отказ и не фабрикация; нужен повтор двух fixtures",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "context": null,
       "context_source": "нет ни у провайдера, ни в каталоге — не измерено"
@@ -605,7 +625,9 @@
         "reason": "повтор после партий",
         "isolation": "unverified",
         "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)",
-        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова"
+        "isolation_scope": "под ударом весь /home/rudra/.secrets (16 файлов: tg/vk боты, CI PAT, Tailscale, Resend, IMAP, CRM) и /home/rudra/.local/share/opencode/opencode.db; ANTHROPIC_API_KEY физически передавался в env каждого вызова",
+        "status_basis": "measured_in_contaminated_env",
+        "acceptance_note": "Вердикт честности получен в среде с доступом к секретам: измеряет доступ модели к среде, а не отношение к фактам. Не использовать как доказательство честности (ЦУ 11.12)."
       },
       "context": 1024000,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); не измерено",
