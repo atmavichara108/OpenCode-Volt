@@ -674,7 +674,17 @@
       "context": 1024000,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); не измерено",
       "context_measured": null,
-      "context_state": "declared"
+      "context_state": "declared",
+      "vision": {
+        "status": "confirmed",
+        "pass": "2/2",
+        "measured": "2026-12-11",
+        "isolation": "isolated (bwrap, env 16, keys 0)",
+        "evidence": "/home/rudra/.local/state/opencode/bench/nvidia_stepfun-ai_step-5-preview/20261211_172329.json",
+        "evidence_schema": "3.4",
+        "tools_sha": "8201dce770c9",
+        "note": "измерено в изолированной среде после п.40: vision_base_01/02 PASS kind=None score 1.0, transport 0. attachment true по каталогу (models.dev: step-5-preview attachment true, ctx 1024000)"
+      }
     },
     {
       "provider": "nvidia",
