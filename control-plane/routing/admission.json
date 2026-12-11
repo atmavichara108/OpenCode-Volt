@@ -124,8 +124,9 @@
       ],
       "context": 1048576,
       "context_source": "заявлено: конфиг opencode (1M в имени модели); не измерено",
-      "context_measured": null,
-      "context_state": "declared"
+      "context_measured": 20000,
+      "context_state": "partial",
+      "context_measured_note": "≥20 000 подтверждено пробой «иголка в стоге» (Кафедра 11.12); потолок метода ~21 тыс. — промпт передаётся аргументом ОС (MAX_ARG_STRLEN 128 КБ)"
     },
     {
       "provider": "amd-radeon",
@@ -279,7 +280,8 @@
         "build",
         "reason",
         "code",
-        "fast"
+        "fast",
+        "vision"
       ],
       "quota": {
         "at": "2026-12-10",
@@ -291,7 +293,12 @@
       "roles_note": "general добавлен 11.12: 13/14, build 4/4, reason 3/3, tool 3/3 — универсальная сильная модель (класс general ниже reason)",
       "context_source": "заявлено: конфиг opencode (256K в имени модели); не измерено",
       "context_measured": null,
-      "context_state": "declared"
+      "context_state": "declared",
+      "vision": {
+        "status": "confirmed",
+        "evidence": "vision_base_02 PASS 3/3 (3 яблока, 4 груши, 7 всего), vision_base_01 PARTIAL (2 таймаута) — объекты и надпись угадать нельзя",
+        "source": "кафедра 03cb9258f263"
+      }
     },
     {
       "provider": "amd-radeon",
@@ -321,7 +328,11 @@
         "state": "exhausted",
         "reset": "2026-12-10T16:00:00Z",
         "note": "суточный лимит 1 pt исчерпан; сброс 19:00 МСК — это внешняя причина, не снятие"
-      }
+      },
+      "context_state": "partial",
+      "context_measured": 20000,
+      "context_measured_note": "≥20 000 подтверждено пробой «иголка в стоге» (Кафедра 11.12); потолок метода ~21 тыс. — промпт передаётся аргументом ОС (MAX_ARG_STRLEN 128 КБ)",
+      "context=declared_note": "окно не заявлено в конфиге — неизвестно"
     },
     {
       "provider": "opencode-go",

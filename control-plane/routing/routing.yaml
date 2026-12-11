@@ -75,8 +75,10 @@ candidates:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   vision:
     # 10.12 проба реального кадра (JPEG 1792x1080): Qwen видит, MiMo — NO_IMAGE.
-    # DeepSeek-V4.1-Flash — vision 2/2 в партии amd1, но окно не измерено → не в таблице.
+    # 11.12: GLM-5.3-Flash — зрение подтверждено (vision_base_02 PASS 3/3), окно 262 144.
+    # DeepSeek-V4.1-Flash (vision 2/2) — до окна: измерено только «≥20k».
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
   review:
