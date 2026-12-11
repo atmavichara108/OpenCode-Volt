@@ -509,30 +509,30 @@
     {
       "provider": "nvidia",
       "model": "minimaxai/minimax-m3.1-flash",
-      "status": "transport_partial",
+      "status": "partial",
       "basis": "bench_v0.3",
       "reason": "канал провайдера (очередь), не способность: measured 8/14, потерь 25 из 42",
       "checked": "2026-12-11",
-      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
-      "allowed_roles": [],
+      "source": "кафедра 55843274f6e3 (перепрогон на чистом канале)",
+      "allowed_roles": [
+        "build",
+        "reason",
+        "code"
+      ],
       "bench": {
-        "measured": 8,
+        "pass": 10,
+        "partial": 2,
+        "fail": 0,
+        "error": 2,
         "applicable": 14,
-        "lost_attempts": 25,
-        "attempts": 42,
-        "note": "19 timeout (сессии 180–360 с), 3×429, 3×content safety, 1× не JSON; там где отвечала — медиана 21,6 с"
+        "strict_pass": false,
+        "note": "перепрогон: PASS 10 против 2 в первом заходе; потери канала 6/42 против 25/42; fast 16,7/34,2 с при пороге 5 с — класс fast исключён; vision: провайдер отказал (content safety unavailable), не измерена"
       },
       "faithfulness": {
         "status": "incomplete",
-        "reason": "6 задач без единого замера — не вердикт о модели",
+        "fabrications": 0,
         "isolation": "unverified",
-        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
-      },
-      "bench_caveat": {
-        "grader": "старый (копия до sync-run.sh)",
-        "runner_sha": "копия от 14:35",
-        "why_ok": "F1 confirmed (фабрикаций нет), F4/F5 — confirmed/error(timeout): обе метки читаются одинаково в любой версии грейдера",
-        "source": "кафедра d09bc40b7cbd"
+        "isolation_note": "среда замера не изолирована (п.37)"
       },
       "roles_note": " | 11.12: build_mid_01 159,6 с при TIMEOUT 180 с — близко к пределу"
     },
