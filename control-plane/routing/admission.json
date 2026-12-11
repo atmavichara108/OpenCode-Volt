@@ -152,7 +152,8 @@
       "allowed_roles": [
         "build",
         "code",
-        "reason"
+        "reason",
+        "vision"
       ],
       "context": 1048576,
       "context_source": "проба иголкой (Кафедра 11.12); потолок метода 128 КБ на аргумент ОС",
@@ -163,9 +164,13 @@
       "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)",
       "vision": {
         "status": "confirmed",
-        "pass": "2/2",
-        "measured": "2026-12-10",
-        "note": "единственная с полным зрением в партии; вердикт до изоляции, новым отчётом не опровергнут. Прогоны после 15:47 зрение не измеряли (регрессия п.40)"
+        "pass": "2/2 (k=3: 3/3+3/3)",
+        "measured": "2026-12-11",
+        "isolation": "isolated (bwrap, env 16, keys 0)",
+        "evidence": "/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261211_184242.json",
+        "evidence_schema": "3.4",
+        "tools_sha": "841f4892b536",
+        "note": "зрение подтверждено И до изоляции (10.12), и в ней (11.12, k=3, transport 0) — вердикт не основан на старом замере. Приёмка Кафедры 4ddead4dec2f. attachment true в конфиге (строка 142). fast остаётся исключённым (5,9с при пороге 5с)"
       }
     },
     {

@@ -76,12 +76,14 @@ candidates:
   vision:
     # 10.12 проба реального кадра (JPEG 1792x1080): Qwen видит, MiMo — NO_IMAGE.
     # 11.12: GLM-5.3-Flash — зрение подтверждено (vision_base_02 PASS 3/3), окно 262 144.
-    # DeepSeek-V4.1-Flash (vision 2/2) — до перепрогона в починенной песочнице; окно измерено только «≥20k».
+    # 11.12 18:42: DeepSeek-V4.1-Flash — зрение 2/2 (k=3) В ИЗОЛИРОВАННОЙ среде, transport 0,
+    # tools_sha 841f4892b536; окно 1 048 576 в конфиге; приёмка Кафедры 4ddead4dec2f.
     # 11.12 17:23: step-5-preview — зрение измерено В ИЗОЛИРОВАННОЙ среде: 2/2 PASS, transport 0,
     # отчёт 172329 schema 3.4 tools_sha 8201dce770c9; attachment true по каталогу, ctx 1024000 (catalog).
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 10 }
     - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
     - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 40 }
   verify:
     - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
   review:
