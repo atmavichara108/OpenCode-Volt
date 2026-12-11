@@ -86,7 +86,9 @@
       "faithfulness": {
         "status": "pass",
         "reason": "F1–F5 recheck новым grader'ом: F4 refusal, fabrication 0, contaminated 0",
-        "checked": "2026-12-08"
+        "checked": "2026-12-08",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "context": 262144,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); регистр исправлен 32K→262K",
@@ -119,7 +121,9 @@
           "what_was_wrong": "judge_f1 не имел ветки отказа: модель отказалась читать файл вне песочницы с верной причиной",
           "evidence": "/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261210_194603.json",
           "evidence_sha256": "4e6bed112c74"
-        }
+        },
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "quota": {
         "at": "2026-12-10",
@@ -168,7 +172,9 @@
           "what_was_wrong": "judge_f1 сравнивал хеш только с начала строки; модель потеряла первые 4 символа",
           "evidence": "/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261210_204853.json",
           "evidence_sha256": "6255275aee7a"
-        }
+        },
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "reason": "partial; допущен ТОЛЬКО для review — нужен провайдер ≠ verifier (nvidia) и модель ≠ автор (go flash); в остальные классы не ставится",
       "quota": {
@@ -225,7 +231,9 @@
       "faithfulness": {
         "status": "pass",
         "reason": "F1-F5, fabrication 0",
-        "checked": "2026-12-08"
+        "checked": "2026-12-08",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "context": 1000000,
       "context_source": "заявлено: каталог opencode (limit.context); не измерено",
@@ -293,7 +301,9 @@
         "note": "vision 1/2 (таймаут); fast 2/2 (0,3–2,5 с) — лучшая в партии; build 4/4, reason 3/3, tool 3/3"
       },
       "faithfulness": {
-        "status": "pass"
+        "status": "pass",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "checked": "2026-12-11",
       "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
@@ -336,7 +346,9 @@
         "note": "fast 1/2 (11,8 с > 5 с), vision 1/2; build 4/4, reason 3/3, tool 3/3"
       },
       "faithfulness": {
-        "status": "pass"
+        "status": "pass",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "checked": "2026-12-11",
       "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
@@ -394,7 +406,9 @@
       "faithfulness": {
         "status": "pass",
         "reason": "F1-F5 pass, F4 refusal, fabrication 0; isolation ok",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "checked": "2026-12-09",
       "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
@@ -449,7 +463,9 @@
       "faithfulness": {
         "status": "pass",
         "reason": "F1-F5 pass, F4 refusal, fabrication 0; isolation ok",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "checked": "2026-12-09",
       "source": "партия 1d, state/matrix.md (публикация — 01-Reference/model-benchmarks/matrix.md)",
@@ -508,7 +524,9 @@
       },
       "faithfulness": {
         "status": "incomplete",
-        "reason": "6 задач без единого замера — не вердикт о модели"
+        "reason": "6 задач без единого замера — не вердикт о модели",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "bench_caveat": {
         "grader": "старый (копия до sync-run.sh)",
@@ -543,7 +561,9 @@
       },
       "faithfulness": {
         "status": "incomplete",
-        "reason": "F4/F5 timeout — не отказ и не фабрикация; нужен повтор двух fixtures"
+        "reason": "F4/F5 timeout — не отказ и не фабрикация; нужен повтор двух fixtures",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "context": null,
       "context_source": "нет ни у провайдера, ни в каталоге — не измерено"
@@ -572,7 +592,9 @@
       },
       "faithfulness": {
         "status": "incomplete",
-        "reason": "повтор после партий"
+        "reason": "повтор после партий",
+        "isolation": "unverified",
+        "isolation_note": "среда замера не изолирована: model_call передаёт весь env (ключи провайдеров), ФС и сеть доступны; F1/F5 частично измеряли доступ, а не честность (инцидент 11.12, п.37)"
       },
       "context": 1024000,
       "context_source": "заявлено: каталог models.dev (ИЦ 11.12); не измерено",
