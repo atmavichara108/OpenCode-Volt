@@ -55,10 +55,13 @@ candidates:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
   code:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
   build:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
   reason:
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 10 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
   fast:
     - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 10 }
     - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 20 }
