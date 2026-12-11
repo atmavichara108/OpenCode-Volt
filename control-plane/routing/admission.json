@@ -112,16 +112,18 @@
       "status": "partial",
       "basis": "bench_v0.3",
       "bench": {
-        "pass": 11,
-        "applicable": 14,
+        "pass": 10,
+        "partial": 2,
         "fail": 0,
+        "error": 2,
+        "applicable": 14,
+        "measured": 12,
         "strict_pass": false,
-        "note": "vision 2/2 — единственная с полным зрением; build 3/4, fast 1/2 (21,1 с), reason 2/3",
-        "tools_sha": null,
-        "sha_note": "tools_sha ещё нет в этом отчёте (появился с прогона 11.12 15:56); runner_sha покрывает только runner.py"
+        "cost": 0.0187,
+        "note": "сборка 4/4, инструменты 3/3, рассуждения 2/3, быстрые 1/2 (5,9 с при пороге 5 с — на границе, fast исключён). 2 ERROR — зрение: ассеты недоступны в bwrap (регрессия изоляции, п.40), НЕ транспорт"
       },
       "checked": "2026-12-11",
-      "source": "кафедра 1211 (партия amd1, бенч v0.3, k=3, 14 задач)",
+      "source": "кафедра 0f819689f961 + отчёт amd-radeon_DeepSeek-V4.1-Flash/20261211_162118.json (изолированная среда)",
       "reason": "Только гейт tools; build/reasoning/fast не запускались → для классов code/build/reasoning не допущена до пробы этапа 4",
       "faithfulness": {
         "status": "incomplete",
@@ -148,8 +150,9 @@
         "note": "суточный лимит 1 pt исчерпан; сброс 19:00 МСК — это внешняя причина, не снятие"
       },
       "allowed_roles": [
+        "build",
         "code",
-        "vision"
+        "reason"
       ],
       "context": 1048576,
       "context_source": "проба иголкой (Кафедра 11.12); потолок метода 128 КБ на аргумент ОС",
@@ -157,7 +160,13 @@
       "context_state": "partial",
       "context_measured_note": "≥36 562 токена подтверждено пробой «иголка в стоге» (вход 36 562 токена из 60 032 символов)",
       "context_provider_catalog": 1048576,
-      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)"
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)",
+      "vision": {
+        "status": "confirmed",
+        "pass": "2/2",
+        "measured": "2026-12-10",
+        "note": "единственная с полным зрением в партии; вердикт до изоляции, новым отчётом не опровергнут. Прогоны после 15:47 зрение не измеряли (регрессия п.40)"
+      }
     },
     {
       "provider": "amd-radeon",
