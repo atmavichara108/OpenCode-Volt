@@ -645,7 +645,7 @@
           "source": "chat OK 2026-11-15; tools-порог не пройден (guard-профиль)"
         },
         "laguna-xs-2.1": {
-          "ctx": 32768,
+          "ctx": 262144,
           "role": "coding",
           "free": true,
           "source": "bench nvidia 2026-11-15 tools+build+reasoning PASS",
@@ -656,7 +656,8 @@
             "owner_word": "2026-11-18: «amd-radeon, google, nvidia, mistral» - постоянная бесплатная квота"
           },
           "aliases": [],
-          "notes": "aliases: [] — исключена из каналов алиасов (Р-109, факт УАС 2026-11-20): модель pin reviewer; пока она в алиасе, failover исполнителя может посадить исполнителя на модель проверяющего (приёмка = согласие с самим собой). Пин reviewer работает напрямую (не через шлюз)."
+          "notes": "aliases: [] — исключена из каналов алиасов (Р-109, факт УАС 2026-11-20): модель pin reviewer; пока она в алиасе, failover исполнителя может посадить исполнителя на модель проверяющего (приёмка = согласие с самим собой). Пин reviewer работает напрямую (не через шлюз).",
+          "ctx_source": "models.dev каталог (ИЦ 11.12); прежнее 32768 устарело — из-за него opencode компактил раньше времени"
         },
         "minimax-m3.1-flash": {
           "ctx": 32768,
@@ -665,7 +666,7 @@
           "source": "bench nvidia 2026-11-15 tools PASS; build/reasoning ERROR (HTTP) — роль general по tools+fallback"
         },
         "step-5-preview": {
-          "ctx": 32768,
+          "ctx": 1024000,
           "role": "coding",
           "roles": [
             "coding",
@@ -675,7 +676,8 @@
           "free": true,
           "source": "слово владельца 2026-11-15 (мощный мультимодальный флагман) + живая проба: картинка прочитана верно ('3 полосы'), tools PASS; латенси 12-43с — медленный",
           "notes": "vision-способна; в слитом free-general на приоритете 60 (вторая vision-ступень после super-vl). priority 55 в free-code (ниже nvidia-группы 60, выше openrouter 50): watch 20.11 зафиксировал латенси 215с на кодовом промпте при failover — быстрые модели идут primeiro.",
-          "priority": 55
+          "priority": 55,
+          "ctx_source": "models.dev каталог (ИЦ 11.12); прежнее 32768 устарело — из-за него opencode компактил раньше времени"
         },
         "nemotron-3-ultra-550b-a55b": {
           "ctx": null,
