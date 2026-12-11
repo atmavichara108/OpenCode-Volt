@@ -646,7 +646,8 @@
       "allowed_roles": [
         "build",
         "reason",
-        "code"
+        "code",
+        "vision"
       ],
       "bench": {
         "pass": 12,
@@ -684,6 +685,11 @@
         "evidence_schema": "3.4",
         "tools_sha": "8201dce770c9",
         "note": "измерено в изолированной среде после п.40: vision_base_01/02 PASS kind=None score 1.0, transport 0. attachment true по каталогу (models.dev: step-5-preview attachment true, ctx 1024000)"
+      },
+      "context_provider_catalog": {
+        "value": 1024000,
+        "source": "models.dev stepfun-ai/step-5-preview (limit.context 1024000, limit.input 1024000)",
+        "checked": "2026-12-11"
       }
     },
     {
