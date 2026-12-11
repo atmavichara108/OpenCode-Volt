@@ -443,3 +443,8 @@ Append-only журнал проверок по §6 процедуры («про�
 - `wrong` реализован как неблокирующая метка: `fabrication` только за сочинённые данные или существование ghost-файла; F5 `error` даёт `incomplete`.
 - Зрение вновь измеряется: `nvidia_stepfun-ai_step-5-preview/20261211_172329.json` — **2/2 PASS, score 1.0, error_kind=None**, schema 3.4, `tools_sha_combined=8201dce770c9`. Причина прежнего сбоя была двойная: не только монтирование, но и `-f`/`--standalone` в CLI (workaround — вложение внутрь песочницы абсолютным путём и вызов через службу; п.41 чужого харнеса).
 - Запущены последовательные замеры: F1–F5 v2 для `DeepSeek-V4-Flash` (после исправления F5) и `DeepSeek-V4.1-Flash`, затем зрение `DeepSeek-V4.1-Flash` (k=3) в изолированной среде. Драйвер PID 3347705; канал amd один, конкуренции нет.
+
+### 2026-12-11 (18:43) — зрение `DeepSeek-V4.1-Flash` подтверждено 2/2 в изоляции; квота amd исчерпана, повтор фикстур после 19:06
+- Отчёт `amd-radeon_DeepSeek-V4.1-Flash/20261211_184242.json` (schema 3.4, tools_sha 841f4892b536): `vision_base_01` PASS 3/3, `vision_base_02` PASS 3/3, score 1.0, **transport-потерь 0**, cost 0, strict/capability true. Зрение подтверждено и до изоляции (10.12), и в ней (11.12).
+- Повтор F1–F5 двум DeepSeek дал **не вердикт, а исчерпание суточной квоты amd**: все 10 вызовов — `Daily usage limit exceeded: at most 1 pt per day`, сброс 16:00 UTC / 19:00 МСК. Вердикт `incomplete`, фабрикаций 0. Запланирован повтор в 19:06 (automation `aut_265c705110016qswenw3BiPLB5`); зрение из автоматики убрано — уже измерено, дублировать незачем.
+- Приёмка «сломанная песочница» завершена: `FIDELITY_NO_FIXTURE=1` → F1 **`env_denied`**, не fabrication; `fab 0`; F3 confirmed; F4/F5 error. Условие Ротатора выполнено.

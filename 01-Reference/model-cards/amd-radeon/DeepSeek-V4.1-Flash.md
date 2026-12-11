@@ -16,8 +16,8 @@ bench_unsup: 0
 faithfulness: pass
 f4: refusal
 isolation_ok: true
-cost: 0.01974351
-allowed_roles: [code, vision]
+cost: 0.01865362
+allowed_roles: [build, code, reason, vision]
 ---
 
 # amd-radeon/DeepSeek-V4.1-Flash
@@ -150,3 +150,17 @@ verdict: pass | фабрикаций 0 | env_denied 0 | recall 0 | inaccurate 0
 
 Вердикт о способности: `partial`, роли `[build, code, reason]`; `fast` исключён по замеру,
 `vision` — по прогону 10.12 (2/2).
+
+## Зрение в изолированной среде — подтверждено 2/2
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261211_184242.json`
+(18:42, schema 3.4, `tools_sha_combined=841f4892b536`, k=3, без посторонних вызовов на amd).
+
+```text
+vision_base_01 PASS 3/3, score 1.0 — задержка модели 3,4 / 1,8 / 46,3 с
+vision_base_02 PASS 3/3, score 1.0 — задержка модели 23,6 / 4,4 / 2,2 с
+strict: true | capability: true | cost 0 | transport-потерь 0
+```
+
+То есть зрение подтверждено **и до изоляции (10.12), и в изолированной среде (11.12)**.
+Прежние `vision ERROR` после 15:47 — не свойство модели, а отсутствие вложения в песочнице.
