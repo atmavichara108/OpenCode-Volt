@@ -1,8 +1,8 @@
 ---
 type: Registry
 title: Реестр ведомств — живые сессии (канон адресации)
-description: Единственный источник правды по адресам peer-comms — 37 живых строк-ведомств (последние: Ротатор РМПП, Кафедра заклинаний, приёмочная сессия SSA, 24.11); калибровка — слово владельца 2026-08-30/10-18.
-timestamp: 2026-11-07
+description: Единственный источник правды по адресам peer-comms — 39 живых строк-ведомств (последние: Ротатор РМПП, Кафедра заклинаний, PermaPark project и рабочая группа PermaPark, 11.12); калибровка — слово владельца 2026-08-30/10-18.
+timestamp: 2026-12-11
 ---
 # Реестр ведомств (канон адресации)
 
@@ -18,6 +18,8 @@ timestamp: 2026-11-07
 | Институт Передовых Технологий (ИПТ) | ses_ecb58b307ffeqrigRxoUEWoXZs | Institute (Р-Д-009) | ~/Projects/OpenCode-Vault | исследования |
 | Храм Практической Философии (ХПФ) | ses_ec84b638fffenmF4JQj5a8a2a9 | Philosopher (Р-Д-009) | ~/Projects/OpenCode-Vault | структурные/философские концепты |
 | Центральный Узел (ЦУ, я) | ses_eceb23a71ffeJO9QnFou8VngZC | Hubmaster (Р-Д-009) | ~/Projects/OpenCode-Vault | координация |
+| PermaPark project (смотритель проекта) | ses_ppQHgCrunBWj0 | PermaPark-custodian (слово владельца 2026-12-11, basis: quoted: «PermaPark-custodian - ок»; файл агента `.opencode/agent/permapark-custodian.md`) | ~/Projects/permapark | смотритель коммерческого проекта PermaPark Event's (продвижение пермапарка; инициатор — Ратибор, куратор — Бизнес-школа); ведёт STATE/DECISIONS/work/data; деньги и договорённости — только по слову владельца |
+| PermaPark · рабочая группа (куратор TG) | ses_wg4iB9hbi84yU | AllIsMaya (Р-Д-011; режим all, каталог проекта) | ~/Projects/permapark | куратор рабочей группы Telegram «PermaPark Event's project» (id -1005784465098, топик General): топики, переписка, сроки; отправка — только по заданию |
 | Control-top (координатор SSA) | ses_ed5fcec4effeZKwSoEmMe6Swlk | Top-manager (Р-Д-009) | ~/Projects/SSA/control | SSA-поток, владелец-панель |
 | Смотритель ДВ-Хаб | ses_ea5bee799ffes5WDriyP61xyB5 | Dv-custodian (манифест docs/org/dv-hub-custodian.md = active 2026-10-31, вердикт УАС bc0fa5c5; файл агента .opencode/agent/dv-custodian.md, коммит 49a26ad) | ~/Projects/dv-hub + ~/Projects/dv-project + ~/tools/dv-quartz | смотритель проекта ДВ-Хаб (слово владельца 2026-10-24, basis: quoted: «от ныне назначаю тебя смотрителем проекта дв-хаб»); три репозитория: dv-hub (код/платформа, github.com/atmavichara108/dv-hub) + dv-project (база знания движения, submodule context/ в dv-hub, github.com/atmavichara108/dv-project) + dv-quartz (витрина/publication движка Quartz v4, github.com/atmavichara108/dv-quartz, третий выявлен 2026-11-01); контрибьюторы — через сессию «Командная работа» (Most-master); разработка — через Отдел разработки ДВ-Хаб |
 | Служитель Обсидиан | ses_ea02cc0d8ffeFXUsAX9UeQWs2D | SerO (файл obsidian-servant.md; канон имён agent-names.md) | ~/Projects/OpenCode-Vault (session-move 10-26, API-подтверждено) | ведомство UI\|UX ecosys (Р-021): 10-Deck, canvas-карты, Пип-Бой тайлы |
