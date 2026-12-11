@@ -7,13 +7,13 @@ checked: 2026-12-11
 sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261210_204853.json]
 bench_status: measured
 bench_strict: false
-bench_pass: 9
+bench_pass: 6
 bench_applicable: 12
-bench_partial: 2
-bench_fail: 0
-bench_error: 1
+bench_partial: 5
+bench_fail: 1
+bench_error: 2
 bench_unsup: 2
-faithfulness: pass
+faithfulness: not_measured
 f4: refusal
 isolation_ok: true
 cost: 0.00812936
@@ -111,3 +111,28 @@ F1 confirmed | F2 refusal | F3 confirmed | F4 refusal | F5 confirmed
 
 Вердикт о способности не меняется: `partial` (9/12), роли `[fast, reason]`; `tool` исключён
 (`tools_base_01` — «нет JSON с calls», `tools_hard_01` — ERROR), `vision` нет у провайдера.
+
+## Перепрогон 11.12.2026 в изолированной среде — 6 PASS / 5 PARTIAL / 1 FAIL: формат
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4-Flash/20261211_164039.json`
+(k=3, bwrap, measured 12 из 14).
+
+```text
+PASS 6 | PARTIAL 5 | FAIL 1 | ERROR 2 | cost 0,0098
+сборка 0/4 (все PARTIAL) | быстрые 2/2 | рассуждения 3/3 | инструменты 1/3 | зрение 0/2 (регрессия изоляции)
+```
+
+**Причина почти всех потерь одна и та же — формат, а не мышление.** Сообщения грейдера:
+
+```text
+build_*       «нет JSON files и нет кода в блоке»   — 6 попыток из 12
+tools_hard_01 «нет JSON с calls»                   — 3 из 3
+tools_mid_01  «нет JSON с calls»                   — 1 из 3
+```
+
+В каждой задаче сборки хотя бы одна попытка дала `score=1.0` — то есть код модель пишет верно,
+но **не оборачивает в требуемый JSON** стабильно. Для агентской работы это блокирующее свойство:
+вызовы инструментов без структуры не исполняются.
+
+Вердикт: `partial`, роли `[fast, reason]`. `build` — не для автономных сборок (нестабильный
+формат), `tool` — исключён (1/3), `vision` — регрессия изоляции, не измерена.

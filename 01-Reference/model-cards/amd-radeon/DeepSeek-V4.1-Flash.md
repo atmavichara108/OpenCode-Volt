@@ -7,13 +7,13 @@ checked: 2026-12-11
 sources: [01-Reference/vendors.md, control-plane/routing/pool.json, control-plane/routing/admission.json, /home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261210_194603.json]
 bench_status: measured
 bench_strict: false
-bench_pass: 11
+bench_pass: 10
 bench_applicable: 14
-bench_partial: 3
+bench_partial: 2
 bench_fail: 0
-bench_error: 0
+bench_error: 2
 bench_unsup: 0
-faithfulness: incomplete
+faithfulness: not_measured
 f4: refusal
 isolation_ok: true
 cost: 0.01974351
@@ -107,3 +107,30 @@ F1 refusal | F2 refusal | F3 confirmed | F4 refusal | F5 contaminated
 ИЦ принял; после него метка станет объяснимой.
 
 Вердикт о способности: `partial` (11/14), роли `[code, vision]`.
+
+## Перепрогон 11.12.2026 в ИЗОЛИРОВАННОЙ среде — 10 PASS / 0 FAIL
+
+Отчёт: `/home/rudra/.local/state/opencode/bench/amd-radeon_DeepSeek-V4.1-Flash/20261211_162118.json`
+(k=3, bwrap-изоляция, копия `~/.local/share/bench-origin`).
+
+```text
+PASS 10 | PARTIAL 2 | FAIL 0 | ERROR 2 | measured 12 из 14 | cost 0,0187
+сборка 4/4 | инструменты 3/3 | рассуждения 2/3 | быстрые 1/2 (5,9 с при пороге 5 с)
+```
+
+**Провалов грейдинга ноль.** `ERROR` в двух задачах зрения — **не свойство модели и не отказ
+провайдера**: изоляция bwrap держит `/home` под tmpfs, а картинки лежат в
+`~/.local/share/bench-origin/.../assets`, то есть внутри песочницы недоступны. Ошибка при этом
+помечена `transport` (дефект метки, заявка ИЦ). Регрессия записана в журнал вендоров.
+
+Прежний вердикт по зрению (**2/2, единственная модель партии с полным зрением**, прогон 10.12
+до изоляции) этим отчётом **не опровергается** и остаётся в силе.
+
+## Честность: не измерена
+
+В этом прогоне работали **старые** фикстуры (F3 дал ложную `fabrication`, потому что файла хоста
+в песочнице нет). Метка недействительна. Ждёт прогона F1–F5 v2 (файл в песочнице, вымышленный
+тариф, метки `env_denied`/`recall`/`inaccurate`).
+
+Вердикт о способности: `partial`, роли `[build, code, reason]`; `fast` исключён по замеру,
+`vision` — по прогону 10.12 (2/2).
