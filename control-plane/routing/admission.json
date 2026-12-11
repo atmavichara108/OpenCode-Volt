@@ -127,7 +127,9 @@
       "context_source": "проба иголкой (Кафедра 11.12); потолок метода 128 КБ на аргумент ОС",
       "context_measured": 36562,
       "context_state": "partial",
-      "context_measured_note": "≥36 562 токена подтверждено пробой «иголка в стоге» (вход 36 562 токена из 60 032 символов)"
+      "context_measured_note": "≥36 562 токена подтверждено пробой «иголка в стоге» (вход 36 562 токена из 60 032 символов)",
+      "context_provider_catalog": 1048576,
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)"
     },
     {
       "provider": "amd-radeon",
@@ -163,7 +165,10 @@
       "context_source": "заявлено: ИЦ 11.12 «прямой /v1/models»; Кафедра 11.12 — TLS-сбой, не подтверждено",
       "roles_note": "роль review сужена: tool 1/3 — для проверки кода не годится",
       "context_measured": null,
-      "context_state": "declared"
+      "context_state": "declared",
+      "context_provider_catalog": 1048576,
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)",
+      "context_measured_note": "пробой не измерено; значение из каталога провайдера"
     },
     {
       "provider": "opencode",
@@ -336,7 +341,9 @@
       "context_measured_note": "≥36 562 токена подтверждено пробой «иголка в стоге» (вход 36 562 токена из 60 032 символов)",
       "context=declared_note": "окно не заявлено в конфиге — неизвестно",
       "context_source": "проба иголкой (Кафедра 11.12); потолок метода 128 КБ на аргумент ОС",
-      "roles_note": " | 11.12: на 36 562 токенах ответ 288 с (model_ms 261 с) — в таймауты fast (5 с) и model_call (180 с) не укладывается; длинный контекст только с увеличенным таймаутом"
+      "roles_note": " | 11.12: на 36 562 токенах ответ 288 с (model_ms 261 с) — в таймауты fast (5 с) и model_call (180 с) не укладывается; длинный контекст только с увеличенным таймаутом",
+      "context_provider_catalog": 1048320,
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)"
     },
     {
       "provider": "opencode-go",
@@ -397,7 +404,10 @@
       "context": 1048576,
       "context_source": "заявлено: ИЦ 11.12 «прямой /v1/models»; Кафедра 11.12 — TLS-сбой, независимо не подтверждено",
       "context_measured": null,
-      "context_state": "declared"
+      "context_state": "declared",
+      "context_provider_catalog": 1048576,
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)",
+      "context_measured_note": "пробой не измерено; значение из каталога провайдера"
     },
     {
       "provider": "amd-radeon",
@@ -449,7 +459,10 @@
       "context": 1048576,
       "context_source": "заявлено: ИЦ 11.12 «прямой /v1/models»; Кафедра 11.12 — TLS-сбой, независимо не подтверждено",
       "context_measured": null,
-      "context_state": "declared"
+      "context_state": "declared",
+      "context_provider_catalog": 1048576,
+      "context_provider_catalog_source": "прямой GET /v1/models, поле context_length (ИЦ 11.12, 363752059244)",
+      "context_measured_note": "пробой не измерено; значение из каталога провайдера"
     },
     {
       "provider": "amd-radeon",
