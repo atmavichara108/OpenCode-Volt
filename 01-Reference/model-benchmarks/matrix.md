@@ -1,6 +1,7 @@
 # Матрица бенчей v0.3
 
 <!-- АВТОГЕНЕРАЦИЯ: tools/bench/runner.py matrix; источник отчётов: /home/rudra/.local/state/opencode/bench -->
+<!-- runner_sha=893d3f199c66 report_sha=ad4d6074b9bf schema_version=нет:38 строк=38 -->
 
 | модель | квота | задач | способность | измерено | канал (потери/попытки) | strict | PASS | partial | faithfulness | F4 | cost |
 |---|---|---|---|---|---|---|---|---|---|---|---|
