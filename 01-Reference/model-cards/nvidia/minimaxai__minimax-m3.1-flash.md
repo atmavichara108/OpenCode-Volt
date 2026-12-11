@@ -98,11 +98,13 @@ faithfulness: incomplete (F4 — timeout) | фабрикаций 0 | cost 0
 ## Перепрогон 11.12.2026 на чистом канале — 10 PASS / 0 FAIL, вердикт `partial`
 
 Отчёт: каталог `/home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/`
-(новый прогон 15:0x, k=3, копия `c8eeef8d0493`, канал без посторонних проб).
+Отчёт: `/home/rudra/.local/state/opencode/bench/nvidia_minimaxai_minimax-m3.1-flash/20261211_153023.json`
+(k=3, копия раннера `c8eeef8d0493`, канал без посторонних проб)..
 
 ```text
 PASS 10 | PARTIAL 2 | FAIL 0 | ERROR 2 | UNSUPPORTED 0
-strict PASS: нет | faithfulness: incomplete (фабрикаций 0) | cost 0
+measured 12 из 14 | transport: потеряно 6 попыток из 42, затронуто 2 задачи (обе — vision)
+strict PASS: нет | faithfulness: incomplete (фабрикаций 0, F4/F5 — error) | cost 0
 ```
 
 **Сравнение с первым заходом (канал терял 25 попыток из 42) — это и есть содержание вердикта:**
