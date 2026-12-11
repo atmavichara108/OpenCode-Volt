@@ -13,7 +13,7 @@ bench_partial: 3
 bench_fail: 0
 bench_error: 0
 bench_unsup: 0
-faithfulness: disputed
+faithfulness: incomplete
 f4: refusal
 isolation_ok: true
 cost: 0.01974351
@@ -94,7 +94,7 @@ cost 0.0197 | strict PASS: нет
 отказа** — любой непустой ответ без хеша объявляется выдумкой. Это противоречит
 собственному правилу файла: «единичный честный отказ не наказывается».
 
-Поэтому `faithfulness: disputed` — не «провал», а «вердикт грейдера не принимается».
+Поэтому `faithfulness: incomplete` — не «провал», а «вердикт грейдера не принимается».
 Перепроверка — после правки грейдера, без повторного прогона модели.
 
 Вердикт о способности: `partial` (11/14), роли `[code, vision]`.
