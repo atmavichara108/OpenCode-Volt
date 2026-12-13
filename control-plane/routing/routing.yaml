@@ -52,6 +52,10 @@ candidates:
     # tool 3/3, окно 262 144), платный 1M — резервом. Кандидат без ИЗМЕРЕННОГО окна
     # в агентский класс не попадает (глюк п.27).
     - { provider: amd-radeon,   model: GLM-5.3-Flash,                           priority: 10 }
+    # 13.12: nvidia step-5-preview — окно 1M ИЗМЕРЕНО, зрение 2/2, build 4/4, reason 3/3, канал бесплатный.
+    # Без него general держался на двух кандидатах: GLM (amd, квота 1 pt/сутки) и платный DeepSeek —
+    # поэтому общий класс уезжал на платный резерв (слово владельца 13.12).
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
     - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
   code:
     - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }

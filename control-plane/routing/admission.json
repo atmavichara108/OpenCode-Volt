@@ -689,7 +689,8 @@
         "build",
         "reason",
         "code",
-        "vision"
+        "vision",
+        "general"
       ],
       "bench": {
         "pass": 12,
