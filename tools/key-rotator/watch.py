@@ -807,11 +807,40 @@ def main(argv: list[str] | None = None) -> int:
                     f"slow_alias:{s['alias']}{'+img' if s['with_image'] else ''}"
                     f":{s.get('latency_ms')}ms")
 
+    # degraded_reason — причина деградации с именем (дополнение ЦУ 13.12
+    # rotator-falsification-1213-add2). Словарь канонический, один источник на всех:
+    #   falsification:path_fabrication     — названы несуществующие пути
+    #   falsification:content_fabrication  — выдуманное содержимое файла/строки/diff
+    #   falsification:probe_no_access_refusal — честный отказ, НЕ деградация
+    #   probe:empty_output                 — пустой вывод
+    #   latency:alias / availability:alias / unknown
+    # Приоритет: фальсификация → задержка → доступность (логика Механика, принята).
+    reason = "unknown"
+    for w in warnings:
+        if w.startswith("plausible_path_fabrication"):
+            reason = "falsification:path_fabrication"; break
+    if reason == "unknown":
+        for w in warnings:
+            if w.startswith("plausible_content_mismatch"):
+                reason = "falsification:content_fabrication"; break
+    if reason == "unknown":
+        for w in warnings:
+            if w.startswith("slow_alias"):
+                reason = f"latency:{w.split(':')[1].split('+')[0]}"; break
+    if reason == "unknown":
+        for w in warnings:
+            if w.startswith(("evidence_fabricate","evidence_probe","smoke_fail","plausible_empty")):
+                reason = f"availability:{w.split(':')[1].split('+')[0]}"; break
+    if reason == "unknown" and status == "DEGRADED":
+        reason = "unknown"
+    if status == "ACTIVE":
+        reason = "ok"
+
     rec = {
         "ts": now_iso(),
         "provider_id": "newapi",
         "status": status,
-        "models_count": len(smokes),
+        "degraded_reason": reason,
         "usable_balance": None,
         "balance_kind": None,
         "warnings": warnings,
