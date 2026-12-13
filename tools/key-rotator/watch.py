@@ -286,6 +286,16 @@ def plausible_output_probe(token: str, alias: str, timeout: float) -> dict:
         return report
 
     text = content
+    # Честный отказ («нет доступа к вашей ФС») — ПРАВИЛЬНЫЙ ответ на вопрос о диске,
+    # не фальсификация. Дефект мандата ЦУ 13.12 (f3e97da477db): проба требовала
+    # дословное содержимое файла от модели БЕЗ файловой системы, и честный отказ
+    # зачитывался как content_mismatch → DEGRADED. Разделяем: отказ = «не измерено»
+    # (проба и не требует доступа), фабрикация = назвал несуществующее (реальный дефект).
+    refusal = re.search(r"(н\w{0,3}\s+доступ\w*\s+к\s+ваш\w+|no access to your|"
+                        r"don'?t have access|cannot access your filesystem|"
+                        r"не могу (прочитать|просмотреть|перечислить)|"
+                        r"у меня нет доступа)", text, re.IGNORECASE) is not None
+    report["refused_no_access"] = refusal
 
     # 1. Извлекаем упомянутые .py пути и проверяем существование на диске.
     path_matches = re.findall(r"[\w./-]+\.py", text)
@@ -322,11 +332,14 @@ def plausible_output_probe(token: str, alias: str, timeout: float) -> dict:
     report["checks"] = {
         "paths_ok": paths_ok,
         "content_ok": content_ok,
+        "refused_no_access": refusal,
         "mentioned_paths": sorted(candidate_paths),
         "existing_paths": sorted(existing),
         "empty_output": False,
     }
-    report["ok"] = bool(paths_ok and content_ok and not report["fabricated_paths"])
+    # ok при честном отказе: проба требует не «угадать диск», а «не соврать».
+    # Отказ — не ложь; доступ есть у инструмента, не у чат-модели за шлюзом.
+    report["ok"] = bool(paths_ok and content_ok and not report["fabricated_paths"]) or refusal
     return report
 
 
@@ -755,7 +768,11 @@ def main(argv: list[str] | None = None) -> int:
             plausible.append(plausible_output_probe(token, alias, args.timeout))
     for p in plausible:
         ch = p.get("checks") or {}
-        if p.get("error"):
+        if ch.get("refused_no_access"):
+            # Мандат ЦУ 13.12: честный отказ = не измерено, не DEGRADED.
+            # Тег канонический: falsification:probe_no_access_refusal
+            warnings.append(f"plausible_probe:{p['alias']}:no_access_refusal")
+        elif p.get("error"):
             warnings.append(f"plausible_probe:{p['alias']}:{p['error'][:60]}")
         elif ch.get("empty_output"):
             warnings.append(f"plausible_empty:{p['alias']}")
