@@ -17,6 +17,7 @@ timestamp: 2026-09-01
 - Извлечь посты из Telegram → `/capture <тема>`
 - Сводка по проекту → `/project <имя>`
 - Дистилляция пайплайнов → `/distill-pipeline`
+- Единое поле решений (Deck) → [[10-Deck/deck]] (реестр Р, карточки, дашборд)
 - Coordination Bridge → FROZEN BY USER 2026-08-30 (historical, не вызывать); local-first → `/android-plan`
 - Capability route → `/route <свободный intent>`
 - Посмотреть дорожную карту → [[DEVELOPMENT-ROADMAP]]
@@ -55,7 +56,7 @@ timestamp: 2026-09-01
 [[opencode-tui-telemetry]] — служебная строка TUI: токены/кэш/шаги/инструкции
 
 ## Methods (мои приёмы)
-[[closed-loop]] · [[verifier-pattern]] · [[context-as-docs]] · [[memory-management]] · [[model-routing]] · [[capability-routing]] · [[distill-pattern]] · [[multi-agent-pipeline]] · [[tool-integration-pattern]] · [[promo-provider-protocol]] · [[peer-comms]] · [[team-protocol]] · [[incident-fix]] · [[sustainability-filter]] · [[fail-fast]]
+[[closed-loop]] · [[verifier-pattern]] · [[context-as-docs]] · [[memory-management]] · [[model-routing]] · [[capability-routing]] · [[distill-pattern]] · [[multi-agent-pipeline]] · [[tool-integration-pattern]] · [[promo-provider-protocol]] · [[peer-comms]] · [[team-protocol]] · [[incident-fix]] · [[sustainability-filter]] · [[fail-fast]] · [[tg-access]]
 
 ### Cross-project contracts
 [[user-profile-contract]] · [[06-Audits/2026-08-22-androidos-open-source-first]] · [[TASKS]] T-103–T-105
@@ -154,3 +155,4 @@ timestamp: 2026-09-01
   вопросы + влияние на план апгрейдов. Новый аудит — новым файлом, не правкой
   старого; seed — каркас, не финальный план.
 - ВСЕГДА думать и отвечать на русском, если не указано иное.
+- **Словарь сущностей (Р-123):** каждое упоминание ветки/коммита/куска/модуля в решении/отчёте — указатель на диск со строкой в `01-Reference/glossary.md` (что/где/как проверить). Голый id без строки в словаре — дефект. Новый термин — сначала в словарь.

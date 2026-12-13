@@ -105,3 +105,36 @@ ntfy.sh). Без топика уведомление молча пропуска
 - `tools/ecosystem-map/model-router.py` — правка моделей агентов.
 - `tools/model-bench/` — бенч моделей (отдельный контур).
 - `01-Reference/abuse-providers-inbox.md` · `02-Methods/promo-provider-protocol.md`.
+
+## watch.py — сторож ротатора (с 2026-11-20)
+
+Мандат (слово владельца, basis: quoted, 2026-11-20): «ставить ротатор по
+умолчанию и отслеживать его работу, ловить все ошибки, обрабатывать и
+модернизировать ротатор и в то же время обеспечивать его бесперебойную работу».
+
+```
+provider-health.jsonl ──┐
+                        ├─► watch.py  smoke алиасов + классификация ошибок лога
+gateway log ────────────┘              (курсор: control-plane/telemetry/watch-state.json)
+                                      ──► health-строка (source=watch) + JSON-итог
+```
+
+- smoke: free-code, free-general, free-general+картинка (контракт контента).
+- классы ошибок лога: `geo_block` (451), `quota_or_rate` (429),
+  `content_contract` (400 «does not support image input»/multimodal),
+  `key_resolution` (no_key), `auth`, `channel_error`.
+- Первый прогон 20.11: все smoke 200; в логе найдено content_contract:72,
+  quota_or_rate:85, auth:8, channel_error:3.
+- Периодический прогон — в единое расписание таймеров (зона ИЦ, У-5); до него —
+  ручной/по ходу.
+
+### Playbook «класс ошибки → реакция» (watch.py, 2026-11-20)
+
+| класс | что значит | реакция |
+|---|---|---|
+| `geo_block` (451) | гео-блок edge NVIDIA; обычно = в юните шлюза потерялись HTTP_PROXY/HTTPS_PROXY | проверить `~/.config/systemd/user/new-api.service` (строки Environment=HTTP_PROXY/HTTPS_PROXY) и рестарт; сторож утверждает класс — алерт |
+| `quota_or_rate` (429) | суточная квота провайдера (AMD 1/сутки, openrouter 50/сутки) или рейт-лимит | штатно: failover уходит на резерв; тревога, только если у АЛИАСА не осталось живых каналов |
+| `content_contract` (400) | запрос пришёл на алиас, ами модель не тянет контент (картинка на текстовый канал) | лечение структурное: vision-модели выше текстовых в алиасе (инвариант 20.11); счётчик должен падать после правки |
+| `key_resolution` (no_key) | ключ провайдера не резолвится (флак v2 credential-store) | ретрай резолва; при повторе — алерт, провайдер временно out |
+| `auth` | Invalid token / record not found (кривой ключ шлюза в клиенте) | проверить токен клиента против `tokens id=1` |
+| `channel_error` | прочие ошибки апстрима | смотреть `samples` в health-строке: апстрим-модель и текст |

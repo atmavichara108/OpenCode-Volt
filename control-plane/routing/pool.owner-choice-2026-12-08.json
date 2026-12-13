@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "kind": "owner-choice-snapshot",
+    "date": "2026-12-08",
+    "note": "Точная копия выбора владельца в пул-UI; pool.json пишет только pool-ui. Любая правка пула — только владельцем."
+  },
+  "count": 44,
+  "models": [
+    {
+      "provider": "opencode",
+      "model": "deepseek-v4.1-flash-free",
+      "priority": 85
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash",
+      "priority": 70
+    },
+    {
+      "provider": "nvidia",
+      "model": "meta/muse-glimmer-30b",
+      "priority": 60
+    },
+    {
+      "provider": "nvidia",
+      "model": "poolside/laguna-xs-2.1",
+      "priority": 50
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4.1-Flash",
+      "priority": 17
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4-Flash",
+      "priority": 16
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "DeepSeek-V4-Flash-Vision-Exp",
+      "priority": 15
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "GLM-5.3-Flash",
+      "priority": 14
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "Hy4-flash",
+      "priority": 13
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "MiMo-V2.6-Flash",
+      "priority": 12
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "Qwen4-35B-A3B",
+      "priority": 11
+    },
+    {
+      "provider": "amd-radeon",
+      "model": "d3",
+      "priority": 10
+    },
+    {
+      "provider": "nvidia",
+      "model": "deepseek-ai/deepseek-v4.1-flash",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "moonshotai/kimi-k3.1-pro",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "stepfun-ai/step-5-preview",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3",
+      "priority": 0
+    },
+    {
+      "provider": "nvidia",
+      "model": "z-ai/glm-5.3-flash",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "deepseek-v4-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "fledge-alpha-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "flint-40b-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "glm-5-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "glm-5.3-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "hy3-preview-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "hy4-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "laguna-s-2.1-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "ling-3.0-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "ling-3.1-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "ll-alpha-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "longcat-2.5-preview-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "mimo-v2-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "mimo-v2-pro-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "mimo-v2.6-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "minimax-m3-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "minimax-m3.1-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "muse-spark-1.3-contributor-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "pulse-alpha-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "qwen4-max-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "seaglass-alpha-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode",
+      "model": "step-5-preview-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash-free",
+      "priority": 0
+    },
+    {
+      "provider": "opencode-go",
+      "model": "gpt-6-luna",
+      "priority": 0
+    },
+    {
+      "provider": "zai",
+      "model": "glm-5.3-flash",
+      "priority": 0
+    }
+  ]
+}

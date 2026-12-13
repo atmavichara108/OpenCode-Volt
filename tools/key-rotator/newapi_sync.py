@@ -42,8 +42,12 @@ BENCH_DIR = VAULT_ROOT / "01-Reference" / "model-benchmarks"
 ALIASES = {
     "free-code": "coding",
     "free-general": "general",
-    "free-vision": "vision",
 }
+# 2026-11-20: алиас free-vision УБРАН по слову владельца («давай вижн и
+# дженерал объеденим в одно»). Vision-способные модели живут в free-general
+# с приоритетом ВЫШЕ текстовых (иначе запрос с картинкой убивает первый
+# текстовый канал ответом 400, а ретрая на другие каналы нет). Роль "vision"
+# в ALIASES не входит — model_roles её не выпускает как алиас.
 
 # Единая группа каналов шлюза: токен пользователя в ней видит все алиасы.
 GATE_GROUP = "free"
@@ -141,11 +145,22 @@ def model_roles(provider_cfg: dict, bench: dict) -> list[str]:
     vision=False, а роль — только из pass-гейтов. Без models_detail модель
     не попадёт в vision-алиас осознанно — не заводим в роутер модель без
     подтверждённого vision-агентства.
+
+    Ограничитель (слово владельца, basis: quoted, 2026-11-19): поле
+    `aliases` в models_detail — белый список алиасов/ролей, куда модель
+    идёт. Без него поведение прежнее (все алиасы, пройденные гейтами).
+    Нужен, чтобы состав каналов точно повторял согласованный: bench PASS
+    по трем гейтам даёт coding+general, но владелец мог согласовать, напр.,
+    super-vl только под зрение — тогда `aliases: ["free-vision"]`.
     """
     gates = set(bench.get("recommendation") or [])
     md = (provider_cfg or {}).get("models_detail") or {}
     entry = md.get(bare_model(bench.get("model_id", ""))) or {}
-    role_hint = entry.get("role")
+    # Роли из каталога: "role" (одна) и/или "roles" (список — модель в
+    # нескольких алиасах, напр. мультимодальный флагман general+vision).
+    role_hints = list(entry.get("roles") or [])
+    if entry.get("role") and entry["role"] not in role_hints:
+        role_hints.append(entry["role"])
     vision = bool(entry.get("vision"))
     roles = []
     if set(GATE_BY_ROLE["coding"]) <= gates:
@@ -154,32 +169,71 @@ def model_roles(provider_cfg: dict, bench: dict) -> list[str]:
         roles.append("general")
     if set(GATE_BY_ROLE["vision"]) <= gates and vision:
         roles.append("vision")
-    if role_hint in ("coding", "general", "vision") and role_hint not in roles:
-        if "tools" in gates:
-            roles.append(role_hint)
-    return roles
+    for hint in role_hints:
+        if hint in ("coding", "general", "vision") and hint not in roles:
+            if "tools" in gates:
+                roles.append(hint)
+    # Ограничитель aliases: role-имя ("coding"/...) или alias-имя
+    # ("free-code"/...) — оба варианта приводятся к роли и фильтруют.
+    # Ключ ВСТРЕЧЕН (даже пустой список) = фильтр работает: aliases: [] значит
+    # «модель ни в один алиас не идёт» — так исключены модели проверяющих
+    # (Р-109: проверяющий не должен быть моделью линии-исполнителя). Ключ
+    # ОТСУТСТВУЕТ = поведение прежнее (все алиасы, пройденные гейтами).
+    if "aliases" in entry:
+        allowed = {str(a) for a in (entry.get("aliases") or []) if str(a)}
+        allowed |= {r for a, r in ALIASES.items() if a in allowed}
+        roles = [r for r in roles if r in allowed]
+    # Роль без алиаса каналом не становится (после слияния vision+general
+    # роль "vision" алиаса не имеет — vision-модели идут в free-general).
+    live = set(ALIASES.values())
+    return [r for r in roles if r in live]
 
 
 def channel_name(provider_id: str, model_id: str, alias: str) -> str:
     return f"{provider_id}|{model_id}|{alias}"
 
 
+def channel_base_url(provider_cfg: dict) -> str:
+    """base_url для канала New API.
+
+    Шлюз сам дописывает `/v1/chat/completions` к base_url (проверено mock-upstream
+    2026-11-18: base_url `.../v1` → запрос уходил на `/v1/v1/chat/completions`).
+    Поэтому хвост `/v1` из endpoint'а каталога срезается — иначе все каналы
+    отдают 404 (amd) / 451 (nvidia), при том что прямые пробы с правильным
+    URL отвечают 200.
+
+    В каталоге endpoint хранится в «пробном» виде (с /v1) — он же используется
+    probe.py и bench.py, которые /v1 добавляют сами.
+    """
+    urls = provider_cfg.get("endpoints") or [provider_cfg.get("endpoint")]
+    base_url = next((u for u in urls if u), "")
+    trimmed = base_url.rstrip("/")
+    if trimmed.endswith("/v1"):
+        base_url = trimmed[: -len("/v1")]
+    return base_url
+
+
 def build_channel(provider_id: str, provider_cfg: dict, model_id: str,
                   alias: str, key_value: str = "") -> dict:
     """Тело канала New API (type 1 = OpenAI-compatible).
 
-    base_url из каталога провайдера. Канал обслуживает ИМЯ АЛИАСА
+    base_url из каталога провайдера (без хвостового /v1 — см. channel_base_url).
+    Канал обслуживает ИМЯ АЛИАСА
     (free-code/…): models = алиас, model_mapping переводит его в реальную
     модель для апстрима — тогда агент зовёт `newapi/free-code`, а дистрибутор
     делает failover между каналами одной роли. Группа — единая GATE_GROUP
     (токен видит все алиасы). Секрет подставляется только при apply,
     никогда в dry-run/вывод.
     """
-    urls = provider_cfg.get("endpoints") or [provider_cfg.get("endpoint")]
-    base_url = next((u for u in urls if u), "")
-    priority = provider_cfg.get("priority") or 0
+    base_url = channel_base_url(provider_cfg)
+    # Приоритет: override из models_detail (по-модельный) важнее провайдерского.
+    # Нужен для слитого free-general: vision-модели обязаны стоять ВЫШЕ
+    # текстовых, иначе запрос с картинкой бьёт в первый текстовый канал
+    # (400, без ретрая), хотя vision-канал в том же алиасе есть.
+    entry = (provider_cfg.get("models_detail") or {}).get(bare_model(model_id)) or {}
+    raw = entry.get("priority", provider_cfg.get("priority") or 0)
     try:
-        priority = int(priority)
+        priority = int(raw)
     except (TypeError, ValueError):
         priority = 0
     return {
@@ -269,20 +323,24 @@ class NewApiClient:
                 channel.get("base_url", ""),
                 channel.get("models", ""),
                 channel.get("model_mapping", ""),
-                channel.get("group", ["default"]) if isinstance(channel.get("group"), list) else channel.get("group", "default"),
+                (channel.get("group")[0] if isinstance(channel.get("group"), list) and channel.get("group") else channel.get("group", "default")),
                 channel.get("priority", 0),
                 channel.get("weight", 0),
                 1, now, 1,
                 channel.get("models", ""),
             ))
+            # id канала берём здесь, ДО вставок в abilities: cur.lastrowid
+            # после _sync_abilities указывал на строку abilities, и отчёт
+            # apply выдавал фальшивые id (в БД — фактические другие).
+            channel_id = cur.lastrowid
             con.commit()
-            self._sync_abilities(cur, cur.lastrowid,
+            self._sync_abilities(cur, channel_id,
                                  channel.get("group") if not isinstance(channel.get("group"), list)
                                  else (channel.get("group") or ["default"])[0],
                                  channel.get("models", ""), channel.get("priority", 0),
                                  channel.get("weight", 0), 1)
             con.commit()
-            return {"id": cur.lastrowid}, None
+            return {"id": channel_id}, None
         except Exception as e:
             return None, f"DB error: {e}"
         finally:
@@ -467,6 +525,7 @@ def main(argv: list[str] | None = None) -> int:
 
     errors = 0
     stale_deleted = 0
+    skipped_unhealthy = []
     if args.delete_stale:
         planned = {c["channel"]["name"] for c in channels}
         for chan in existing or []:
@@ -479,6 +538,18 @@ def main(argv: list[str] | None = None) -> int:
                 chan_id = chan_id.get("value")
             if chan_id is None:
                 continue
+            # FAIL-SAFE: канал провайдера, который временно нездоров (ERROR/нет
+            # health-строки) или выпит по протоколу, НЕ удаляется вслепую.
+            # Удаляем только: (а) провайдер помечен skip (выпил), (б) провайдер
+            # здоров, но его модели/канала больше нет в плане (bench-gate).
+            pid = name.split("|", 1)[0]
+            pcfg = (catalog.get("providers") or {}).get(pid) or {}
+            if not pcfg.get("skip"):
+                h = (health or {}).get(pid) or {}
+                if h.get("status") not in OK_STATUSES:
+                    skipped_unhealthy.append({"name": name, "provider_id": pid,
+                                              "health": h.get("status") or "no_health"})
+                    continue
             _, derr = client.delete_channel(int(chan_id))
             if derr:
                 errors += 1
@@ -508,7 +579,10 @@ def main(argv: list[str] | None = None) -> int:
             errors += 1
         results.append(entry)
 
-    summary = {"errors": errors, "stale_deleted": stale_deleted}
+    summary = {"errors": errors, "stale_deleted": stale_deleted,
+               "skipped_unhealthy": len(skipped_unhealthy)}
+    if skipped_unhealthy:
+        summary["skipped_unhealthy_detail"] = skipped_unhealthy[:20]
     payload = {"ok": errors == 0, "stats": stats, "summary": summary,
                "results": results}
     out(redact_mod.redact_obj(payload, keys=[]))

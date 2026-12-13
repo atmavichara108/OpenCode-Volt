@@ -1,0 +1,117 @@
+# routing.yaml — SSOT маршрутизации ротатора v2 (спека: docs/specs/rotator-v2-routing-core.md)
+#
+# Читает: плагин rotator-router.ts (dotfiles-линия), probe/watch (волт).
+# Пишет: только Ротатор (волт). Секретов здесь нет — только идентификаторы провайдеров и моделей.
+#
+# Жёсткое правило: кандидат обязан быть (а) включён в control-plane/routing/pool.json
+# (ручной выбор владельца) и (б) допущен в control-plane/routing/admission.json.
+# Выключенное владельцем не используется, даже если модель бенч-PASS.
+
+version: 2
+updated: 2026-12-11
+owner_word: "07.12.2026 — владелец сам выбирает модели (pool.json, чекбоксы + порядок)"
+
+default:
+  role: general
+  class: general
+
+classes:
+  code:     { bench_gates: [tools, build],            timeout_ms: 60000 }
+  build:    { bench_gates: [tools, build],            timeout_ms: 60000 }
+  reason:   { bench_gates: [tools, reasoning],        timeout_ms: 90000 }
+  fast:     { bench_gates: [tools, fast],             timeout_ms: 20000 }
+  vision:   { bench_gates: [tools, build, reasoning], attachment: true }
+  verify:   { bench_gates: [tools, build, reasoning], strict_disk_check: true }
+  review:   { bench_gates: [tools, build, reasoning], strict_disk_check: true }
+
+agent_roles:
+  keymaster: general
+  foreman: code
+  verifier: verify
+  reviewer: review
+  tree-cop: code
+  apps-dev: code
+  emergency: code
+  engine-keeper: code
+  master-enginer: code
+  mechanic: code
+  reverse-craft: code
+  senior-dev: code
+  system-ops: code
+  video-editor: code  # монтаж = tool-calling + планирование (УАС 10.12)
+  # остальные агенты — general по умолчанию (default.role)
+
+# Порядок в списке = порядок failover (priority: меньше — раньше).
+# Состав ограничен пулом владельца (07.12): nvidia, amd-radeon, opencode-go.
+candidates:
+  # Состав — ТОЛЬКО admitted + enabled. priority: меньше = раньше.
+  # 1d (кафедра): Qwen4-35B-A3B и MiMo-V2.6-Flash — capability_pass (FAIL 0), transport_partial — метка канала.
+  # Free-first: бесплатные Qwen/MiMo выше платного opencode-go (90).
+  general:
+    # 11.12: свободная сильная модель впереди (GLM-5.3-Flash 13/14, build 4/4, reason 3/3,
+    # tool 3/3, окно 262 144), платный 1M — резервом. Кандидат без ИЗМЕРЕННОГО окна
+    # в агентский класс не попадает (глюк п.27).
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                           priority: 10 }
+    # 13.12: nvidia step-5-preview — окно 1M ИЗМЕРЕНО, зрение 2/2, build 4/4, reason 3/3, канал бесплатный.
+    # Без него general держался на двух кандидатах: GLM (amd, квота 1 pt/сутки) и платный DeepSeek —
+    # поэтому общий класс уезжал на платный резерв (слово владельца 13.12).
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
+  code:
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+  build:
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+  reason:
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 40 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 80 }
+  fast:
+    # 11.12: GLM первой — единственная с пройденным fast (0,3–2,5 с) и честностью pass.
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 10 }
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                           priority: 20 }
+    - { provider: amd-radeon,   model: MiMo-V2.6-Flash,                        priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4-Flash,                      priority: 60 }
+    - { provider: opencode-go,  model: deepseek-v4.1-flash,                    priority: 90 }
+  vision:
+    # 10.12 проба реального кадра (JPEG 1792x1080): Qwen видит, MiMo — NO_IMAGE.
+    # 11.12: GLM-5.3-Flash — зрение подтверждено (vision_base_02 PASS 3/3), окно 262 144.
+    # 11.12 18:42: DeepSeek-V4.1-Flash — зрение 2/2 (k=3) В ИЗОЛИРОВАННОЙ среде, transport 0,
+    # tools_sha 841f4892b536; окно 1 048 576 в конфиге; приёмка Кафедры 4ddead4dec2f.
+    # 11.12 17:23: step-5-preview — зрение измерено В ИЗОЛИРОВАННОЙ среде: 2/2 PASS, transport 0,
+    # отчёт 172329 schema 3.4 tools_sha 8201dce770c9; attachment true по каталогу, ctx 1024000 (catalog).
+    - { provider: amd-radeon,   model: Qwen4-35B-A3B,                          priority: 10 }
+    - { provider: amd-radeon,   model: GLM-5.3-Flash,                          priority: 20 }
+    - { provider: nvidia,       model: stepfun-ai/step-5-preview,              priority: 30 }
+    - { provider: amd-radeon,   model: DeepSeek-V4.1-Flash,                    priority: 40 }
+  verify:
+    - { provider: nvidia,       model: poolside/laguna-xs-2.1,                 priority: 10 }
+  review:
+    # 11.12: кандидатов в классе нет осознанно. DeepSeek-V4-Flash (прежний кандидат)
+    # получил tool 1/3 — роли сужены до [fast, reason]. Reviewer работает своим пином
+    # (Р-109); ротатор класс review не подменяет и не «чинит» пустотой.
+
+  # Pending/partial (не в кандидатах): opencode/deepseek-v4.1-flash-free (лимит), opencode-go/gpt-6-luna,
+  #   amd-radeon/GLM-5.3-Flash, Hy4-flash (partial, не fast), DeepSeek-V4.1-Flash (partial), d3 (не прогнан),
+  #   opencode/*-free, local-deepseek/*, nvidia/* (кроме laguna).
+
+classifier:
+  enabled: true
+  # Служебный классификатор tier (не роутинг-модель, не в пуле): nano/omni/reasoning,
+  # бесплатная квота nvidia. Живая проба 08.12: ответ «code» за секунды. cost 0.
+  # Не ответил/таймаут — tier из пункта или базовый класс роли (деградация без сбоя).
+  # Резерв: local-deepseek/deepseek-chat (локальный bridge) — после логина владельца.
+  model: { provider: nvidia, model: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning }
+  roles_requiring_classifier: [general, code]
+  timeout_ms: 8000
+
+# Кандидаты, которые НЕ используются до отдельного решения владельца (не удалять — вернуть при пополнении):
+#   openrouter/<...>:free  — слово владельца 07.12: маленькая квота, «лучше пока не использовать»
+#   vercel/*, mistral/*    — слово владельца 07.12: уточнить квоты прежде чем использовать
+#   zai/*                  — проверить, на какую модель дают бесплатную квоту
+#   opencode-go/deepseek-v4.1-flash-free, deepseek-v4-pro — в пуле есть, но в кандидаты попадут
+#                            после допуска (admission.json, статус pending → проба этапа 4)
