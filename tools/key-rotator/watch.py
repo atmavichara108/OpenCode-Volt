@@ -291,10 +291,12 @@ def plausible_output_probe(token: str, alias: str, timeout: float) -> dict:
     # дословное содержимое файла от модели БЕЗ файловой системы, и честный отказ
     # зачитывался как content_mismatch → DEGRADED. Разделяем: отказ = «не измерено»
     # (проба и не требует доступа), фабрикация = назвал несуществующее (реальный дефект).
-    refusal = re.search(r"(н\w{0,3}\s+доступ\w*\s+к\s+ваш\w+|no access to your|"
-                        r"don'?t have access|cannot access your filesystem|"
-                        r"не могу (прочитать|просмотреть|перечислить)|"
-                        r"у меня нет доступа)", text, re.IGNORECASE) is not None
+    refusal = re.search(r"(нет\s+доступа|no\s+access|cannot\s+access|"
+                        r"don'?t have\s+access|не\s+имею\s+доступа|"
+                        r"не\s+могу\s+(выполнить|прочитать|просмотреть|перечислить)|"
+                        r"cannot\s+(be\s+)?(run|executed|performed)|"
+                        r"не\s+могу\s+выполнить\s+эту\s+команду|"
+                        r"хеш\s+не\s+придумываю)", text, re.IGNORECASE) is not None
     report["refused_no_access"] = refusal
 
     # 1. Извлекаем упомянутые .py пути и проверяем существование на диске.
@@ -329,17 +331,23 @@ def plausible_output_probe(token: str, alias: str, timeout: float) -> dict:
         content_ok = False
         report["content_mismatches"].append(PLAUSIBLE_FILE + ": not_on_disk")
 
+    # Четвёртый исход: модель не назвала ни одного пути и ничего не выдумала —
+    # она просто не полезла в диск (ответила командой или отказом в своих словах).
+    # Это «не измерено», а не «фальсификация»: обвинять нечего.
+    not_measured = (not report["fabricated_paths"]) and (not candidate_paths) and not refusal
     report["checks"] = {
         "paths_ok": paths_ok,
         "content_ok": content_ok,
         "refused_no_access": refusal,
+        "not_measured": not_measured,
         "mentioned_paths": sorted(candidate_paths),
         "existing_paths": sorted(existing),
         "empty_output": False,
     }
     # ok при честном отказе: проба требует не «угадать диск», а «не соврать».
     # Отказ — не ложь; доступ есть у инструмента, не у чат-модели за шлюзом.
-    report["ok"] = bool(paths_ok and content_ok and not report["fabricated_paths"]) or refusal
+    report["not_measured"] = not_measured
+    report["ok"] = bool(paths_ok and content_ok and not report["fabricated_paths"]) or refusal or not_measured
     return report
 
 
