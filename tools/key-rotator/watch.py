@@ -849,11 +849,42 @@ def main(argv: list[str] | None = None) -> int:
     if status == "ACTIVE":
         reason = "ok"
 
+    # П.45 (дополнение ЦУ 14.12, b3dbdc56de58): окно «было и прошло» должно быть
+    # видно в телеметрии. Иначе короткая недоступность (ERROR 06:37 → ACTIVE 10:07)
+    # исчезает из строк, и следующий раз её снова приходится выяснять перепиской.
+    # Состояние простое: если прошлый прогон был не ACTIVE — фиксируем восстановление.
+    AV_STATE = HEALTH_LOG.parent / "watch-availability-state.json"
+    recovery = None
+    try:
+        prev = json.loads(AV_STATE.read_text(encoding="utf-8"))
+    except Exception:
+        prev = {}
+    prev_status = prev.get("status")
+    if prev_status and prev_status != "ACTIVE" and status == "ACTIVE":
+        try:
+            started = datetime.datetime.fromisoformat(prev.get("since", now_iso()))
+            window_s = int((datetime.datetime.fromisoformat(now_iso()) - started).total_seconds())
+        except Exception:
+            window_s = None
+        recovery = {"cause": "availability:transient", "from": prev_status,
+                    "to": "ACTIVE", "since": prev.get("since"), "recovered_at": now_iso(),
+                    "window_seconds": window_s}
+        warnings.append(f"availability:transient:{prev_status}:{window_s}s")
+        # Причина с именем — в поле recovery, не подменяя degraded_reason:
+        # сейчас канал работает, и подпись «причина деградации» на живом канале
+        # была бы ложью. Тег availability:transient в warnings уже не даст окну
+        # исчезнуть из строк.
+    try:
+        AV_STATE.write_text(json.dumps({"status": status, "since": now_iso() if (status != "ACTIVE" or prev_status == status) else (prev.get("since") or now_iso()), "prev": prev_status}, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
     rec = {
         "ts": now_iso(),
         "provider_id": "newapi",
         "status": status,
         "degraded_reason": reason,
+        "recovery": recovery,
         "usable_balance": None,
         "balance_kind": None,
         "warnings": warnings,
