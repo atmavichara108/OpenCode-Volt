@@ -60,3 +60,6 @@ tools/idea-graph/generated/
 # репозитория не держим; целостность зафиксирована манифестом + SHA-256
 # (legacy-vault-snapshot-2026-11-11-1814.manifest.md + .files.txt).
 Каюта капитана/Проектировочная/legacy-vault-snapshot-2026-11-11-1814.tar.gz
+
+# сторож шлюза: рантайм-состояние (п.45) — не в базу, иначе «база знает чужие окна»
+control-plane/telemetry/watch-availability-state.json
