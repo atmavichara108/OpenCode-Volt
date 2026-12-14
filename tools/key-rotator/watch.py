@@ -44,7 +44,12 @@ from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent
 VAULT_ROOT = TOOL_DIR.parents[1]
-HEALTH_LOG = VAULT_ROOT / "control-plane" / "telemetry" / "provider-health.jsonl"
+# Канонический путь можно задать снаружи: сторож часто запускается из worktree
+# (systemd), а телеметрия одна на всех — та, что читают плагин и ЦУ.
+# Дефект 14.12 (п.44): юнит указывал на главное дерево волта, которое стояло на
+# чужой task-ветке с устаревшим watch.py — продакшн-строки шли без degraded_reason.
+HEALTH_LOG = Path(os.environ.get("WATCH_HEALTH_LOG")
+                  or (VAULT_ROOT / "control-plane" / "telemetry" / "provider-health.jsonl"))
 STATE_PATH = VAULT_ROOT / "control-plane" / "telemetry" / "watch-state.json"
 GATEWAY_DB = os.path.expanduser("~/.local/share/newapi/one-api.db")
 GATEWAY_LOG_GLOB = os.path.expanduser("~/.local/share/newapi/logs/oneapi-*.log")
