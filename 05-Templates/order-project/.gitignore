@@ -1,0 +1,6 @@
+# секреты и приватные данные — вне git
+.env
+data-private/
+*.pem
+credentials.json
+node_modules/
