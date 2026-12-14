@@ -1,7 +1,7 @@
 ---
 type: project
-repo: /home/rudra/Projects/eva-bros
-spec-home: /home/rudra/Projects/eva-bros/docs/specs/
+repo: /home/rudra/Projects/SSA/products/eva-bros
+spec-home: /home/rudra/Projects/SSA/products/eva-bros/docs/specs/
 kind: "коммерция / заказ — одностраничный сайт"
 stack: HTML/CSS/JS (уточняется по спеке)
 ---
@@ -13,7 +13,7 @@ stack: HTML/CSS/JS (уточняется по спеке)
 
 ## Состояние (bootstrap, 2026-12-14)
 
-- Карман создан: `~/Projects/eva-bros`, первый коммит `f7fb9f1`.
+- Карман создан: `~/Projects/SSA/products/eva-bros`, первый коммит `f7fb9f1`.
 - Структура: `STATE.md`, `decisions/DECISIONS.md`, `docs/specs/` (spec-home),
   `work/`, `data-private/` (вне git), агент `.opencode/agent/sysop.md`.
 - Сессия-носитель: **«Eva, bros»**, агент `sysop` — создаёт владелец; после создания
