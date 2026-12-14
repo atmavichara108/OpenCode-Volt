@@ -647,6 +647,45 @@ def refresh_live_catalog(timeout: float) -> dict:
         return {"ok": False, "path": str(out_path), "error": f"{type(exc).__name__}: {exc}"}
 
 
+def _alias_of(w: str) -> str:
+    """Достать имя алиаса из предупреждения вида tag:alias:... — для подписи причины."""
+    parts = w.split(":")
+    return parts[1] if len(parts) > 1 and parts[1] else "unknown"
+
+
+def degraded_reason_of(warnings: list[str], status: str) -> str:
+    """Причина деградации с именем (словарь ЦУ/Механика, приоритет:
+    фальсификация → задержка → доступность).
+
+    Дефект 14.12 (ожидание 738080b1, 07:42): ветка доступности не знала тег
+    `plausible_probe:` (HTTP 500 от шлюза в пробе правдоподобия), и строка уходила
+    с `degraded_reason: unknown` — сигнал есть, а имени причины нет.
+    Любой HTTP-код >= 400 в тексте предупреждения = доступность, независимо от тега.
+    """
+    for w in warnings:
+        if w.startswith("plausible_path_fabrication"):
+            return "falsification:path_fabrication"
+    for w in warnings:
+        if w.startswith("plausible_content_mismatch"):
+            return "falsification:content_fabrication"
+    for w in warnings:
+        if w.startswith("slow_alias"):
+            return f"latency:{_alias_of(w)}"
+    for w in warnings:
+        # доступность: сбой дыма, пустой вывод, сбой пробы и любой 4xx/5xx в тексте
+        if w.startswith(("evidence_fabricate", "evidence_probe", "smoke_fail",
+                         "plausible_empty", "plausible_probe")):
+            return f"availability:{_alias_of(w)}"
+        if w.startswith("content_contract"):
+            return "availability:content_contract"
+    for w in warnings:
+        if re.search(r"HTTP\s+(4\d\d|5\d\d)", w) or "upstream error" in w.lower():
+            return f"availability:{_alias_of(w)}"
+    if status == "ACTIVE":
+        return "ok"
+    return "unknown"
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="watch", description="сторож new-api ротатора")
     p.add_argument("--timeout", type=float, default=120.0, help="таймаут одного smoke")
@@ -828,26 +867,7 @@ def main(argv: list[str] | None = None) -> int:
     #   probe:empty_output                 — пустой вывод
     #   latency:alias / availability:alias / unknown
     # Приоритет: фальсификация → задержка → доступность (логика Механика, принята).
-    reason = "unknown"
-    for w in warnings:
-        if w.startswith("plausible_path_fabrication"):
-            reason = "falsification:path_fabrication"; break
-    if reason == "unknown":
-        for w in warnings:
-            if w.startswith("plausible_content_mismatch"):
-                reason = "falsification:content_fabrication"; break
-    if reason == "unknown":
-        for w in warnings:
-            if w.startswith("slow_alias"):
-                reason = f"latency:{w.split(':')[1].split('+')[0]}"; break
-    if reason == "unknown":
-        for w in warnings:
-            if w.startswith(("evidence_fabricate","evidence_probe","smoke_fail","plausible_empty")):
-                reason = f"availability:{w.split(':')[1].split('+')[0]}"; break
-    if reason == "unknown" and status == "DEGRADED":
-        reason = "unknown"
-    if status == "ACTIVE":
-        reason = "ok"
+    reason = degraded_reason_of(warnings, status)
 
     # П.45 (дополнение ЦУ 14.12, b3dbdc56de58): окно «было и прошло» должно быть
     # видно в телеметрии. Иначе короткая недоступность (ERROR 06:37 → ACTIVE 10:07)
