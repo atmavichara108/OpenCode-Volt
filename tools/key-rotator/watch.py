@@ -860,16 +860,22 @@ def main(argv: list[str] | None = None) -> int:
     except Exception:
         prev = {}
     prev_status = prev.get("status")
-    if prev_status and prev_status != "ACTIVE" and status == "ACTIVE":
+    # Доступность восстановлена = дым больше не падает (канал отвечает), даже
+    # если общий статус всё ещё DEGRADED по качеству. Именно так выглядело
+    # утро 14.12: 500-окно (06:37–10:07) прошло, а качество осталось прежним.
+    smokes_alive = bool(smokes) and not any(not s.get("ok") for s in smokes)
+    if prev_status in ("ERROR", "DEGRADED") and smokes_alive and status != "ERROR":
         try:
             started = datetime.datetime.fromisoformat(prev.get("since", now_iso()))
             window_s = int((datetime.datetime.fromisoformat(now_iso()) - started).total_seconds())
         except Exception:
             window_s = None
         recovery = {"cause": "availability:transient", "from": prev_status,
-                    "to": "ACTIVE", "since": prev.get("since"), "recovered_at": now_iso(),
-                    "window_seconds": window_s}
-        warnings.append(f"availability:transient:{prev_status}:{window_s}s")
+                    "to": "smoke_ok", "to_status": status,
+                    "since": prev.get("since"), "recovered_at": now_iso(),
+                    "window_seconds": window_s,
+                    "note": "доступность восстановлена: дым отвечает; общий статус может оставаться DEGRADED по качеству"}
+        warnings.append(f"availability:transient:{prev_status}:{status}:{window_s}s")
         # Причина с именем — в поле recovery, не подменяя degraded_reason:
         # сейчас канал работает, и подпись «причина деградации» на живом канале
         # была бы ложью. Тег availability:transient в warnings уже не даст окну
