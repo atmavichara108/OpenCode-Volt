@@ -3,7 +3,7 @@ type: Fact Registry
 title: Реестр фактов
 description: Подтверждённые факты об OpenCode и проектах: M Code 1.5.49-prod и v2.5.0 (09.12), квоты AMD/NVIDIA, CVE-2026-98432, кафедра вендоров Q-009; проект PermaPark Event's заведён (11.12).
 tags: [memory]
-timestamp: 2026-12-11
+timestamp: 2026-12-15
 ---
 # Реестр фактов
 
@@ -1214,3 +1214,12 @@ timestamp: 2026-12-11
 - `opencode run --standalone … -f <картинка>` **зависает** (90 с без вывода; без `--standalone` тот же вызов отвечает за 19 с). Workaround: вызов с вложением идёт через службу, не через private-сервер.
 - Метка `fixture_missing` отличает «нашего файла нет в песочнице» (дефект среды) от `transport` (дефект канала).
 - Vision бенч: 2/2 PASS, `error_kind=None`, отчёт `20261211_172329.json`, `tools_sha_combined 8201dce770c9`.
+
+## Проект mycoriza (Микориза) — бутстрап (2026-12-15)
+
+- **Новый проект владельца:** `~/Projects/mycoriza` — личная система учёта (банки,
+  дневные логи, стеки, исследования); хранилище Obsidian. Свой git, remote не задан
+  (local-only); первый коммит `a3b9d83` (12 файлов). Карточка: [[03-Projects/mycoriza]].
+- **Мост DeepSeek ↔ opencode не делается** (слово владельца 15.12.2026): ни MCP,
+  ни парсер, ни webhook. Исходный документ DeepSeek сохранён в
+  `04_Research/deepseek-annotaciya.md` как данные (в рамке недоверенного контента).
