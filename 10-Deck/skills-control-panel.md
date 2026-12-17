@@ -23,8 +23,8 @@ generator: 10-Deck/_gen/skills_panel.py
 | Каталог | `catalog.json`, синтез 2026-12-17T11:35, sha/12 `95ac0df66957` |
 | Вызовы | `usage-1209.csv` |
 | Декларации | `declarations.md`, объявлений 26 из 26 |
-| База на момент сборки | `origin/main` = `a59c28e3` |
-| Сверка с текущей базой | `origin/main` = `a59c28e3` — панель соответствует базе |
+| База на момент сборки | `origin/main` = `876e8d8d` |
+| Сверка с текущей базой | `origin/main` = `876e8d8d` — панель соответствует базе |
 | Генератор | `10-Deck/_gen/skills_panel.py` |
 
 _Числа без базы ничего не доказывают: «проверка зелёная» без указания коммита и файла — не аргумент (наблюдение Spellmaster 09.12: `ship-check` дал 18/31, затем 31/31 на том же дереве)._
@@ -205,19 +205,21 @@ _Числа без базы ничего не доказывают: «прове
 
 Это инструменты кафедры заклинаний: их не видит ни один агент как скилл, слоя у них нет. Держим отдельно, чтобы не путать с 26 скиллами.
 
-| Прибор | Путь | Роль | sha/12 | В базе |
-|---|---|---|---|---|
-| **ship-check** | `~/dotfiles/tools/goal/ship-check.py` | гейт механики (40 проверок) | `8f1f182239d6` | нет |
-| **run-daily** | `~/dotfiles/tools/toolbelt/run-daily.py` | единый прогон приборов кафедры | `132be7125512` | да |
-| **canon-cite-check** | `~/dotfiles/tools/skills/canon-cite-check.py` | ссылки канона по слоям | `1e262f1554d4` | да |
-| **crm-canon-verify** | `~/dotfiles/tools/skills/crm-canon-verify.py` | пять гейтов + selftest | `cca5888897cf` | да |
-| **catalog** | `~/dotfiles/tools/skills/catalog.py` | генератор каталога скиллов | `c91d041712ac` | нет |
-| **pilot-cut** | `~/dotfiles/tools/skills/pilot-cut.py` | срез телеметрии скиллов | `101bfaaab413` | да |
-| **l9-summary** | `~/dotfiles/tools/lab/l9-summary.py` | сводка журнала лаборатории | `1a0bda7c5fef` | да |
-| **s9-freeze** | `~/dotfiles/tools/skills/s9-freeze.py` | заморозка номеров протокола | `913ad7a33338` | да |
-| **ship-mail** | `~/dotfiles/tools/ship-mail/ship-mail.sh` | почта Корабля + ack-свидетельство | `faefebb434b2` | да |
+| Прибор | Путь | Роль | sha/12 | В базе (каталог) | Факт по sha |
+|---|---|---|---|---|---|
+| **ship-check** | `~/dotfiles/tools/goal/ship-check.py` | гейт механики (40 проверок) | `8f1f182239d6` | нет | да |
+| **run-daily** | `~/dotfiles/tools/toolbelt/run-daily.py` | единый прогон приборов кафедры | `132be7125512` | да | да |
+| **canon-cite-check** | `~/dotfiles/tools/skills/canon-cite-check.py` | ссылки канона по слоям | `1e262f1554d4` | да | да |
+| **crm-canon-verify** | `~/dotfiles/tools/skills/crm-canon-verify.py` | пять гейтов + selftest | `cca5888897cf` | да | да |
+| **catalog** | `~/dotfiles/tools/skills/catalog.py` | генератор каталога скиллов | `c91d041712ac` | нет | да |
+| **pilot-cut** | `~/dotfiles/tools/skills/pilot-cut.py` | срез телеметрии скиллов | `101bfaaab413` | да | да |
+| **l9-summary** | `~/dotfiles/tools/lab/l9-summary.py` | сводка журнала лаборатории | `1a0bda7c5fef` | да | да |
+| **s9-freeze** | `~/dotfiles/tools/skills/s9-freeze.py` | заморозка номеров протокола | `913ad7a33338` | да | да |
+| **ship-mail** | `~/dotfiles/tools/ship-mail/ship-mail.sh` | почта Корабля + ack-свидетельство | `faefebb434b2` | да | да |
 
 _Сборка приборов: catalog.py (руками не править), на момент 2026-12-17T11:35._
+
+**Сверка «В базе» с фактом по sha:** каталог отстал — ship-check: каталог нет, факт да; catalog: каталог нет, факт да. Нужна пересборка каталога (зона ИЦ/Spellmaster); пульт только показывает поле, сам его не правит.
 
 ## 8. Полная таблица: все 26 на одном экране
 
