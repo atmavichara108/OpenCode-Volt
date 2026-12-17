@@ -2,7 +2,7 @@
 type: Registry
 title: Реестр имён агентов-носителей ведомств (УАС, канон)
 timestamp: 2026-10-30
-updated: 2026-11-26
+updated: 2026-12-17
 owner: УАС (куратор агентского контура, Р-004/Р-014)
 basis: quoted (слово владельца 2026-10-30, реестр Р-Д-009)
 rule: >
@@ -135,3 +135,4 @@ rule: >
 |---|---|---|---|
 | **Video-editor** | `~/Projects/ability-lab/.opencode/agent/video-editor.md` (проектный слой Лабы) | **Video-editor** (id `video-editor`; сессия — «Монтажная») | **слово владельца 2026-12-10**, `basis: quoted` — owner-gate `canon.choice`, ответ `accept`, `choice: Video-editor`. Мандат ЦУ `uas-edit-agent-compose-1210`, пропозиция Лабы `lab-place-montazh-uas-1210`. `mode: all`: своя сессия «Монтажная» (слово владельца «у агента должна быть своя сессия например Монтажная») и вызов субагентом из ability-lab. Пульт OpenScreen (MCP, 64 инструмента) — только у него, правами. Не ведомство: монтаж видео под биржу, зона Лабы и Цеха SERP; код Серплюкса — не его зона. |
 | **PermaPark-custodian** | `~/Projects/permapark/.opencode/agent/permapark-custodian.md` (проектный слой проекта PermaPark) | **PermaPark-custodian** (id `permapark-custodian`; сессия — «PermaPark project») | **слово владельца 2026-12-11**, `basis: quoted` — «PermaPark-custodian - ок». Предложен ЦУ в бутстрапе проекта; куратор проекта — Бизнес-школа, инициатор — Ратибор. `mode: all`: своя сессия «PermaPark project» и вызов изнутри проекта. Не ведомство: смотритель коммерческого проекта продвижения пермапарка. Вторая сессия проекта — «рабочая группа» (курирует AllisMaya). |
+| **Micoriza** | `~/Projects/mycoriza/.opencode/agent/micoriza.md` (проектный слой личной лаборатории) | **Micoriza** (id `micoriza`; сессия — «Micoriza») | **слово владельца 2026-12-17**, `basis: quoted` («завести сейчас (отдельная постоянная сессия)»; «одного продвинутого агента достаточно - Micoriza, у него могут быть свои субагенты и возможно дополнительные сессии»); мандат ЦУ `cu-uas-micoriza-agent-1217`. Смотритель хранилища домашней грибной лаборатории; `mode: all`, `model: opencode-go/deepseek-v4.1-flash` во фронтматтере (первый прогон ротатора — `amd-radeon/DeepSeek-V4-Flash`, `agent_key: micoriza`, `pick: hash`); постоянная сессия `ses_NsU0djG3ZJmBKhddmDZKzTAg0m`; коммит mycoriza `9832cb5` |
