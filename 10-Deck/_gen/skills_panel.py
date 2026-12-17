@@ -210,6 +210,14 @@ def main():
     L.append("|---|---|")
     L.append("| Сборка страницы | %s |" % date.today().isoformat())
     L.append("| Каталог | `catalog.json`, синтез %s, sha/12 `%s` |" % (cat.get("generated", "—"), cat_sha))
+    mr = subprocess.run(["git", "-C", "/home/rudra/dotfiles", "show", "origin/main:docs/skills/catalog.json"], capture_output=True)
+    main_sha = hashlib.sha256(mr.stdout).hexdigest()[:12] if mr.returncode == 0 else None
+    if main_sha is None:
+        L.append("| Каталог в базе | не прочитать origin/main (нет fetch?) |")
+    elif main_sha == cat_sha:
+        L.append("| Каталог в базе | да — совпадает с `origin/main` (`%s`) |" % main_sha)
+    else:
+        L.append("| Каталог в базе | **нет** — на диске `%s`, в `origin/main` `%s`; сборка ещё не влита (пульт прочитал диск) |" % (cat_sha, main_sha))
     L.append("| Вызовы | `%s` |" % (usage_file.name if usage_file else "нет файла"))
     L.append("| Декларации | `declarations.md`, объявлений %d из %d |" % (decl_cnt, len(skills)))
     L.append("| База на момент сборки | `origin/main` = `%s` |" % vault_base)
