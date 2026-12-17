@@ -147,6 +147,21 @@ def skill_file_description(layer, name):
     return m.group(1).strip().strip('"') if m else None
 
 
+def instrument_in_base_fact(path):
+    """Факт: sha файла на диске == sha того же файла в origin/main (правило Spellmaster)."""
+    repo = "/home/rudra/dotfiles"
+    real = os.path.realpath(os.path.expanduser(path))
+    if not os.path.exists(real):
+        return None
+    disk = hashlib.sha256(open(real, "rb").read()).hexdigest()[:12]
+    rel = os.path.relpath(real, repo)
+    r = subprocess.run(["git", "-C", repo, "show", "origin/main:" + rel], capture_output=True)
+    if r.returncode != 0:
+        return False
+    main = hashlib.sha256(r.stdout).hexdigest()[:12]
+    return disk == main
+
+
 def agents_by_layer():
     res = {}
     for layer, d in AGENT_DIRS.items():
@@ -351,14 +366,28 @@ def main():
         L.append("")
         L.append("Это инструменты кафедры заклинаний: их не видит ни один агент как скилл, слоя у них нет. Держим отдельно, чтобы не путать с %d скиллами." % len(skills))
         L.append("")
-        L.append("| Прибор | Путь | Роль | sha/12 | В базе |")
-        L.append("|---|---|---|---|---|")
+        L.append("| Прибор | Путь | Роль | sha/12 | В базе (каталог) | Факт по sha |")
+        L.append("|---|---|---|---|---|---|")
         for it in items:
-            L.append("| **%s** | `%s` | %s | `%s` | %s |" % (
+            fact = instrument_in_base_fact(it.get("path", ""))
+            L.append("| **%s** | `%s` | %s | `%s` | %s | %s |" % (
                 it.get("name", "—"), it.get("path", "—"), it.get("role", "—"),
-                it.get("sha256_12", "—"), "да" if it.get("in_base") else "нет"))
+                it.get("sha256_12", "—"), "да" if it.get("in_base") else "нет",
+                "—" if fact is None else ("да" if fact else "нет")))
         L.append("")
         L.append("_Сборка приборов: %s, на момент %s._" % (inst.get("generated_by", "—"), cat.get("generated", "—")))
+        L.append("")
+        stale = []
+        for it in items:
+            fact = instrument_in_base_fact(it.get("path", ""))
+            if fact is not None and bool(it.get("in_base")) != fact:
+                stale.append((it.get("name"), bool(it.get("in_base")), fact))
+        if stale:
+            L.append("**Сверка «В базе» с фактом по sha:** каталог отстал — " + "; ".join(
+                "%s: каталог %s, факт %s" % (n, "да" if a else "нет", "да" if f else "нет") for n, a, f in stale
+            ) + ". Нужна пересборка каталога (зона ИЦ/Spellmaster); пульт только показывает поле, сам его не правит.")
+        else:
+            L.append("**Сверка «В базе» с фактом по sha:** у всех приборов колонка совпадает с фактом (sha диска == sha origin/main).")
         L.append("")
 
     L.append("## 8. Полная таблица: все %d на одном экране" % len(skills))
