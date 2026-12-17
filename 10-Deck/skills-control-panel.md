@@ -2,7 +2,7 @@
 type: Dashboard
 title: Панель управления скиллами
 description: Что за скиллы, зачем они, кто их получает и что с ними делать — один экран из каталога и фактов диска.
-timestamp: 2026-12-09
+timestamp: 2026-12-17
 ssot: false
 generator: 10-Deck/_gen/skills_panel.py
 ---
@@ -19,12 +19,12 @@ generator: 10-Deck/_gen/skills_panel.py
 
 | Что | Значение |
 |---|---|
-| Сборка страницы | 2026-12-09 |
-| Каталог | `catalog.json`, синтез 2026-12-09T19:17, sha/12 `e6c0ad88db8f` |
+| Сборка страницы | 2026-12-17 |
+| Каталог | `catalog.json`, синтез 2026-12-17T11:21, sha/12 `9c751e5bcace` |
 | Вызовы | `usage-1209.csv` |
-| Декларации | `declarations.md`, объявлений 25 из 25 |
-| База на момент сборки | `origin/main` = `40c156a0` |
-| Сверка с текущей базой | `origin/main` = `40c156a0` — панель соответствует базе |
+| Декларации | `declarations.md`, объявлений 26 из 26 |
+| База на момент сборки | `origin/main` = `a59c28e3` |
+| Сверка с текущей базой | `origin/main` = `a59c28e3` — панель соответствует базе |
 | Генератор | `10-Deck/_gen/skills_panel.py` |
 
 _Числа без базы ничего не доказывают: «проверка зелёная» без указания коммита и файла — не аргумент (наблюдение Spellmaster 09.12: `ship-check` дал 18/31, затем 31/31 на том же дереве)._
@@ -35,12 +35,12 @@ _Числа без базы ничего не доказывают: «прове
 
 | Слой | Папка | Кто получает | Скиллов | Владелец |
 |---|---|---|---|---|
-| **global** | `~/dotfiles/opencode-global/.config/opencode/skills` | все агенты, любой проект | 7 | УАС / общий слой |
+| **global** | `~/dotfiles/opencode-global/.config/opencode/skills` | все агенты, любой проект | 8 | УАС / общий слой |
 | **dotfiles** | `~/dotfiles/.opencode/skills` | агенты проекта dotfiles | 9 | ведомство dotfiles |
 | **vault** | `~/Projects/OpenCode-Vault/.opencode/skills` | агенты волта | 4 | Служитель Обсидиан |
 | **ssa** | `~/Projects/SSA/control/.opencode/skills` | агенты SSA (control) | 4 | SSA control |
 | **ekstasis** | `~/Projects/Ekstasis/.opencode/skills` | агенты Ekstasis | 1 | Ekstasis |
-| **итого** | | | **25** | каталог — Spellmaster |
+| **итого** | | | **26** | каталог — Spellmaster |
 
 ## 2. Скиллы по назначению
 
@@ -81,6 +81,7 @@ _Числа без базы ничего не доказывают: «прове
 
 | Скилл | Что делает | Когда включается | Кому нужен | Слой | Статус | Владелец | Вызовов | Изменён |
 |---|---|---|---|---|---|---|---|---|
+| **crm-canon** | Вести СРМ по канону: поведение контура, доступы и рутины, применимые к любому инстансу. | Работа с СРМ-инстансом; цифры и адреса берутся из справочника, не из скилла. | все агенты | global | рабочий | кафедра заклинаний (Spellmaster) | 0 | 2026-12-12 `18a31a8` |
 | **capture** | Достаёт посты из Telegram-группы по теме и раскладывает их по меткам. | «Достань посты», «что нового в теме X», «заскрапи Telegram». | агенты волта | vault | рабочий | волт | 0 | 2026-09-23 `fbb06968` |
 | **decision-queue** | Ведёт карточки-развилки: создать, показать, закрыть решением. | Упёрлись в разрешение, неясный маршрут, гейт приёмки, команда /decisions. | агенты волта | vault | рабочий | волт | 0 | 2026-12-09 `c700f34e` |
 | **capability-routing** | Указатель, какая именованная способность что делает и куда маршрутизировать запрос. | Нужно понять, кто отвечает за названную способность. | агенты волта | vault | рабочий | волт / ЦУ | 0 | 2026-12-09 `c700f34e` |
@@ -105,7 +106,7 @@ _Числа без базы ничего не доказывают: «прове
 
 Правило: **общий слой — всем, проектный — только своим**. Агент не должен знать чужие скиллы.
 
-**Общий слой (видят все, в любом проекте), 7:** `goal-loop`, `tg`, `tsu-comms`, `tsu-coordination`, `tsu-ministry`, `tsu-status`, `tsu-synthesis`
+**Общий слой (видят все, в любом проекте), 8:** `crm-canon`, `goal-loop`, `tg`, `tsu-comms`, `tsu-coordination`, `tsu-ministry`, `tsu-status`, `tsu-synthesis`
 
 ### Проект dotfiles — агентов: 11
 
@@ -113,7 +114,7 @@ _Числа без базы ничего не доказывают: «прове
 
 **Агенты:** `bash-dev`, `master-enginer`, `mechanic`, `obsidian-plugin-dev`, `professor`, `qtile-dev`, `shtab`, `stow-ops`, `sysop`, `util-dev`, `verifier`
 
-**Полный список агента этого проекта:** 7 общих + 9 своих = **16**.
+**Полный список агента этого проекта:** 8 общих + 9 своих = **17**.
 
 ### Проект vault — агентов: 11
 
@@ -121,7 +122,7 @@ _Числа без базы ничего не доказывают: «прове
 
 **Агенты:** `allismaya`, `apps-dev`, `engine-keeper`, `hubmaster`, `institute`, `keymaster`, `librarian`, `obsidian-servant`, `philosopher`, `scrum-master`, `tree-cop`
 
-**Полный список агента этого проекта:** 7 общих + 4 своих = **11**.
+**Полный список агента этого проекта:** 8 общих + 4 своих = **12**.
 
 ### Проект ssa — агентов: 2
 
@@ -129,7 +130,7 @@ _Числа без базы ничего не доказывают: «прове
 
 **Агенты:** `top`, `top-manager`
 
-**Полный список агента этого проекта:** 7 общих + 4 своих = **11**.
+**Полный список агента этого проекта:** 8 общих + 4 своих = **12**.
 
 ### Проект ekstasis — агентов: 5
 
@@ -137,17 +138,17 @@ _Числа без базы ничего не доказывают: «прове
 
 **Агенты:** `cartographer`, `corrector`, `critic`, `curator`, `reader`
 
-**Полный список агента этого проекта:** 7 общих + 1 своих = **8**.
+**Полный список агента этого проекта:** 8 общих + 1 своих = **9**.
 
 ### Глобальные агенты — 38 имён
 
-Живут в `~/.config/opencode/agent`, доступны в любом проекте. Их список = общий слой (7) + скиллы проекта, где они сейчас работают.
+Живут в `~/.config/opencode/agent`, доступны в любом проекте. Их список = общий слой (8) + скиллы проекта, где они сейчас работают.
 
 Агенты: `allismaya`, `apps-dev`, `bizmaster`, `build`, `dv-custodian`, `emergency`, `engine-keeper`, `foreman`, `hubmaster`, `institute`, `keymaster`, `master-enginer`, `master-freela`, `mechanic`, `meta`, `most-master`, `obsidian-servant`, `philosopher`, `plan`, `professor`, `rector`, `researcher`, `reverse-craft`, `reviewer`, `sb`, `scrum-master`, `senior-dev`, `serp-office`, `shtab`, `skolar`, `spellmaster`, `sysop`, `system-audit`, `system-ops`, `top-manager`, `tree-cop`, `ui-ux-dev`, `verifier`
 
 ## 4. Что делать: пробелы и действия
 
-- **Ни разу не вызваны (по живой таблице):** 20 из 25 — `tg`, `tsu-comms`, `tsu-coordination`, `tsu-ministry`, `tsu-status`, `tsu-synthesis`, `code-over-doc`, `goal`, `letters-communication`, `parallel-coordination`, `parallel-sessions`, `spec-first`, `waits-registry`, `capability-routing`, `capture`, `decision-queue`, `bootstrap-assess`, `cross-status`, `module-registry`, `literary-workflow`.
+- **Ни разу не вызваны (по живой таблице):** 21 из 26 — `crm-canon`, `tg`, `tsu-comms`, `tsu-coordination`, `tsu-ministry`, `tsu-status`, `tsu-synthesis`, `code-over-doc`, `goal`, `letters-communication`, `parallel-coordination`, `parallel-sessions`, `spec-first`, `waits-registry`, `capability-routing`, `capture`, `decision-queue`, `bootstrap-assess`, `cross-status`, `module-registry`, `literary-workflow`.
   Ноль вызовов значит «не звали инструмент»; применение без вызова не логируется — это не приговор.
 - **Вызывались:** `tree-hygiene` — 3, `goal-loop` — 2, `spec-driven-dev` — 1, `spec-write-routing` — 1, `portfolio-registry` — 1.
 - **Дубль по смыслу:** `goal` (dotfiles) и `goal-loop` (общий). `goal` — шпаргалка команд, правила только в `goal-loop`. Держать так, иначе разъедутся.
@@ -161,6 +162,7 @@ _Числа без базы ничего не доказывают: «прове
 
 | Скилл | Слой | Статус | Владелец | Действие | Основание |
 |---|---|---|---|---|---|
+| **crm-canon** | global | рабочий | кафедра заклинаний (Spellmaster) | проверить на живом кейсе | 0 вызовов, изменён 2026-12-12 |
 | **goal-loop** | global | рабочий | кафедра заклинаний (Spellmaster) | работает | вызовов 2, последнее изменение 2026-12-09 |
 | **tg** | global | рабочий | кафедра заклинаний (Spellmaster); база — ЦУ | проверить на живом кейсе | 0 вызовов, изменён 2026-12-09 |
 | **tsu-comms** | global | рабочий | Центральный Узел (ЦУ) | проверить на живом кейсе | 0 вызовов, изменён 2026-11-06 |
@@ -199,7 +201,25 @@ _Числа без базы ничего не доказывают: «прове
 
 Если объявления нет, в колонке стоит `не объявлено` — честнее выдуманного статуса.
 
-## 5. Полная таблица: все 25 на одном экране
+## 7. Приборы кафедры (не скиллы)
+
+Это инструменты кафедры заклинаний: их не видит ни один агент как скилл, слоя у них нет. Держим отдельно, чтобы не путать с 26 скиллами.
+
+| Прибор | Путь | Роль | sha/12 | В базе |
+|---|---|---|---|---|
+| **ship-check** | `~/dotfiles/tools/goal/ship-check.py` | гейт механики (40 проверок) | `8f1f182239d6` | да |
+| **run-daily** | `~/dotfiles/tools/toolbelt/run-daily.py` | единый прогон приборов кафедры | `132be7125512` | да |
+| **canon-cite-check** | `~/dotfiles/tools/skills/canon-cite-check.py` | ссылки канона по слоям | `1e262f1554d4` | да |
+| **crm-canon-verify** | `~/dotfiles/tools/skills/crm-canon-verify.py` | пять гейтов + selftest | `cca5888897cf` | да |
+| **catalog** | `~/dotfiles/tools/skills/catalog.py` | генератор каталога скиллов | `6f2eaf36aa31` | да |
+| **pilot-cut** | `~/dotfiles/tools/skills/pilot-cut.py` | срез телеметрии скиллов | `101bfaaab413` | да |
+| **l9-summary** | `~/dotfiles/tools/lab/l9-summary.py` | сводка журнала лаборатории | `1a0bda7c5fef` | да |
+| **s9-freeze** | `~/dotfiles/tools/skills/s9-freeze.py` | заморозка номеров протокола | `913ad7a33338` | да |
+| **ship-mail** | `~/dotfiles/tools/ship-mail/ship-mail.sh` | почта Корабля + ack-свидетельство | `faefebb434b2` | да |
+
+_Сборка приборов: catalog.py (руками не править), на момент 2026-12-17T11:21._
+
+## 8. Полная таблица: все 26 на одном экране
 
 | # | Скилл | Слой | Группа | Вызовов | Изменён | sha/12 |
 |---|---|---|---|---|---|---|
@@ -221,11 +241,12 @@ _Числа без базы ничего не доказывают: «прове
 | 16 | **tree-hygiene** | dotfiles | Чистота дерева | 3 | 2026-09-30 `be60b60` | `fe8b7ea098fd` |
 | 17 | **capability-routing** | vault | Знание и решения | 0 | 2026-12-09 `c700f34e` | `aa2ee7ba72e7` |
 | 18 | **capture** | vault | Знание и решения | 0 | 2026-09-23 `fbb06968` | `fa6e30eb10d6` |
-| 19 | **decision-queue** | vault | Знание и решения | 0 | 2026-12-09 `c700f34e` | `9f16d2c8d8fc` |
-| 20 | **spec-write-routing** | vault | Знание и решения | 1 | 2026-12-09 `c700f34e` | `0b8bd49fb7d1` |
-| 21 | **bootstrap-assess** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `0f4f09c910e4` |
-| 22 | **cross-status** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `b6e37332a823` |
-| 23 | **module-registry** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `fdec3ce45268` |
-| 24 | **portfolio-registry** | ssa | Портфель SSA | 1 | 2026-10-10 `59aeb45` | `745f009f512a` |
-| 25 | **literary-workflow** | ekstasis | Творчество | 0 | 2026-09-25 `be821c9` | `beafca21d57f` |
+| 19 | **crm-canon** | global | Знание и решения | 0 | 2026-12-12 `18a31a8` | `92f6c0589fa7` |
+| 20 | **decision-queue** | vault | Знание и решения | 0 | 2026-12-09 `c700f34e` | `9f16d2c8d8fc` |
+| 21 | **spec-write-routing** | vault | Знание и решения | 1 | 2026-12-09 `c700f34e` | `0b8bd49fb7d1` |
+| 22 | **bootstrap-assess** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `0f4f09c910e4` |
+| 23 | **cross-status** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `b6e37332a823` |
+| 24 | **module-registry** | ssa | Портфель SSA | 0 | 2026-10-10 `59aeb45` | `fdec3ce45268` |
+| 25 | **portfolio-registry** | ssa | Портфель SSA | 1 | 2026-10-10 `59aeb45` | `745f009f512a` |
+| 26 | **literary-workflow** | ekstasis | Творчество | 0 | 2026-09-25 `be821c9` | `beafca21d57f` |
 
