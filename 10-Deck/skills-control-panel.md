@@ -2,7 +2,7 @@
 type: Dashboard
 title: Панель управления скиллами
 description: Что за скиллы, зачем они, кто их получает и что с ними делать — один экран из каталога и фактов диска.
-timestamp: 2026-12-17
+timestamp: 2026-12-19
 ssot: false
 generator: 10-Deck/_gen/skills_panel.py
 ---
@@ -19,13 +19,13 @@ generator: 10-Deck/_gen/skills_panel.py
 
 | Что | Значение |
 |---|---|
-| Сборка страницы | 2026-12-17 |
-| Каталог | `catalog.json`, синтез 2026-12-17T12:21, sha/12 `e3294f1916c7` |
-| Каталог в базе | да — совпадает с `origin/main` (`e3294f1916c7`) |
+| Сборка страницы | 2026-12-19 |
+| Каталог | `catalog.json`, синтез 2026-12-19T20:13, sha/12 `ed2c3a92da1f` |
+| Каталог в базе | да — совпадает с `origin/main` (`ed2c3a92da1f`) |
 | Вызовы | `usage-1209.csv` |
 | Декларации | `declarations.md`, объявлений 26 из 26 |
-| База на момент сборки | `origin/main` = `194871a0` |
-| Сверка с текущей базой | `origin/main` = `194871a0` — панель соответствует базе |
+| База на момент сборки | `origin/main` = `b6f6595a` |
+| Сверка с текущей базой | `origin/main` = `b6f6595a` — панель соответствует базе |
 | Генератор | `10-Deck/_gen/skills_panel.py` |
 
 _Числа без базы ничего не доказывают: «проверка зелёная» без указания коммита и файла — не аргумент (наблюдение Spellmaster 09.12: `ship-check` дал 18/31, затем 31/31 на том же дереве)._
@@ -208,19 +208,19 @@ _Числа без базы ничего не доказывают: «прове
 
 | Прибор | Путь | Роль | sha/12 | В базе (каталог) | Факт по sha |
 |---|---|---|---|---|---|
-| **ship-check** | `~/dotfiles/tools/goal/ship-check.py` | гейт механики (40 проверок) | `8f1f182239d6` | да | да |
+| **ship-check** | `~/dotfiles/tools/goal/ship-check.py` | гейт механики (41 проверка: regime verify) | `cd00a39f449f` | да | да |
 | **run-daily** | `~/dotfiles/tools/toolbelt/run-daily.py` | единый прогон приборов кафедры | `132be7125512` | да | да |
 | **canon-cite-check** | `~/dotfiles/tools/skills/canon-cite-check.py` | ссылки канона по слоям | `1e262f1554d4` | да | да |
 | **crm-canon-verify** | `~/dotfiles/tools/skills/crm-canon-verify.py` | пять гейтов + selftest | `cca5888897cf` | да | да |
-| **catalog** | `~/dotfiles/tools/skills/catalog.py` | генератор каталога скиллов | `c91d041712ac` | да | да |
+| **catalog** | `~/dotfiles/tools/skills/catalog.py` | генератор каталога скиллов | `86872ae12a8e` | нет | да |
 | **pilot-cut** | `~/dotfiles/tools/skills/pilot-cut.py` | срез телеметрии скиллов | `101bfaaab413` | да | да |
 | **l9-summary** | `~/dotfiles/tools/lab/l9-summary.py` | сводка журнала лаборатории | `1a0bda7c5fef` | да | да |
 | **s9-freeze** | `~/dotfiles/tools/skills/s9-freeze.py` | заморозка номеров протокола | `913ad7a33338` | да | да |
 | **ship-mail** | `~/dotfiles/tools/ship-mail/ship-mail.sh` | почта Корабля + ack-свидетельство | `faefebb434b2` | да | да |
 
-_Сборка приборов: catalog.py (руками не править), на момент 2026-12-17T12:21._
+_Сборка приборов: catalog.py (руками не править), на момент 2026-12-19T20:13._
 
-**Сверка «В базе» с фактом по sha:** у всех приборов колонка совпадает с фактом (sha диска == sha origin/main).
+**Сверка «В базе» с фактом по sha:** каталог отстал — catalog: каталог нет, факт да. Нужна пересборка каталога (зона ИЦ/Spellmaster); пульт только показывает поле, сам его не правит.
 
 ## 8. Полная таблица: все 26 на одном экране
 
