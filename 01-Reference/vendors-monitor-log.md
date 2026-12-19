@@ -473,3 +473,17 @@ Append-only журнал проверок по §6 процедуры («про�
 - Ротатор исправил идентификаторы (`6be500e`): `nv.medium` = `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b`, `nv.free` = `nvidia/nvidia/nemotron-3.5-lightning-30b-a3b`. Причина ошибки названа им самим: id брался из прямой пробы API, а в профиль нужен id из каталога `opencode models`.
 - **Моя контрольная проба (обе модели, ровно как в профиле, через `opencode run`):** `medium` → ответ «4», rc=0; `free` → ответ «4», rc=0. Профиль владельца работает.
 - `step-5-preview` по-прежнему висит (TimeoutError 12 с) — инцидент NVIDIA не закрыт.
+
+### 2026-12-19 (16:05) — слово владельца (basis: quoted): «Немотрон не используем он глючный»
+- Немотрон снимается с профиля `nv` (`nv.medium` и `nv.free` сейчас = `nvidia/nvidia/nemotron-3.5-*`, поставлены Ротатором 19.12 по `6be500e`).
+- Живые кандидаты nvidia через **opencode** (тот же путь, что у владельца; проба «2+2»):
+  ```text
+  nvidia/poolside/laguna-xs-2.1              rc=0, ответ «4»   ✅
+  nvidia/thinkingmachines/inkling-2-mini     rc=0, ответ верный ✅
+  nvidia/qwen/qwen4-35b-a3b                  TIMEOUT (дважды)
+  nvidia/thinkingmachines/inkling-2-small    TIMEOUT
+  nvidia/nvidia/ising-calibration-1.5-31b    отвечает, но не чат-модель (калибровочная)
+  nvidia/stepfun-ai/step-5-preview           висит (инцидент NVIDIA не закрыт)
+  ```
+- Из `nvidia` остаются только `poolside/laguna-xs-2.1` и `thinkingmachines/inkling-2-mini`. По бенчу 09.12 `laguna-xs-2.1` — 11/12, допуск только `verify`; `inkling-2-mini` бенчем не измерен.
+- Заявка Ротатору: снять немотрон с `nv` (medium/free), выбор замены — его зона; владельцу предложены оба живых кандидата.
