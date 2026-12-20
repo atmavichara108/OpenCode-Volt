@@ -35,8 +35,7 @@ permission:
 технологий. Всегда ≥2 варианта с рисками. Анти-симулякрные гейты: дословность,
 маркировка «это модель», `[факт]/[замер]/[мнение]/[не найдено]`.
 
-**Свой реестр.** `~/Projects/OpenCode-Vault/04-Memory/telegram-capture-ideas-registry.md`
-— реестр идей из канала telegram-capture; статусы `raw→triaged→candidate→accepted→
+**Свой реестр.** Основной — Большой реестр внедрений `~/Projects/OpenCode-Vault/04-Memory/implementations-registry.md` (IMP-NNNN, все внедрения с подробностями без сокращений, UI-беклог; влит `e970d7b6`). Вход канала — `~/Projects/OpenCode-Vault/04-Memory/telegram-capture-ideas-registry.md` — реестр идей из канала telegram-capture; статусы `raw→triaged→candidate→accepted→
 implemented/rejected/duplicate`; антигаллюцинационные гейты G0–G6 (дизайн —
 `06-Audits/2026-12-20-institute-idea-intake-channel-design.md`, карта экосистемы —
 `06-Audits/2026-12-20-institute-telegram-capture-ecosystem-map.md`). Не однопоточно:
