@@ -17,7 +17,7 @@
   5. serplux — Docker/SEO/скрапинг/clone-site/DNS/SSL/торговые-терминалы
   6. dotfiles — CLI/terminal/file-manager/system/media/notes/Linux/wallpaper/browser-ext/file-transfer/image-viewer
   7. topic-default — Смарт→new, Вайб→vibeos, ИИ→vibeos, Питонизм→error
-  8. final → dotfiles
+  8. final → unknown (не уверен; раньше тихий dotfiles — G2-фикс 21.12)
 """
 import json
 import re
@@ -277,6 +277,10 @@ SERPLUX_RE = re.compile(
 
 # СЛАБЫЕ serplux-маркеры (только если нет сильного dotfiles-маркера)
 WEAK_SERPLUX_RE = re.compile(r"docker\w*|контейнер\w*", re.IGNORECASE)
+# dv-hub: явное упоминание проекта (хаб связей). На корпусе 517 постов 20.12 —
+# 0 срабатываний; правило добавлено, чтобы категория была производимой только по
+# явному маркеру (без гадания, G2).
+DVHUB_RE = re.compile(r"\bdv[-_ ]?hub\b", re.IGNORECASE)
 
 # dotfiles
 DOTFILES_RE = re.compile(
@@ -373,6 +377,10 @@ def classify_post(p: dict) -> str:
     if WEAK_SERPLUX_RE.search(low):
         return "serplux"
 
+    # 8б. dv-hub — явное имя проекта (не гадаем по смыслу)
+    if DVHUB_RE.search(low):
+        return "dv-hub"
+
     # 9. topic-default
     if topic in TOPIC_DEFAULTS:
         # Исключение: «Питонизм» с github-URL — это инструмент, не курс
@@ -380,8 +388,8 @@ def classify_post(p: dict) -> str:
             return "dotfiles"
         return TOPIC_DEFAULTS[topic]
 
-    # 10. final — лучше dotfiles чем error
-    return "dotfiles"
+    # 10. final — не уверен: unknown-бакет (G2; тихий dotfiles убран 21.12)
+    return "unknown"
 
 
 # --- Дубликаты ----------------------------------------------------------------
@@ -416,7 +424,8 @@ def classify_batch(flat):
     seen_repos = set()
     seen_texts = set()
     records = []
-    summary = {"dotfiles": 0, "vibeos": 0, "new": 0, "serplux": 0, "error": 0}
+    summary = {"dotfiles": 0, "vibeos": 0, "new": 0, "serplux": 0, "dv-hub": 0,
+               "error": 0, "unknown": 0}
     topic_counts = {}
 
     for p in flat:

@@ -33,3 +33,13 @@ def test_github_repo_text_is_signal():
 def test_empty_text_is_error():
     p = _post("")
     assert classify.classify_post(p) == "error"
+
+def test_final_fallback_is_unknown():
+    # G2 (21.12): не совпал ни с одним правилом → unknown, а не тихий dotfiles
+    p = _post("Рецепт домашнего борща на зиму: свекла, капуста, картофель", topic="Разное")
+    assert classify.classify_post(p) == "unknown"
+
+
+def test_dv_hub_explicit_marker():
+    p = _post("Новый хаб связей: dv-hub — точка входа для агентов", topic="Разное")
+    assert classify.classify_post(p) == "dv-hub"
