@@ -1,0 +1,8 @@
+[Unit]
+Description=apps-registry — сверка реестра сторонних приложений (read-only)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/rudra/Projects/OpenCode-Vault/tools/apps-registry/apps-registry.py check
+StandardOutput=journal
+StandardError=journal
