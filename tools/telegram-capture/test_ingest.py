@@ -79,3 +79,12 @@ def test_health_writes_telemetry_and_alerts_on_degraded(tmp_path, monkeypatch):
     lines = [json.loads(l) for l in (tmp_path / "telemetry.jsonl").read_text().splitlines()]
     assert len(lines) == 1 and lines[0]["status"] == "degraded"
     assert calls and calls[0]["status"] == "degraded"
+
+
+def test_evaluate_health_heartbeat_missing_grace_on_fresh_start():
+    # watch только стартовал (0.5 мин) — heartbeat ещё не записан → не деградация
+    status, reasons = ingest.evaluate_health("active", None, 3.0, 4, watch_age_min=0.5)
+    assert status == "ok" and reasons == []
+    # watch работает давно, а heartbeat нет → деградация
+    status, reasons = ingest.evaluate_health("active", None, 3.0, 4, watch_age_min=10.0)
+    assert status == "degraded" and "heartbeat:missing" in reasons

@@ -30,6 +30,8 @@ tools/telegram-capture/__pycache__/
 tools/telegram-capture/signals.json
 tools/telegram-capture/signals-*.json
 tools/telegram-capture/inbox-queue.jsonl
+tools/telegram-capture/inbox_queue.jsonl
+tools/telegram-capture/inbox_queue_classified.jsonl
 
 # Ecosystem observer (generated snapshots, не коммитить)
 tools/ecosystem-map/generated/
@@ -64,6 +66,3 @@ tools/idea-graph/generated/
 # Aquilum (локальные history/trash внутри волта)
 .aquilum/
 .trash/
-
-# сторож шлюза: рантайм-состояние (п.45) — не в базу, иначе «база знает чужие окна»
-control-plane/telemetry/watch-availability-state.json

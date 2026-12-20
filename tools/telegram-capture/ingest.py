@@ -44,6 +44,7 @@ import inbox_queue  # noqa: E402
 MAX_INGEST_MIN = int(os.environ.get("CAPTURE_HEALTH_MAX_INGEST_MIN", "45"))
 HEARTBEAT_MAX_MIN = int(os.environ.get("CAPTURE_HEALTH_HEARTBEAT_MAX_MIN", "10"))
 ALERT_DEDUP_SEC = int(os.environ.get("CAPTURE_HEALTH_ALERT_DEDUP_SEC", "3600"))
+HEARTBEAT_GRACE_MIN = float(os.environ.get("CAPTURE_HEALTH_HEARTBEAT_GRACE_MIN", "2"))
 HEALTH_TO = os.environ.get("CAPTURE_HEALTH_MAIL_TO", "ses_ecb58b307ffeqrigRxoUEWoXZs")
 HEALTH_FROM = os.environ.get("CAPTURE_HEALTH_MAIL_FROM", "ses_ece7b76c8ffeOkYZqZe38QbTVx")
 SHIP_MAIL = os.environ.get(
@@ -217,21 +218,51 @@ def watch_status() -> dict:
     except Exception as exc:  # noqa: BLE001 — командный сбой = деградация в строке
         active = f"error:{type(exc).__name__}"
     hb = _read_json(Path(HEARTBEAT_FILE).expanduser()) or {}
-    return {"active": active, "heartbeat_ts": hb.get("ts")}
+    age_min = None
+    try:
+        r = subprocess.run(
+            ["systemctl", "--user", "show", "--value",
+             "-p", "ActiveEnterTimestampMonotonic",
+             "telegram-capture-watch.service"],
+            capture_output=True, text=True, timeout=10)
+        mono = int((r.stdout or "").strip() or 0)
+        up = _uptime_sec()
+        if mono > 0 and up is not None:
+            age_min = round(max(0.0, up - mono / 1e6) / 60.0, 2)
+    except (ValueError, OSError):
+        age_min = None
+    return {"active": active, "heartbeat_ts": hb.get("ts"), "active_age_min": age_min}
+
+
+def _uptime_sec() -> float | None:
+    try:
+        return float(Path("/proc/uptime").read_text().split()[0])
+    except (OSError, ValueError, IndexError):
+        return None
 
 
 def evaluate_health(watch_active: str, heartbeat_age_min: float | None,
                     ingest_age_min: float | None, queue_total: int,
                     max_ingest_min: float | None = None,
-                    hb_max_min: float | None = None) -> tuple[str, list[str]]:
-    """Чистое правило: ok | degraded + причины (молчание watch = сигнал)."""
+                    hb_max_min: float | None = None,
+                    watch_age_min: float | None = None,
+                    heartbeat_grace_min: float | None = None) -> tuple[str, list[str]]:
+    """Чистое правило: ok | degraded + причины (молчание watch = сигнал).
+
+    heartbeat:missing не флагается в grace-окне (служба только что стартовала —
+    первый heartbeat пишется в течение 60с) — иначе стартовая ложная тревога.
+    """
     reasons: list[str] = []
     if watch_active != "active":
         reasons.append(f"watch:{watch_active}")
     hb_lim = HEARTBEAT_MAX_MIN if hb_max_min is None else hb_max_min
     ing_lim = MAX_INGEST_MIN if max_ingest_min is None else max_ingest_min
+    grace = HEARTBEAT_GRACE_MIN if heartbeat_grace_min is None else heartbeat_grace_min
     if heartbeat_age_min is None:
-        reasons.append("heartbeat:missing")
+        if watch_age_min is not None and watch_age_min <= grace:
+            pass  # grace-окно старта
+        else:
+            reasons.append("heartbeat:missing")
     elif heartbeat_age_min > hb_lim:
         reasons.append(f"heartbeat:{heartbeat_age_min:.0f}min")
     if ingest_age_min is None:
@@ -273,7 +304,7 @@ def _send_alert(now: datetime, line: dict) -> dict:
         "",
         "Автосигнал таймера `telegram-capture-health.timer` (ИЦ, нижний уровень).",
         "",
-        "## БЛОКИРОВАНО",
+        "## ЗАБЛОКИРОВАНО",
         "",
         "- Ничего.",
         "",
@@ -335,11 +366,13 @@ def cmd_health(_args) -> int:
     queue_total = len(inbox_queue.load())
     w = watch_status()
     hb_age = _age_min(w["heartbeat_ts"], now)
-    status, reasons = evaluate_health(w["active"], hb_age, ingest_age, queue_total)
+    status, reasons = evaluate_health(w["active"], hb_age, ingest_age, queue_total,
+                                      watch_age_min=w.get("active_age_min"))
     line = {
         "ts": now.isoformat(),
         "status": status,
         "watch_active": w["active"],
+        "watch_age_min": w.get("active_age_min"),
         "heartbeat_age_min": hb_age,
         "ingest_age_min": ingest_age,
         "queue": queue_total,
