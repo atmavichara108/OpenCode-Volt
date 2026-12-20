@@ -24,6 +24,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -220,25 +221,20 @@ def watch_status() -> dict:
     hb = _read_json(Path(HEARTBEAT_FILE).expanduser()) or {}
     age_min = None
     try:
+        # epoch старта службы: --timestamp=unix → "@1797805498" (монотоника
+        # systemd не совпадает с /proc/uptime после suspend — CLOCK_MONOTONIC
+        # vs BOOTTIME; epoch надёжнее)
         r = subprocess.run(
-            ["systemctl", "--user", "show", "--value",
-             "-p", "ActiveEnterTimestampMonotonic",
+            ["systemctl", "--timestamp=unix", "--user", "show", "--value",
+             "-p", "ActiveEnterTimestamp",
              "telegram-capture-watch.service"],
             capture_output=True, text=True, timeout=10)
-        mono = int((r.stdout or "").strip() or 0)
-        up = _uptime_sec()
-        if mono > 0 and up is not None:
-            age_min = round(max(0.0, up - mono / 1e6) / 60.0, 2)
+        raw = (r.stdout or "").strip().lstrip("@")
+        if raw.isdigit():
+            age_min = round(max(0.0, time.time() - int(raw)) / 60.0, 2)
     except (ValueError, OSError):
         age_min = None
     return {"active": active, "heartbeat_ts": hb.get("ts"), "active_age_min": age_min}
-
-
-def _uptime_sec() -> float | None:
-    try:
-        return float(Path("/proc/uptime").read_text().split()[0])
-    except (OSError, ValueError, IndexError):
-        return None
 
 
 def evaluate_health(watch_active: str, heartbeat_age_min: float | None,
