@@ -19,10 +19,19 @@
   7. topic-default — Смарт→new, Вайб→vibeos, ИИ→vibeos, Питонизм→error
   8. final → unknown (не уверен; раньше тихий dotfiles — G2-фикс 21.12)
 """
+import hashlib
 import json
 import re
 from datetime import date
 from pathlib import Path
+
+
+def classifier_version() -> str:
+    """Короткий sha256 classify.py — версия классификатора для записей стыка."""
+    try:
+        return hashlib.sha256(Path(__file__).resolve().read_bytes()).hexdigest()[:12]
+    except OSError:
+        return "unknown"
 
 def _resolve_captures() -> Path:
     """Локализовать captures_all.json (устойчиво к date-suffixing).

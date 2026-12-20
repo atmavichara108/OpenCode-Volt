@@ -48,9 +48,9 @@ TOPIC_NAMES = [
 EMOJI_MAP = {
     "ingested": "👍",      # обработан (Thumbs Up)
     "error": "🤔",          # ошибка/требует внимания (Thinking Face)
-    "dotfiles": "👨‍",     # dotfiles / Linux UX (Man Technologist)
-    "serplux": "",        # SERPlux (Fire — горячие позиции)
-    "dv-hub": "",         # dv-hub (Handshake — связи/хаб)
+    "dotfiles": "👨‍💻",     # dotfiles / Linux UX (Man Technologist)
+    "serplux": "🔥",        # SERPlux (Fire — горячие позиции)
+    "dv-hub": "🤝",         # dv-hub (Handshake — связи/хаб)
     "vibeos": "🏆",         # VibeOS / метод (Trophy)
     "new": "🎉",            # новый проект (Party Popper)
     "abuse": "💸",          # промо/абуз провайдер (Money with Wings — бесплатный кредит)

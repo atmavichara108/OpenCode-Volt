@@ -17,9 +17,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import logging
+import os
 import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
 import config
 import inbox_queue
@@ -29,11 +33,20 @@ log = logging.getLogger("watch")
 
 # --- Детерминированная логика (тестируется без telethon) --------------------
 
-def post_data(message_id: int, topic: str, text: str | None, date: str,
-              link: str, media_type: str, sender_name: str) -> dict:
-    """Сериализовать пост в запись очереди (идентично формату capture.py + topic).
+def text_sha256(text: str | None) -> str:
+    """sha256 текста поста (dedupe/тампер-след, гейт G1 стыка с ИПТ)."""
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
 
-    topic обязателен — без него классификатор не знает дефолт по теме.
+
+def post_data(message_id: int, topic: str, text: str | None, date: str,
+              link: str, media_type: str, sender_name: str,
+              topic_id: int | None = None, source: str = "watch",
+              received_at: str | None = None) -> dict:
+    """Сериализовать пост в запись очереди (12 полей контракта стыка ИЦ↔ИПТ).
+
+    База: message_id, topic, text, date, link, media_type, sender_name
+    (+ ingested_at ставит inbox_queue.append). Обогащение стыка (21.12):
+    topic_id, source, received_at (ISO UTC), sha256_text.
     """
     return {
         "message_id": message_id,
@@ -43,6 +56,10 @@ def post_data(message_id: int, topic: str, text: str | None, date: str,
         "link": link,
         "media_type": media_type,
         "sender_name": sender_name,
+        "topic_id": topic_id,
+        "source": source,
+        "received_at": received_at or iso_utc(datetime.now(timezone.utc)),
+        "sha256_text": text_sha256(text),
     }
 
 
@@ -75,13 +92,94 @@ def resolve_topic_name(message, topic_map: dict[int, str]) -> str:
     return "#General"
 
 
+def resolve_topic_id(message) -> int:
+    """id темы сообщения по reply_to (форумы); #General (id=1) по умолчанию."""
+    reply = getattr(message, "reply_to", None)
+    top_id = getattr(reply, "reply_to_top_id", None) if reply is not None else None
+    return int(top_id) if top_id is not None else 1
+
+
 def iso_utc(dt) -> str:
     return dt.astimezone(timezone.utc).isoformat() if dt is not None else ""
 
 
+# --- Heartbeat демона (health-контур: молчание watch = сигнал) ---------------
+
+HEARTBEAT_DEFAULT = "~/.local/state/telegram-capture/watch-heartbeat.json"
+
+
+def heartbeat_path() -> Path:
+    return Path(os.environ.get("CAPTURE_HEARTBEAT", HEARTBEAT_DEFAULT)).expanduser()
+
+
+def write_heartbeat(state: str = "ok") -> None:
+    """Отметка живости демона: health.py читает ts и сигналит о молчании."""
+    p = heartbeat_path()
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({
+            "ts": iso_utc(datetime.now(timezone.utc)),
+            "pid": os.getpid(),
+            "state": state,
+        }), encoding="utf-8")
+    except OSError as exc:
+        log.info("heartbeat: не записан (%s)", exc)
+
+
 # --- Сетевая часть (smoke-gated) --------------------------------------------
 
-async def run_watch(once: bool, smoke: bool) -> int:
+async def backlog_pull(client, chat, peer, topic_map: dict[int, str],
+                       limit: int = 5) -> int:
+    """Добрать непрочитанные посты по всем темам (старт демона / --once).
+
+    Тот же отбор, что capture.py (не-обработанные реакцией), но через уже
+    открытую сессию демона — без второго клиента на session-файл (AuthKey
+    не дублируется). Изъятые помечаются 👍 (ingested).
+    """
+    from capture import _media_type, _is_processed
+    from telethon.tl.functions.messages import SendReactionRequest
+    from telethon.tl.types import ReactionEmoji
+
+    name_to_id = {name: tid for tid, name in topic_map.items()}
+    name_to_id.setdefault("#General", 1)
+    fetch_limit = max(limit * 3, limit + 10)
+    total_added = 0
+    for name in config.TOPIC_NAMES:
+        tid = name_to_id.get(name)
+        if tid is None:
+            log.info("backlog: тема %r не найдена в форуме — пропуск", name)
+            continue
+        try:
+            messages = await client.get_messages(chat, reply_to=tid, limit=fetch_limit)
+        except Exception as exc:  # noqa: BLE001 — тема недоступна, идём дальше
+            log.info("backlog: %s — ошибка чтения (%s)", name, exc)
+            continue
+        selected = [m for m in (messages or []) if not _is_processed(m)][:limit]
+        for m in selected:
+            rec = post_data(
+                message_id=m.id,
+                topic=name,
+                text=m.text or "",
+                date=iso_utc(m.date),
+                link=f"https://t.me/{config.CHAT_USERNAME}/{m.id}",
+                media_type=_media_type(m),
+                sender_name="",
+                topic_id=tid,
+            )
+            added, total = inbox_queue.append([rec])
+            total_added += added
+            try:
+                await client(SendReactionRequest(
+                    peer=peer, msg_id=m.id,
+                    reaction=[ReactionEmoji(emoticon=config.EMOJI_MAP["ingested"])],
+                ))
+            except Exception as exc:  # noqa: BLE001 — не критично для очереди
+                log.info("backlog: 👍 не поставлен на #%s (%s)", m.id, exc)
+        log.info("backlog: %s — %d в очередь", name, len(selected))
+    return total_added
+
+
+async def run_watch(once: bool, smoke: bool, backlog_limit: int = 5) -> int:
     if not smoke:
         print("watch: скелет — реальный запуск требует --smoke "
               "(credentials + Tor + авторизованная сессия). Сетевые вызовы "
@@ -129,6 +227,7 @@ async def run_watch(once: bool, smoke: bool) -> int:
             link=f"https://t.me/{config.CHAT_USERNAME}/{msg.id}",
             media_type=_media_type(msg),
             sender_name="",
+            topic_id=resolve_topic_id(msg),
         )
         added, total = inbox_queue.append([rec])
         log.info("new #%s topic=%r → queue (%d added, %d total)", msg.id, topic, added, total)
@@ -136,9 +235,22 @@ async def run_watch(once: bool, smoke: bool) -> int:
     if smoke:
         client.add_event_handler(on_new, events.NewMessage(chats=config.CHAT_USERNAME))
         if once:
-            log.info("watch: single pull + exit")
+            # pull-проба: добрать непрочитанное и выйти
+            added = await backlog_pull(client, chat, peer, topic_map, backlog_limit)
+            log.info("watch: single pull + exit (%d в очередь)", added)
         else:
+            import asyncio
+            write_heartbeat("ok")
             log.info("watch: демон стартует, слушаю @%s", config.CHAT_USERNAME)
+            added = await backlog_pull(client, chat, peer, topic_map, backlog_limit)
+            log.info("watch: стартовый backlog — %d в очередь", added)
+
+            async def _heartbeat_loop():
+                while True:
+                    write_heartbeat("ok")
+                    await asyncio.sleep(60)
+
+            asyncio.get_running_loop().create_task(_heartbeat_loop())
             await client.run_until_disconnected()
     else:
         print("watch: реальный запуск требует --smoke (нужны credentials + Tor). "
@@ -154,11 +266,13 @@ def main() -> int:
     ap.add_argument("--once", action="store_true", help="слить и выйти")
     ap.add_argument("--smoke", action="store_true",
                     help="реальный запуск (credentials + Tor + сессия)")
+    ap.add_argument("--backlog-limit", type=int, default=5,
+                    help="сколько непрочитанных добрать на старте/--once по теме (default 5)")
     args = ap.parse_args()
 
     import asyncio
     try:
-        return asyncio.run(run_watch(args.once, args.smoke))
+        return asyncio.run(run_watch(args.once, args.smoke, args.backlog_limit))
     except Exception as exc:  # noqa: BLE001 — понятное сообщение демону
         print(f"watch: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1

@@ -64,3 +64,24 @@ def test_resolve_topic_name_no_reply():
 
 def test_iso_utc_none():
     assert watch.iso_utc(None) == ""
+
+def test_post_data_contract_fields():
+    rec = watch.post_data(
+        message_id=7, topic="Софт", text="привет", date="2026-12-21T00:00:00+00:00",
+        link="https://t.me/inbox_tools/7", media_type="none", sender_name="",
+        topic_id=42, received_at="2026-12-21T00:05:00+00:00",
+    )
+    assert rec["topic_id"] == 42
+    assert rec["source"] == "watch"
+    assert rec["received_at"] == "2026-12-21T00:05:00+00:00"
+    assert rec["sha256_text"] == watch.text_sha256("привет")
+    assert len(rec["sha256_text"]) == 64
+
+
+def test_resolve_topic_id_from_reply():
+    msg = SimpleNamespace(reply_to=SimpleNamespace(reply_to_top_id=77))
+    assert watch.resolve_topic_id(msg) == 77
+
+
+def test_resolve_topic_id_default_general():
+    assert watch.resolve_topic_id(SimpleNamespace(reply_to=None)) == 1

@@ -255,6 +255,8 @@ async def main() -> None:
                 "link": link,
                 "media_type": _media_type(m),
                 "sender_name": sender_name,
+                "topic": args.topic,
+                "topic_id": topic_id,
             })
 
         # 7. Печатаем результат в stdout (для разбора librarian).

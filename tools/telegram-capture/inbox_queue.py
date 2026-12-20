@@ -10,9 +10,11 @@
 - операции только две: append (дописать новые) и remove (атомарная перезапись
   без обработанных). Никакой мутации записи на месте.
 
-Формат строки JSONL: {message_id, topic, text, date, link, media_type,
-sender_name, ingested_at}. topic обязателен — его знает приёмник (watch.py
-мапит topic_id→имя, capture.py подставляет из --topic).
+Формат строки JSONL (контракт стыка ИЦ↔ИПТ, 21.12): {message_id, topic, text,
+date, link, media_type, sender_name, ingested_at, received_at, source,
+sha256_text, topic_id}. topic обязателен — его знает приёмник (watch.py
+мапит topic_id→имя, capture.py подставляет из --topic); ingested_at ставит
+append, остальные 4 поля — приёмник (watch.post_data / ingest.enrich).
 
 Использование:
     python inbox_queue.py count
@@ -34,7 +36,7 @@ try:
 except ImportError:  # noqa: BLE001 — не-Linux (тесты/разработка)
     fcntl = None
 
-DEFAULT_PATH = Path(__file__).resolve().parent / "inbox-queue.jsonl"
+DEFAULT_PATH = Path(__file__).resolve().parent / "inbox_queue.jsonl"
 
 
 def default_path() -> Path:
