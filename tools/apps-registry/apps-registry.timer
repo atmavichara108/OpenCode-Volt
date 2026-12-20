@@ -1,0 +1,11 @@
+[Unit]
+Description=apps-registry: сверка реестра приложений раз в сутки
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=24h
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
