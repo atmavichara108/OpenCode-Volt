@@ -2,7 +2,7 @@
 type: Registry
 title: Реестр ведомств — живые сессии (канон адресации)
 description: Единственный источник правды по адресам peer-comms — 39 живых строк-ведомств (последние: Ротатор РМПП, Кафедра заклинаний, PermaPark project и рабочая группа PermaPark, 11.12); калибровка — слово владельца 2026-08-30/10-18.
-timestamp: 2026-12-17
+timestamp: 2026-12-20
 ---
 # Реестр ведомств (канон адресации)
 
@@ -15,7 +15,7 @@ timestamp: 2026-12-17
 | Инженерный центр (ИЦ) | ses_ece7b76c8ffeOkYZqZe38QbTVx | Master-enginer (реестр имён Р-Д-009) | ~/dotfiles | инженерный центр, dotfiles |
 | Мастерская Багфикс | ses_eda56e1d3ffeyC6AIk1mwgxw1L | Mechanic | ~/dotfiles | багфикс-цех |
 | Абилити лаб | ses_ecaf0b603ffezygMvp7QG3Iq8h | **Dr.Who** | ~/Projects/ability-lab | лаборатория способностей (переезд 2026-10-19, sessionID не менялся; primary Dr.Who — Р-007, слово владельца 10-19; субагент lab-instrument) |
-| Институт Передовых Технологий (ИПТ) | ses_ecb58b307ffeqrigRxoUEWoXZs | Institute (Р-Д-009) | ~/Projects/OpenCode-Vault | исследования |
+| Институт Внедрения Передовых Технологий (ИПТ) | ses_ecb58b307ffeqrigRxoUEWoXZs | Institute (Р-Д-009) | ~/Projects/OpenCode-Vault | расширен словом владельца 20.12: не только доскональные ресёрчи, но разработка и внедрение передовых технологий; тесный контакт с ХПФ; свой реестр/канал идей через telegram-capture; свои субагенты; уровень — логический и верхнепрограммный (ИЦ — нижнепрограммный/системный; ХПФ — концептуально-эмпирический утилитарный; ЦУ — интеллектуально-межведомственный экосистемный гомеостаз); антихрупкость — с ИЦ |
 | Храм Практической Философии (ХПФ) | ses_ec84b638fffenmF4JQj5a8a2a9 | Philosopher (Р-Д-009) | ~/Projects/OpenCode-Vault | структурные/философские концепты |
 | Центральный Узел (ЦУ, я) | ses_eceb23a71ffeJO9QnFou8VngZC | Hubmaster (Р-Д-009) | ~/Projects/OpenCode-Vault | координация |
 | PermaPark project (смотритель проекта) | ses_ppQHgCrunBWj0 | PermaPark-custodian (слово владельца 2026-12-11, basis: quoted: «PermaPark-custodian - ок»; файл агента `.opencode/agent/permapark-custodian.md`) | ~/Projects/permapark | смотритель коммерческого проекта PermaPark Event's (продвижение пермапарка; инициатор — Ратибор, куратор — Бизнес-школа); ведёт STATE/DECISIONS/work/data; деньги и договорённости — только по слову владельца |
