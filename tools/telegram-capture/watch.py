@@ -137,6 +137,7 @@ async def backlog_pull(client, chat, peer, topic_map: dict[int, str],
     не дублируется). Изъятые помечаются 👍 (ingested).
     """
     from capture import _media_type, _is_processed
+    from telethon.errors import FloodWaitError
     from telethon.tl.functions.messages import SendReactionRequest
     from telethon.tl.types import ReactionEmoji
 
@@ -144,6 +145,7 @@ async def backlog_pull(client, chat, peer, topic_map: dict[int, str],
     name_to_id.setdefault("#General", 1)
     fetch_limit = max(limit * 3, limit + 10)
     total_added = 0
+    mark_allowed = True  # FloodWait → маркировку до следующего старта стоп
     for name in config.TOPIC_NAMES:
         tid = name_to_id.get(name)
         if tid is None:
@@ -168,11 +170,16 @@ async def backlog_pull(client, chat, peer, topic_map: dict[int, str],
             )
             added, total = inbox_queue.append([rec])
             total_added += added
+            if not mark_allowed:
+                continue
             try:
                 await client(SendReactionRequest(
                     peer=peer, msg_id=m.id,
                     reaction=[ReactionEmoji(emoticon=config.EMOJI_MAP["ingested"])],
                 ))
+            except FloodWaitError as fw:
+                mark_allowed = False
+                log.info("backlog: FloodWait %ss — маркировка стоп до след. старта", fw.seconds)
             except Exception as exc:  # noqa: BLE001 — не критично для очереди
                 log.info("backlog: 👍 не поставлен на #%s (%s)", m.id, exc)
         log.info("backlog: %s — %d в очередь", name, len(selected))
