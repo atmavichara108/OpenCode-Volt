@@ -368,3 +368,4 @@ related:
 - **Что сделать, чтобы пакет работал:** добавить featured-ID в конфиг opencode (например
   `deepseek/deepseek-v4.1-flash-1214`, `zai/glm-5.3-flash`); при необходимости жёсткого лимита —
   Token Pass-scoped ключ.
+- 21.12.2026 (решение Ротатора): featured-модели объявлены в конфиге opencode (`zai/glm-5.3` 20×, `deepseek/deepseek-v4.1-flash-1214` 10×); карточки — `01-Reference/model-cards/vercel/`.

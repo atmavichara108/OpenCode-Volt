@@ -162,3 +162,14 @@ DeepSeek V4.1 Flash $0.15/$0.60; Kimi K3.1 Pro $2.00/$10.00; Kimi K3 $3.00/$15.0
   **Token Pass не применяется**; чтобы пакет работал, добавить featured-ID (например `deepseek/deepseek-v4.1-flash-1214`,
   `zai/glm-5.3-flash`).
 - ключ: `VERCEL_API_KEY` через мост `~/dotfiles/tools/provider-keys/`; значение не светится.
+
+### Объявлено в конфиге (21.12.2026, решение Ротатора)
+
+- в `/home/rudra/.config/opencode/opencode.jsonc` (блок `vercel`, коммит dotfiles `6a6c2e7`) добавлены
+  две featured-модели: `zai/glm-5.3` (20×, $100 за $5) и `deepseek/deepseek-v4.1-flash-1214` (10×);
+  обе проверены живой пробой 21.12 (`opencode run` → ответ).
+- по ключу: пока обычный AI Gateway-ключ (Token Pass встаёт первым в цепочку сам); Token Pass-scoped
+  ключ (жёсткий предел без фолбэка на credits) — на решение владельца.
+- ротатор внёс поле Token Pass в свою запись vercel (`/home/rudra/Projects/OpenCode-Vault/tools/key-rotator/providers.json`, коммит `08230162`).
+- карточки моделей: `01-Reference/model-cards/vercel/zai__glm-5.3.md`,
+  `01-Reference/model-cards/vercel/deepseek__deepseek-v4.1-flash-1214.md`.
