@@ -45,6 +45,10 @@ CHECKS: dict[str, list[tuple[str, str, str]]] = {
     "APP-005": [
         ("file", str(HOME / "Applications/LM-Studio-0.4.0-18-x64.AppImage"), "present"),
     ],
+    "APP-009": [
+        ("file", str(HOME / ".local/bin/tuios"), "present"),
+        ("version", str(HOME / ".local/bin/tuios"), "0.13.3"),
+    ],
 }
 
 
@@ -94,6 +98,10 @@ def rows() -> list[dict[str, str]]:
 def run(kind: str, arg: str) -> str:
     if kind == "file":
         return "present" if Path(arg).exists() else "missing"
+    if kind == "version":
+        p = subprocess.run([arg, "--version"], capture_output=True, text=True)
+        m = re.search(r"version\s+(\d+\.\d+\.\d+)", p.stdout + p.stderr)
+        return m.group(1) if m else "unknown"
     if kind == "pacman":
         p = subprocess.run(["pacman", "-Q", arg], capture_output=True, text=True)
         return p.stdout.strip().split(" ")[-1] if p.returncode == 0 else "absent"
