@@ -2,7 +2,7 @@
 type: Registry
 title: "Реестр идей канала telegram-capture (ИПТ)"
 description: "Свой реестр ИПТ по идеям, приходящим из канала telegram-capture: запись, статус, evidence, решение."
-timestamp: 2026-12-20
+timestamp: 2026-12-21
 owner: ИПТ (Институт Внедрения Передовых Технологий)
 source-tool: tools/telegram-capture/
 ---
@@ -52,7 +52,11 @@ telegram-captur — тебе нужно его изучить… посмотр�
 
 | ID | Дата поста | Тема | Источник (link / message_id) | Идея (дословно) | Категория | Статус | План / evidence | Решение |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | *(пусто — наполняется по мере приёма)* | — | — | — | — |
+| TI-997 | 2026-12-20 | Вайб | [t.me/inbox_tools/997](https://t.me/inbox_tools/997) (message_id 997) | «Google представила новый открытый плагин для ИИ-агентов, которые пишут код. https://github.com/google/elephant-goldfish-model» | vibeos (classify high) | candidate | G3: репозиторий открывается (HTTP 200); данные GitHub: 27 789 звёзд, Apache-2.0, Python, создан 2026-09-13, последний push 2026-12-20; README: EGM — плагин для агентов: «Elephant» держит контекст и пишет спек, «Goldfish»-ревьюеры читают его без прежнего контекста. G4 план: прогнать один наш документ (спеку/дизайн) по схеме elephant → goldfish; критерий: ≥1 неоговорённое допущение или PASS с перечнем; зона ИПТ; риск: время/накладные расходы. | кандидат: план на пробу |
+| TI-994 | 2026-12-20 | Вайб | [t.me/inbox_tools/994](https://t.me/inbox_tools/994) (message_id 994) | «**stealth-browser-mcp** — сервер MCP (Model Context Protocol), предоставляющий AI-агентам возможность автоматизировать браузер с функциями обхода антибот-систем…» | vibeos (classify high) | rejected | G3: репозиторий 200; данные GitHub: 3 447 звёзд, MIT, Python; описание «Stealth browser automation for AI agents over MCP…». G4: обход антибот-систем — вне наших правил (риск); аналогом уже есть `tools/playwright-browser`. | не внедряем — обход защит + дубль |
+| TI-993 | 2026-12-20 | Вайб | [t.me/inbox_tools/993](https://t.me/inbox_tools/993) (message_id 993) | «**Alexandrie** — саморазвёртываемая, открытая платформа для управления знаниями… Markdown, LaTeX, диаграммы, PWA… OIDC/SSO» | vibeos (classify high) | rejected | G3: репозиторий 200; данные GitHub: 4 033 звёзд, MIT, TypeScript. G4: наш волт — на Obsidian; переезд — большой проект без выигрыша. | не внедряем — дубль (Obsidian) |
+| TI-988 | 2026-12-20 | Смарт | [t.me/inbox_tools/988](https://t.me/inbox_tools/988) (message_id 988) | «**chegou** — инструмент для передачи файлов между телефоном и компьютером через локальную сеть… по QR-коду» | new (classify high) | rejected | G3: репозиторий 200; данные GitHub: 54 звезды, MIT, JavaScript, последний push 2026-10-27. G4: передача телефон↔ПК уже есть через Telegram (tg-брокер) и почту Корабля. | не внедряем — дубль имеющихся каналов |
+| TI-986 | 2026-12-20 | Графика | [t.me/inbox_tools/986](https://t.me/inbox_tools/986) (message_id 986) | «**Animator** — инструмент, который автоматически создает озвученные видео в стиле рисованной анимации на основе текстового запроса…» | unknown (classify low) | rejected | G3: репозиторий 200; данные GitHub: 312 звёзд, Python, **лицензия не указана** (license null). G4: нет лицензии — брать нельзя; требует ли внешних API — не проверено; прямой задачи у Корабля нет. | не внедряем — нет лицензии |
 
 ## Связанные
 

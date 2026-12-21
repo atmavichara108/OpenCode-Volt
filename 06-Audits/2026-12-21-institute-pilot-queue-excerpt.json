@@ -1,0 +1,72 @@
+[
+ {
+  "message_id": 997,
+  "topic": "Вайб",
+  "date": "2026-12-20T17:08:24+00:00",
+  "link": "https://t.me/inbox_tools/997",
+  "text": "Google представила новый открытый плагин для ИИ-агентов, которые пишут код. \n\nhttps://github.com/google/elephant-goldfish-model\n\nДевиз проекта: \n«Проектируй с памятью слона, проверяй с памятью золотой рыбки».\n\n 🐘🐘🐘",
+  "classified": {
+   "category": "vibeos",
+   "confidence": "high",
+   "unknown": false,
+   "classifier_version": "3a5641886d9b",
+   "classified_at": "2026-12-20T22:24:53.925228+00:00"
+  }
+ },
+ {
+  "message_id": 994,
+  "topic": "Вайб",
+  "date": "2026-12-20T16:59:34+00:00",
+  "link": "https://t.me/inbox_tools/994",
+  "text": "**stealth-browser-mcp**\n\nЭтот инструмент представляет собой сервер MCP, предоставляющий AI-агентам возможность автоматизировать браузер с функциями обхода антибот-систем.\n\nОн поддерживает 97 инструментов, включая навигацию, сетевые перехваты, извлечение DOM и точное клонирование пользовательского интерфейса.\n\nБлагодаря интеграции с Chrome DevTools Protocol и FastMCP, обеспечивает высокую степень незаметности при взаимодействии с веб-ресурсами.\n\nLang: Python\nhttps://github.com/vibheksoni/stealth-browser-mcp\n================\n👁 [News](https://t.me/black_triangle_tg) | 👁 [Soft](https://t.me/open_source_friend) | 👁 [Gear](https://t.me/AliExpress_Hacker) | 👁 [Links](https://t.me/open_q)",
+  "classified": {
+   "category": "vibeos",
+   "confidence": "high",
+   "unknown": false,
+   "classifier_version": "3a5641886d9b",
+   "classified_at": "2026-12-20T22:24:53.925228+00:00"
+  }
+ },
+ {
+  "message_id": 993,
+  "topic": "Вайб",
+  "date": "2026-12-20T16:59:09+00:00",
+  "link": "https://t.me/inbox_tools/993",
+  "text": "**Alexandrie**\n\nЭто саморазвёртываемая, открытая платформа для управления знаниями, предназначенная для команд и индивидуальных пользователей.\n\nОна предлагает расширенный Markdown-редактор с поддержкой LaTeX, интерактивных диаграмм и управления фрагментами кода.\n\nПлатформа поддерживает офлайн-доступ через прогрессивное веб-приложение (PWA) и обеспечивает синхронизацию данных при подключении к сети.\n\nВозможности включают многопользовательскую архитектуру с командами, рабочими пространствами и категориями, а также интеграцию с OpenID Connect (OIDC) для единого входа (SSO).\n\nLang: Vue\nhttps://github.com/Smaug6739/Alexandrie\n================\n👁 [News](https://max.ru/black_triangle_tg) | 👁 [Soft](https://max.ru/open_source_friend) | 👁 [Hacker](https://max.ru/AliExpress_Hacker)",
+  "classified": {
+   "category": "vibeos",
+   "confidence": "high",
+   "unknown": false,
+   "classifier_version": "3a5641886d9b",
+   "classified_at": "2026-12-20T22:24:53.925228+00:00"
+  }
+ },
+ {
+  "message_id": 988,
+  "topic": "Смарт",
+  "date": "2026-12-20T16:53:27+00:00",
+  "link": "https://t.me/inbox_tools/988",
+  "text": "**chegou**\n\nЭто инструмент для передачи файлов между телефоном и компьютером через локальную сеть с использованием командной строки.\n\nОсновные функции включают отправку и получение фотографий, видео и других файлов между устройствами с помощью одного QR-кода.\n\nПрограмма поддерживает работу на различных платформах, включая Android и iOS, и не требует установки дополнительных приложений на телефоне.\n\nLang: JavaScript\nhttps://github.com/zrdep/chegou\n================\nПоддержать канал можно на [Boosty](https://boosty.to/triangle_black)👁",
+  "classified": {
+   "category": "new",
+   "confidence": "high",
+   "unknown": false,
+   "classifier_version": "3a5641886d9b",
+   "classified_at": "2026-12-20T22:24:53.925228+00:00"
+  }
+ },
+ {
+  "message_id": 986,
+  "topic": "Графика",
+  "date": "2026-12-20T16:48:14+00:00",
+  "link": "https://t.me/inbox_tools/986",
+  "text": "**Animator**\n\nЭто инструмент, который автоматически создает озвученные видео в стиле рисованной анимации на основе текстового запроса.\n\nОн генерирует сценарий, рисует сцены, записывает озвучку и анимирует иконки в соответствии с произносимыми предложениями.\n\nПример команды: `python -m animator --prompt \"Как летают самолеты?\" -o plane.mp4` создаст видео с объяснением принципов полета самолетов.\n\nПроцесс создания 4–5 сцен занимает около минуты.\n\nLang: Python\nhttps://github.com/ashishjamarkattel/Animator\n================\n👁 [News](https://max.ru/black_triangle_tg) | 👁 [Soft](https://max.ru/open_source_friend) | 👁 [Hacker](https://max.ru/AliExpress_Hacker)",
+  "classified": {
+   "category": "unknown",
+   "confidence": "low",
+   "unknown": true,
+   "classifier_version": "3a5641886d9b",
+   "classified_at": "2026-12-20T22:24:53.925228+00:00"
+  }
+ }
+]
