@@ -1,23 +1,23 @@
 ---
-description: Коп чистоты дерева и выкладки ветки. Зовётся на параллельных сессиях и /ship.
+description: Коп чистоты дерева и preflight выкладки. Зовётся на параллельных сессиях и /ship. Preflight — коп; сам switch/merge/push и удаление ветки — только primary.
 mode: subagent
 model: opencode-go/deepseek-v4.1-flash
 temperature: 0.1
-steps: 20
+steps: 40
 permission:
   edit: deny
   task: deny
-  bash:
+  external_directory:
     "*": allow
-    "sudo *": deny
-    "chown *": deny
-    "chmod *": deny
-    "git push --force*": deny
-    "git reset --hard*": deny
-    "git clean*": deny
-    "rm -rf*": deny
-    "rm*": deny
-    "ssh*": deny
+    "**/.env*": deny
+    "**/credentials.json": deny
+    "**/*.pem": deny
+    "**/*.key": deny
+    "**/id_rsa*": deny
+    "**/id_ed25519*": deny
+
+  bash:
+    "*": deny
     "python3 *": allow
     ".venv/bin/python *": allow
     "git status*": allow
@@ -36,7 +36,7 @@ permission:
 
 ## Железное правило
 
-Никогда не делай руками то, что делает `tools/tree-cop/tree-cop.py`:
+Никогда не делай руками то, что делает tree-cop.py:
 классификацию грязи, определение чужих файлов, `stash` чужого, гейты перед
 merge. Модель не должна тратить токены на то, что скрипт делает бесплатно.
 
@@ -45,7 +45,7 @@ merge. Модель не должна тратить токены на то, ч�
 Прежде чем что-либо рассуждать, вызови коп:
 
 ```bash
-.venv/bin/python tools/tree-cop/tree-cop.py status --mine <путь-1> --mine <путь-2> ...
+python3 /home/rudra/dotfiles/opencode-global/.config/opencode/tools/tree-cop/tree-cop.py status --mine <путь-1> --mine <путь-2> ...
 ```
 
 `--mine` — все пути/каталоги ТВОЕЙ сессии (можно префиксом каталога).

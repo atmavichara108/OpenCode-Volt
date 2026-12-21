@@ -3,7 +3,7 @@ description: "Отдел «Приложений» (Apps-dev) — primary пот�
 mode: primary
 model: opencode-go/deepseek-v4.1-flash
 temperature: 0.2
-steps: 30
+steps: 60
 permission:
   task: ask
   doom_loop: ask

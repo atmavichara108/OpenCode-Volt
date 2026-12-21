@@ -3,7 +3,7 @@ description: "Отдел «Движков» (Engine-keeper) — primary подк
 mode: primary
 model: opencode-go/deepseek-v4.1-flash
 temperature: 0.2
-steps: 30
+steps: 60
 permission:
   doom_loop: ask
   external_directory:
