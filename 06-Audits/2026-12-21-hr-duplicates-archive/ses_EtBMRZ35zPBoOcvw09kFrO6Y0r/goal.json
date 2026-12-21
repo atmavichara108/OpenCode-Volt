@@ -1,0 +1,46 @@
+{
+  "objective": "Отдел Рекрутинга: набор рабочих и бригад под объекты подрядчиков, квалификация, вахты, развитие подходов (слово владельца 21.12, спека b96b4a7)",
+  "criteria": [
+    "ящик ship-mail прочитан первым шагом хода",
+    "состояние из goal.py next и файлов зоны docs/projects/vakhta-*, docs/playbooks/",
+    "переписка с людьми через Офис HR до мандата на самостоятельный контур",
+    "приёмка по диску: команда/файл/коммит, отчёт Смотрителю HR"
+  ],
+  "kill": "владелец/Смотритель HR снимает отдел или меняет зону",
+  "kill_author": "Смотритель HR (hr-uas-agents-specs-1221)",
+  "wip": "один активный",
+  "status": "active",
+  "created_at": "2026-12-21T11:22:08Z",
+  "evidence": [],
+  "updated_at": "2026-12-21T15:01:29Z",
+  "wip_session": "ses_EtBMRZ35zPBoOcvw09kFrO6Y0r",
+  "previous": [
+    {
+      "objective": "Отдел Рекрутинга: набор рабочих и бригад под объекты подрядчиков, квалификация, вахты, развитие подходов (слово владельца 21.12, спека b96b4a7)",
+      "status": "active",
+      "close": null,
+      "at": "2026-12-21T11:22:08Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "старт отдела: прочитать AGENTS.md и spec, подтвердить готовность Смотрителю HR",
+      "status": "blocked",
+      "owner": "ses_EtBMRZ35zPBoOcvw09kFrO6Y0r",
+      "evidence": "",
+      "reason": "Письмо-подтверждение Смотрителю HR не уходит: ship-mail send rc=4, sender ses_EtBMRZ35zPBoOcvw09kFrO6Y0r отсутствует в peer-registry (INC-18). Чтение AGENTS.md/spec выполнено; править волт-реестр до мандата не имею права — нужна регистрация ячейки отдела УАС/Смотрителем.",
+      "tier": "general",
+      "tier_source": "fallback",
+      "needs_tools": false,
+      "context_heavy": false,
+      "min_context": 0,
+      "no_vision": false,
+      "model": "",
+      "model_history": [],
+      "created_at": "2026-12-21T11:22:30Z",
+      "updated_at": "2026-12-21T15:01:29Z",
+      "classifier_model": ""
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "objective": "Отдел B2B-менеджмента: поиск и квалификация ЛПР, переписка в А/Б с владельцем, воронка сделок и передача клиенту (слово владельца 21.12, спека b96b4a7)",
+  "criteria": [
+    "ящик ship-mail прочитан первым шагом хода",
+    "состояние из goal.py next и файлов docs/projects/b2b-leadgen-*, data-private/b2b-leadgen-*",
+    "А/Б-разметка касаний по источнику агент/владелец в общем реестре",
+    "follow-up 2→5→стоп, анти-бан 8–10/день, гейт Control-top до публикации"
+  ],
+  "kill": "владелец/Смотритель HR снимает А/Б или отдел",
+  "kill_author": "Смотритель HR (hr-uas-agents-specs-1221)",
+  "wip": "один активный",
+  "status": "active",
+  "created_at": "2026-12-21T11:22:08Z",
+  "evidence": [],
+  "updated_at": "2026-12-21T17:37:30Z",
+  "wip_session": "ses_1ZDhPSjDJh1JuuTGiOjJR2HaCN",
+  "previous": [
+    {
+      "objective": "Отдел B2B-менеджмента: поиск и квалификация ЛПР, переписка в А/Б с владельцем, воронка сделок и передача клиенту (слово владельца 21.12, спека b96b4a7)",
+      "status": "active",
+      "close": null,
+      "at": "2026-12-21T11:22:08Z"
+    }
+  ],
+  "items": [
+    {
+      "id": "i1",
+      "text": "старт отдела: прочитать AGENTS.md и spec, подтвердить готовность Смотрителю HR",
+      "status": "blocked",
+      "owner": "ses_1ZDhPSjDJh1JuuTGiOjJR2HaCN",
+      "evidence": "",
+      "reason": "AGENTS.md, .opencode/agents/b2b-hr.md и docs/dev/agents-specs-new-departments-2026-12.md прочитаны; ship-mail inbox: unread 0; готовность и зона (B2B-лидогенерация, ЛПР, А/Б-переписка, воронка, follow-up, передача клиенту) подтверждены. Блокер отправки Смотрителю HR: ship-mail send --to ses_f0861c5c8ffeLEiG4jYqG1ij3z --from ses_1ZDhPSjDJh1JuuTGiOjJR2HaCN rc=4 — sender not in peer-registry (INC-18); в рабочем checkout волта 04-Memory/peer-registry.md и snapshot строки нет (0 совпадений). Строка подготовлена УАС в worktree hr-agents-registry-1221, но не закоммичена — вне моей зоны; до мандата Смотрителя HR файлы не меняю. Дополнительно: сессия пока на агенте allismaya (привязка к b2b-hr — зона УАС).",
+      "tier": "general",
+      "tier_source": "fallback",
+      "needs_tools": false,
+      "context_heavy": false,
+      "min_context": 0,
+      "no_vision": false,
+      "model": "",
+      "model_history": [],
+      "created_at": "2026-12-21T11:22:30Z",
+      "updated_at": "2026-12-21T17:37:30Z",
+      "classifier_model": ""
+    }
+  ]
+}
