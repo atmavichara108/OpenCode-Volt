@@ -29,7 +29,7 @@ allowed_roles: []
 - контекст: **1 048 576**; max_tokens: **262 144**
 - tags: `implicit-caching`, `reasoning`, `structured-output`, `tool-use`, `vision`, `open-weights`, `file-input`
 - цена: каталог Vercel (21.12.2026) — вход **$0.25/1M**, выход **$1.00/1M**, cache read $0.005/1M;
-  docs Token Pass list price — $0.15 / $0.60 [расхождение — проверить, по какой цене спишет Token Pass]
+  docs Token Pass list price — $0.15 / $0.60 [расхождение — проверить по фактическому списанию: usage-выписка после первых рабочих дней на пакете, сверка Ротатора]
 - объявлена в конфиге opencode (блок `vercel`, коммит dotfiles `6a6c2e7`, 21.12.2026); проба 21.12 — отвечает.
 
 ## Статус

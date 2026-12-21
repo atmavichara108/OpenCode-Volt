@@ -512,3 +512,8 @@ Append-only журнал проверок по §6 процедуры («про�
 - Ротатор (`6a6c2e7` dotfiles, `08230162` волт) объявил в конфиге opencode (`vercel`) две featured-модели: `zai/glm-5.3` (20×) и `deepseek/deepseek-v4.1-flash-1214` (10×); обе проверены живой пробой. Ключ — пока обычный (scoped-ключ — решение владельца).
 - Проверено по конфигу на диске: блок vercel содержит google/gemini-2.5-flash-lite, zai/glm-5.3, deepseek/deepseek-v4.1-flash-1214.
 - Заведены карточки: `01-Reference/model-cards/vercel/zai__glm-5.3.md` (ctx 1 000 000, in $1.40/out $4.40, reasoning/tool-use/structured-output/open-weights), `01-Reference/model-cards/vercel/deepseek__deepseek-v4.1-flash-1214.md` (ctx 1 048 576, max_tokens 262 144; каталог $0.25/$1.00 vs docs Token Pass list $0.15/$0.60 — расхождение на проверку). Provider card и запись в vendors.md обновлены.
+
+### 2026-12-21 (21:22) — Ротатор принял карточки; бенч официально на паузе (Р-124), scoped-ключ — за владельцем
+- Ротатор (`f999b2ef7c60`): карточки `zai__glm-5.3` и `deepseek__deepseek-v4.1-flash-1214` приняты; расхождение цены отмечено как «проверить по фактическому списанию» (usage-выписка после первых рабочих дней — сверка Ротатора).
+- **Бенч featured-кандидатов НЕ запускаю:** switch-bench на паузе по слову владельца 17.12 (Р-124, «вырубай… до моих распоряжений»). Числа — только по слову владельца.
+- Решение по scoped-ключу — за владельцем (жёсткий предел 429/403 vs фолбэк на AI Gateway credits).
