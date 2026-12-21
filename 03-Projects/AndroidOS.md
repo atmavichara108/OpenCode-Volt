@@ -3,12 +3,14 @@ type: project
 repo: /home/rudra/Projects/AndroidOS
 spec-home: /home/rudra/Projects/AndroidOS/docs/specs/
 kind: umbrella / mobile / ecosystem
-status: planning
+status: "active, временно на паузе (2026-12-21; слово владельца)"
 stack: Android / Kotlin (to validate) / OpenCode / offline-first data
 timestamp: 2026-10-29
 ---
 
 # AndroidOS — модульная персональная ОС
+
+> **Слово владельца 21.12.2026 (basis: quoted):** AndroidOS — активный проект, временно на паузе (не заморожен). Проект внедрения агентских приложений, расширения возможностей смартфона владельца и интеграции его с Кораблём. Отдел «Приложений» — куратор по всем приложениям, в том числе и Android, но НЕ куратор над самим AndroidOS (это контур Корабля); владелец работает над ним только в M Code, используя M Code как бета-тестер; M Code — движок (сленг Корабля) и относится к Отделу «Движков». Сейчас нет времени/сильного приоритета; владелец найдёт время. См. Р-128.
 
 > **Статус:** planning. Это umbrella-проект и архитектурная граница, а не утверждение, что модули уже реализованы.
 > **Связано:** [[rudra-phone]], [[rudra-ai]], [[dotfiles]], [[ChaT]], [[06-Audits/2026-08-22-androidos-open-source-first]], [[06-Audits/2026-08-22-androidos-pa-mvp-architecture-adr]], [[06-Audits/2026-08-28-androidos-coordination-bridge-spec]], [[user-profile-contract]], [[TASKS]]

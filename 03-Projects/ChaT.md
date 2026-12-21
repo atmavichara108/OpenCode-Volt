@@ -3,6 +3,7 @@ type: project
 repo: /home/rudra/Projects/ChaT
 spec-home: /home/rudra/Projects/ChaT/docs/specs/
 kind: knowledge-operations
+status: "frozen (2026-12-21; слово владельца: до весомого релевантного чайному пути предложения коммерческой или волонтёрской активности; волонтёрская — с отдачей)"
 stack: Markdown / Obsidian / OpenCode
 description: Новая территория, документируемая через интервью и knowledge-operations; старый ChaT/Notion учитывается только как legacy-источник концепций.
 ---
@@ -11,7 +12,7 @@ description: Новая территория, документируемая ч�
 > Новая территория и её контекст собираются через интервью. Старый ChaT/Notion — legacy-референс, не модель текущего проекта.
 > Профиль пользователя: [[user-profile-contract]]. ChaT — first-class consumer: читает минимальный scoped context для интервью, решений и операций, а durable user-level изменения предлагает через global `profile-governor`. Каноническая запись только после явного approval; факты и provenance остаются в регистрах ChaT, без второй копии профиля и без auto-sync.
 
-**Статус:** planning
+**Статус:** frozen (заморожен словом владельца 21.12.2026). Условие разморозки (basis: quoted): «весомое релевантное чайному пути предложение коммерческой или волонтёрской активностью но с отдачей если волонтёрская». См. реестр режимов `chat-freeze-1221`.
 
 ## Profile integration
 
