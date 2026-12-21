@@ -861,6 +861,23 @@
       "source": "живой каталог 2026-11-14",
       "skip": "managed",
       "notes": "0 моделей в /api/model до авторизации аккаунта; Auto pool опционален (2.2.7, PR выбор в пикере)"
+    },
+    "a6api": {
+      "display_name": "a6api (GPT free, daily check-in)",
+      "endpoint": "https://a6api666.top/v1",
+      "endpoints": [
+        "https://a6api666.top/v1"
+      ],
+      "env": "A6API_API_KEY",
+      "auth_id": "a6api",
+      "transport": "openai",
+      "roles": [
+        "general",
+        "coding"
+      ],
+      "priority": 40,
+      "source": "слово владельца 21.12 (кабинет https://a6api.cc/#/console/dashboard)",
+      "notes": "Временный бесплатный провайдер (акция до весны): модель gpt-6.2-sol, 100 запросов/день. ЕЖЕДНЕВНО перед работой: страница Free Tokens → Check in → ещё раз Check in → слайдер-капча → «Today's free models are unlocked», ключ там же. Без отметки ключ отвечает 403 free_token_checkin_required. Отметка слетает 19:00 МСК (полночь по Пекину), ключ тот же."
     }
   }
 }
