@@ -35,6 +35,12 @@ tags: [engines, mcode, version-pin, отдел-движков]
   sha256 `5be5fac999c935237c6d73dd77ac30299c716f58402f99ab680f743a0a669367`, размер 298 894 439 B,
   build-stamp `version: 1.5.49, channel: prod, commit: 16878e6a…`, построена 2026-10-30,
   апрув владельца 2026-10-31 (письмо ЦУ ref engines-apply-approved).
+- **Канонический канал сборок (найден ИЦ 24.12, коммит ниже):** сайт
+  `https://mcode-agent.vercel.app/assets/downloads.json` отдаёт манифест
+  (текущая версия + `releaseUrl`), файлы лежат в публичных GitHub Releases
+  `https://github.com/leoerdman/mcode-releases` (asset.digest содержит sha256 —
+  сверяется при загрузке). Путь скачивания — через ИЦ (HTTP-прокси, канон загрузок).
+  Репозиторий `UltraDeepAutomation/M-Code` — приватный, не источник.
 - Второй источник: TG-группа бета-тестирования «Beta Test | M Code | М Код»
   (адрес `-1004383334504`, профиль `portal`). Файлы >20 МБ брокер не тянет —
   скачивание на хост делает ИЦ по запросу ЦУ. Контрольной суммы в постах группы нет:
