@@ -27,14 +27,11 @@ tags: [engines, mcode, version-pin, отдел-движков]
   размер 159 657 159 B — **используется как справочный пин, не является целевым для наката M Code**.
 - Фактический источник M Code: бета-канал **M Code prod**, TG-группа «Beta Test | M Code | М Код»
   (адрес `-1004383334504`, профиль `portal`; передача файла — через ИЦ, брокер ограничен 20 МБ).
-  Применённая версия: **mcode-desktop-1.7.26-prod-linux-x86_64.AppImage**
-  sha256 `048c3e10b0d8127fb0b140276e14c90b2874cc6861aefaf655738104931286ad`, размер 304 162 785 B,
-  build-stamp из `app.asar`: `InstallationVersion = "1.7.26", InstallationChannel = "prod"`.
-  Апрув владельца: 2026-12-09 («накатывай»). Приёмка PASS (статика) — письмо ЦУ ref `mcode-1726-verdict-pass`.
-- Предыдущая версия (откат-цель): **mcode-desktop-1.5.49-prod-linux-x86_64.AppImage**
-  sha256 `5be5fac999c935237c6d73dd77ac30299c716f58402f99ab680f743a0a669367`, размер 298 894 439 B,
-  build-stamp `version: 1.5.49, channel: prod, commit: 16878e6a…`, построена 2026-10-30,
-  апрув владельца 2026-10-31 (письмо ЦУ ref engines-apply-approved).
+  Применённая версия: **mcode-desktop-1.7.44-prod-linux-x86_64.AppImage**
+  sha256 `e4f93c40f1984d15a216f570ba5caf210d1c3599da1732510f58340de96ad3fb`, размер 304 458 243 B,
+  build-stamp из `app.asar`: `InstallationVersion = "1.7.44", InstallationChannel = "prod"`.
+  Слово владельца 24.12: «я скачал с сайта последнюю версию» + «накатывай»; чистый старт подтверждён по логу.
+- История: 1.7.26 (09.12, накат по слову владельца) и 1.5.49 (01.11) — удалены 24.12 по Р-132 после чистого старта 1.7.44.
 - **Канонический канал сборок (найден ИЦ 24.12, коммит ниже):** сайт
   `https://mcode-agent.vercel.app/assets/downloads.json` отдаёт манифест
   (текущая версия + `releaseUrl`), файлы лежат в публичных GitHub Releases
@@ -63,8 +60,6 @@ tags: [engines, mcode, version-pin, отдел-движков]
 | Файл | sha256 (n/a = не снят) | Размер | mtime | Статус |
 |---|---|---|---|---|
 | `~/Applications/mcode/mcode-desktop-1.7.44-prod-linux-x86_64.AppImage` | e4f93c40f1984d15a216f570ba5caf210d1c3599da1732510f58340de96ad3fb | 304 458 243 | 2026-12-24 11:32 | **живой билд v1.7.44 prod** (скачан владельцем с сайта 24.12; приёмка PASS: ELF 64-bit, build-stamp `InstallationVersion = "1.7.44", InstallationChannel = "prod"`, слои `.opencode`/`.mcode` без изменений; слово владельца «я скачал с сайта последнюю версию» → накат; **чистый старт 24.12 подтверждён по логу** (0 ERROR, WARN только инструментальный mediaAccess; .mcode не тронут — агрегат `a954b471…` совпал со снимком)) |
-| `~/Applications/mcode/mcode-desktop-1.7.26-prod-linux-x86_64.AppImage` | 048c3e10b0d8127fb0b140276e14c90b2874cc6861aefaf655738104931286ad | 304 162 785 | 2026-12-09 16:29 | откат-цель №1 (до чистого первого старта 1.7.44; лаунчер выбирает старшую по sort -V; накат 09.12 по посту id 433 через ИЦ) |
-| `~/Applications/mcode/mcode-desktop-1.5.49-prod-linux-x86_64.AppImage` | 5be5fac999c935237c6d73dd77ac30299c716f58402f99ab680f743a0a669367 | 298 894 439 | 2026-10-31 00:25 | откат-цель №2; по Р-132 (бэкапы не хранить) — удалить после подтверждения чистого старта 1.7.44 |
 
 sha256 снимаются при переносе в канонический путь (кандидат → проверка → пин).
 
