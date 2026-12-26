@@ -61,6 +61,7 @@ PURPOSE = {
     "tsu-synthesis": {"group": "Координация и почта", "what": "Канонизирует слово владельца, ведёт реестр решений, разрешает конфликты канона, принимает пакеты.", "when": "«Зафиксируй моё слово», «есть конфликт решений», «прими работу ведомства».", "who": "все агенты (сверхнавык ЦУ)"},
     "tsu-ministry": {"group": "Координация и почта", "what": "Калибрует ведомство по шести шагам: репозиторий, конвенции, канал, память, реестры, смоук.", "when": "«Создай ведомство», «перенеси в свой репо», «откалибруй адреса».", "who": "все агенты (сверхнавык ЦУ)"},
     "crm-canon": {"group": "Знание и решения", "what": "Вести СРМ по канону: поведение контура, доступы и рутины, применимые к любому инстансу.", "when": "Работа с СРМ-инстансом; цифры и адреса берутся из справочника, не из скилла.", "who": "все агенты"},
+    "book-to-skill": {"group": "Знание и решения", "what": "Превращает книгу или документ в структурированный скилл: фреймворки, модели мышления, приёмы и антипаттерны.", "when": "Нужно изучить документ или применить фреймворки автора; книга/PDF/EPUB/DOCX как вход.", "who": "все агенты"},
     "tg": {"group": "Координация и почта", "what": "Правила работы с Telegram: только через брокер, файл сессии не трогать, лимиты и разрывы.", "when": "Любое чтение или отправка в Telegram.", "who": "все агенты"},
     "tree-hygiene": {"group": "Чистота дерева", "what": "Одна ветка — один сюжет; до смены ветки дерево чистое; чужие правки не двигаются.", "when": "Любая работа с git в репозитории.", "who": "агенты dotfiles"},
     "capture": {"group": "Знание и решения", "what": "Достаёт посты из Telegram-группы по теме и раскладывает их по меткам.", "when": "«Достань посты», «что нового в теме X», «заскрапи Telegram».", "who": "агенты волта"},
@@ -86,6 +87,18 @@ def sh(args):
         return ""
 
 
+DOTFILES = "/home/rudra/dotfiles"
+
+
+def dotfiles_bytes(rel):
+    """Файл dotfiles: сначала диск, потом основная ветка. Дерево часто отстаёт."""
+    disk = Path(DOTFILES) / rel
+    if disk.exists():
+        return disk.read_bytes()
+    r = subprocess.run(["git", "-C", DOTFILES, "show", "origin/main:" + rel], capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout else None
+
+
 def last_commit(layer, name):
     """Последний коммит по файлу — ВСЕГДА из origin/main, не из локального HEAD.
 
@@ -107,9 +120,10 @@ def last_commit(layer, name):
 
 def load_declarations():
     """status / owner / assigned — из declarations.md (держатель Spellmaster)."""
-    if not DECLARATIONS.exists():
+    raw = dotfiles_bytes("docs/skills/declarations.md")
+    if raw is None:
         return {}
-    text = DECLARATIONS.read_text(encoding="utf-8")
+    text = raw.decode("utf-8")
     m = re.search(r"```yaml\n(.*?)```", text, re.S)
     if not m:
         return {}
@@ -121,12 +135,25 @@ def load_declarations():
     return {k: v for k, v in data.items() if isinstance(v, dict)}
 
 
+USAGE_SRC = None
+
+
 def load_usage():
     out = {}
+    global USAGE_SRC
+    USAGE_SRC = None
     usage_file = latest_usage()
-    if usage_file is None:
-        return out
-    for row in csv.DictReader(usage_file.read_text(encoding="utf-8").splitlines()):
+    if usage_file is not None:
+        text = usage_file.read_text(encoding="utf-8")
+        USAGE_SRC = usage_file.name
+    else:
+        names = sh(["git", "-C", DOTFILES, "ls-tree", "--name-only", "origin/main", "docs/skills/"]).splitlines()
+        cands = [n for n in names if n.endswith(".csv") and "/usage-" in n and "dead" not in n]
+        if not cands:
+            return out
+        text = dotfiles_bytes(cands[-1]).decode("utf-8")
+        USAGE_SRC = cands[-1].split("/")[-1] + " (из origin/main)"
+    for row in csv.DictReader(text.splitlines()):
         name = (row.get("skill") or "").strip()
         if not name:
             continue
@@ -147,19 +174,26 @@ def skill_file_description(layer, name):
     return m.group(1).strip().strip('"') if m else None
 
 
-def instrument_in_base_fact(path):
-    """Факт: sha файла на диске == sha того же файла в origin/main (правило Spellmaster)."""
+def instrument_in_base_fact(path, declared_sha):
+    """Факт: версия, записанная в каталоге, лежит в origin/main.
+
+    Проверяем именно версию из каталога (сравниваем её с sha файла в основной
+    ветке), а не файл на диске: рабочее дерево dotfiles часто отстаёт, и тогда
+    проверка «диск == main» давала ложное «каталог отстал» на пустом месте.
+    """
     repo = "/home/rudra/dotfiles"
-    real = os.path.realpath(os.path.expanduser(path))
-    if not os.path.exists(real):
-        return None
-    disk = hashlib.sha256(open(real, "rb").read()).hexdigest()[:12]
-    rel = os.path.relpath(real, repo)
+    rel = os.path.relpath(os.path.realpath(os.path.expanduser(path)), repo)
     r = subprocess.run(["git", "-C", repo, "show", "origin/main:" + rel], capture_output=True)
     if r.returncode != 0:
         return False
-    main = hashlib.sha256(r.stdout).hexdigest()[:12]
-    return disk == main
+    return hashlib.sha256(r.stdout).hexdigest()[:12] == declared_sha
+
+
+def instrument_base_sha(path):
+    repo = "/home/rudra/dotfiles"
+    rel = os.path.relpath(os.path.realpath(os.path.expanduser(path)), repo)
+    r = subprocess.run(["git", "-C", repo, "show", "origin/main:" + rel], capture_output=True)
+    return hashlib.sha256(r.stdout).hexdigest()[:12] if r.returncode == 0 else "—"
 
 
 def agents_by_layer():
@@ -170,7 +204,17 @@ def agents_by_layer():
 
 
 def main():
-    cat = json.loads(CATALOG.read_text(encoding="utf-8"))
+    # Каталог берём из основной ветки dotfiles (это доставленная правда), а не из
+    # рабочего дерева: дерево часто отстаёт, и тогда пульт показывал бы старьё.
+    disk_bytes = CATALOG.read_bytes()
+    disk_sha = hashlib.sha256(disk_bytes).hexdigest()[:12]
+    base = subprocess.run(["git", "-C", "/home/rudra/dotfiles", "show", "origin/main:docs/skills/catalog.json"], capture_output=True)
+    if base.returncode == 0 and base.stdout:
+        cat_bytes = base.stdout
+        cat = json.loads(cat_bytes)
+    else:
+        cat_bytes = disk_bytes
+        cat = json.loads(disk_bytes)
     skills = cat["skills"]
     usage = load_usage()
     decl = load_declarations()
@@ -200,7 +244,6 @@ def main():
     L.append("")
     # Паспорт прогона: без базы «зелёная проверка» ничего не доказывает.
     usage_file = latest_usage()
-    cat_bytes = CATALOG.read_bytes()
     cat_sha = hashlib.sha256(cat_bytes).hexdigest()[:12]
     decl_cnt = len(decl)
     vault_base = sh(["git", "-C", "/home/rudra/Projects/OpenCode-Vault", "rev-parse", "--short", "origin/main"]) or "—"
@@ -213,12 +256,13 @@ def main():
     mr = subprocess.run(["git", "-C", "/home/rudra/dotfiles", "show", "origin/main:docs/skills/catalog.json"], capture_output=True)
     main_sha = hashlib.sha256(mr.stdout).hexdigest()[:12] if mr.returncode == 0 else None
     if main_sha is None:
-        L.append("| Каталог в базе | не прочитать origin/main (нет fetch?) |")
+        L.append("| Источник каталога | не прочитать `origin/main` — взято с диска |")
     elif main_sha == cat_sha:
-        L.append("| Каталог в базе | да — совпадает с `origin/main` (`%s`) |" % main_sha)
+        L.append("| Источник каталога | `origin/main` dotfiles, sha/12 `%s` |" % main_sha)
     else:
-        L.append("| Каталог в базе | **нет** — на диске `%s`, в `origin/main` `%s`; сборка ещё не влита (пульт прочитал диск) |" % (cat_sha, main_sha))
-    L.append("| Вызовы | `%s` |" % (usage_file.name if usage_file else "нет файла"))
+        L.append("| Источник каталога | диск (`%s`) — `origin/main` отдал другое (`%s`) |" % (cat_sha, main_sha))
+    L.append("| Каталог на диске | %s |" % ("совпадает с базой" if disk_sha == cat_sha else "отстаёт: диск `%s`, база `%s` (рабочее дерево не подтянуто)" % (disk_sha, cat_sha)))
+    L.append("| Вызовы | `%s` |" % (USAGE_SRC or "нет файла"))
     L.append("| Декларации | `declarations.md`, объявлений %d из %d |" % (decl_cnt, len(skills)))
     L.append("| База на момент сборки | `origin/main` = `%s` |" % vault_base)
     cur = sh(["git", "-C", "/home/rudra/Projects/OpenCode-Vault", "rev-parse", "--short", "origin/main"]) or "—"
@@ -377,7 +421,7 @@ def main():
         L.append("| Прибор | Путь | Роль | sha/12 | В базе (каталог) | Факт по sha |")
         L.append("|---|---|---|---|---|---|")
         for it in items:
-            fact = instrument_in_base_fact(it.get("path", ""))
+            fact = instrument_in_base_fact(it.get("path", ""), it.get("sha256_12", ""))
             L.append("| **%s** | `%s` | %s | `%s` | %s | %s |" % (
                 it.get("name", "—"), it.get("path", "—"), it.get("role", "—"),
                 it.get("sha256_12", "—"), "да" if it.get("in_base") else "нет",
@@ -387,15 +431,15 @@ def main():
         L.append("")
         stale = []
         for it in items:
-            fact = instrument_in_base_fact(it.get("path", ""))
-            if fact is not None and bool(it.get("in_base")) != fact:
-                stale.append((it.get("name"), bool(it.get("in_base")), fact))
+            fact = instrument_in_base_fact(it.get("path", ""), it.get("sha256_12", ""))
+            if bool(it.get("in_base")) != fact:
+                stale.append((it.get("name"), it.get("sha256_12", "—"), instrument_base_sha(it.get("path", ""))))
         if stale:
-            L.append("**Сверка «В базе» с фактом по sha:** каталог отстал — " + "; ".join(
-                "%s: каталог %s, факт %s" % (n, "да" if a else "нет", "да" if f else "нет") for n, a, f in stale
-            ) + ". Нужна пересборка каталога (зона ИЦ/Spellmaster); пульт только показывает поле, сам его не правит.")
+            L.append("**Сверка с базой:** каталог объявляет версии, которых в `origin/main` нет — " + "; ".join(
+                "%s: каталог `%s`, база `%s`" % (n, d, b) for n, d, b in stale
+            ) + ". Это зона ИЦ/Spellmaster (пересборка каталога); пульт только показывает, сам не правит.")
         else:
-            L.append("**Сверка «В базе» с фактом по sha:** у всех приборов колонка совпадает с фактом (sha диска == sha origin/main).")
+            L.append("**Сверка с базой:** у всех девяти приборов версия из каталога найдена в `origin/main` — колонки совпадают.")
         L.append("")
 
     L.append("## 8. Полная таблица: все %d на одном экране" % len(skills))
