@@ -48,6 +48,8 @@ timestamp: 2026-12-17
 
 ## OpenCode
 
+- **2026-12-26 Плагины грузятся сканированием каталога, не путём из `plugin[]`** (источник: документация ECC `.opencode/README.md:253-262`, коммит `88e768f…`; сверено нашим флотом). OpenCode 2.x не принимает сконфигурированный путь файла в `plugin[]` — логает «configured plugin path must be a directory» и скипает. Повторный экспорт определения из barrel-файла = «Duplicate plugin ID»: каждый вход после первого помечается failed. Наша сверка 26.12: 21 плагин в `~/.config/opencode/plugins/` грузится сканированием, `plugin[]` в глобальном конфиге закомментирован. Следствие для наших плагинов: один каталог = один ID определения на файл, barrel не должен реэкспортировать определения. Полный разбор: `06-Audits/2026-12-26-institute-ecc-research.md`.
+
 - **2026-10-07 JustDoWork (justwoker) DEGRADED (non-stream-only):** anthropic-путь
   `/v1/messages` работает **только без стрима** (HTTP 200, корректный JSON).
   Со `stream: true` шлюз отдаёт только `message_start/delta/stop` — события
