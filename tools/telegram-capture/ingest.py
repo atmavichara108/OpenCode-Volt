@@ -208,6 +208,63 @@ def classify_new(batch_id: str, now_iso: str, queue_path: Path | None = None,
 
 # --- Health ------------------------------------------------------------------
 
+def _awake_since_floor(marker_epoch: float | None) -> float | None:
+    """Конец последнего suspend, случившегося ПОСЛЕ marker_epoch (epoch сек).
+
+    Источник — системный журнал systemd-suspend (строки Finished/resumed).
+    Недоступность журнала или сна позже маркера = None — поведение health
+    не меняется (ложная деградация возможна, но не чинится вслепую).
+    """
+    if marker_epoch is None:
+        return None
+    try:
+        r = subprocess.run(
+            ["journalctl", "-u", "systemd-suspend.service", "-q", "--no-pager",
+             "--since", f"@{int(marker_epoch) - 60}", "-o", "short-iso"],
+            capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    wake = None
+    for line in (r.stdout or "").splitlines():
+        low = line.lower()
+        if "finished" not in low and "resumed" not in low:
+            continue
+        head = line.split(" ", 1)[0]
+        try:
+            e = datetime.fromisoformat(head).timestamp()
+        except ValueError:
+            continue
+        if wake is None or e > wake:
+            wake = e
+    return wake
+
+
+def _iso_epoch(iso_ts: str | None) -> float | None:
+    if not iso_ts:
+        return None
+    try:
+        return datetime.fromisoformat(str(iso_ts)).timestamp()
+    except ValueError:
+        return None
+
+
+def awake_corrected_age(raw_age: float | None, marker_iso: str | None,
+                        now_epoch: float) -> tuple[float | None, float | None]:
+    """Возраст метрики с поправкой на сон машины (ИПТ ipt-tc-suspend-1228).
+
+    После пробуждения настенный возраст читается как застой (814 мин при
+    13,5 ч сна). Если после маркера метрики был suspend — эффективный возраст
+    считается от пробуждения. Возврат: (age, wake_epoch|None).
+    """
+    if raw_age is None:
+        return None, None
+    wake = _awake_since_floor(_iso_epoch(marker_iso))
+    if wake is None:
+        return raw_age, None
+    eff = round(min(raw_age, max(0.0, now_epoch - wake) / 60.0), 2)
+    return eff, wake
+
+
 def watch_status() -> dict:
     """Активность watch.service (systemd --user) + возраст heartbeat-файла."""
     active = "unknown"
@@ -357,11 +414,15 @@ def cmd_run(_args) -> int:
 
 def cmd_health(_args) -> int:
     now = datetime.now(timezone.utc)
+    now_epoch = now.timestamp()
     st = _read_json(state_path()) or {}
-    ingest_age = _age_min(st.get("last_run"), now)
+    ingest_age, ing_wake = awake_corrected_age(
+        _age_min(st.get("last_run"), now), st.get("last_run"), now_epoch)
     queue_total = len(inbox_queue.load())
     w = watch_status()
-    hb_age = _age_min(w["heartbeat_ts"], now)
+    hb_age, hb_wake = awake_corrected_age(
+        _age_min(w["heartbeat_ts"], now),
+        str(w["heartbeat_ts"]) if w.get("heartbeat_ts") else None, now_epoch)
     status, reasons = evaluate_health(w["active"], hb_age, ingest_age, queue_total,
                                       watch_age_min=w.get("active_age_min"))
     line = {
@@ -376,6 +437,14 @@ def cmd_health(_args) -> int:
         "unknown_last": st.get("unknown_last"),
         "reasons": reasons,
     }
+    if ing_wake or hb_wake:
+        # Окно сна видно в строке: деградация после пробуждения погашена
+        line["suspend_corrected"] = {
+            "ingest_wake": (datetime.fromtimestamp(ing_wake, timezone.utc).isoformat()
+                            if ing_wake else None),
+            "heartbeat_wake": (datetime.fromtimestamp(hb_wake, timezone.utc).isoformat()
+                               if hb_wake else None),
+        }
     _append_line(telemetry_path(), line)
     if status == "degraded":
         line["alert"] = _send_alert(now, line)
