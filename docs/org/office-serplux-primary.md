@@ -13,8 +13,8 @@ jurisdiction: >
   зона ИПТ (манифест `docs/org/institute.md`); офис — эксплуатация SERPlux и
   приём внедрений от ИПТ; ИПТ-юрисдикция в офисный манифест не вписывается.
 carrier-sessions: ses_e7936c4f7ffenXVozON2bsu5mk
-agent-file: "канон офиса — Top-man (Р-136; ~/.config/opencode/agent/top-man.md, глобальный слой); живой агент сессии ses_e7936c4f… — serp-office (срез 22.12; переключение — ЦУ); цех — Senior-dev (Р-136, манифест serp-forge)"
-agent-location: глобальный слой (носители Serp-office + Senior-dev)
+agent-file: "канон офиса — Top-man (Р-136; факт на диске: проектный ~/Projects/SSA/products/seo-outreach/.opencode/agent/top-man.md; глобального top-man.md нет — переключение сессии и продуктовые копии — зона ЦУ); живой агент сессии ses_e7936c4f… — serp-office (срез 22.12); цех — Senior-dev (Р-136, глобальный ~/.config/opencode/agent/senior-dev.md, манифест serp-forge); проектного слоя в ~/Projects/serp нет — сверено 2026-11-07"
+agent-location: "канон офиса по Р-136 — Top-man (глобального файла нет, проектный — seo-outreach); фактически: глобальные serp-office.md + senior-dev.md"
 mandate-source: >
   Слово владельца 2026-10-29 (basis: quoted): «нужен примари агент в
   серплюкс. что если перенести top-man из аутрича? в общем вот офис
