@@ -13,7 +13,7 @@ jurisdiction: >
   ХПФ — концептуально-эмпирический утилитарный; ЦУ — интеллектуально-
   межведомственный экосистемный гомеостаз.
 carrier-sessions: ses_ecb58b307ffeqrigRxoUEWoXZs (строка «Институт Внедрения Передовых Технологий (ИПТ)» в peer-registry)
-agent-file: "~/.config/opencode/agent/institute.md (глобальный слой; текущий файл описывает прежнюю исследовательскую роль — приведение к Р-125 на ИПТ/ЦУ)"
+agent-file: "~/.config/opencode/agent/institute.md (глобальный слой; приведён к Р-125 — dotfiles коммит `6d41445`, PR atmavichara108/dotfiles#4)"
 agent-location: глобальный слой
 mandate-source: >
   Слово владельца 2026-10-30 (Р-Д-009) — имя Institute; слово владельца
