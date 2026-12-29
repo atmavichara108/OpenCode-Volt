@@ -9,8 +9,11 @@ jurisdiction: >
   конвейера, контракты модулей (FLAT layout), dry-run гейты, версии схем,
   журналирование, доки/changelog. Роль — копия control-канона top
   (source: control, schema-version: 1), как в seo-outreach.
+  Интерфейс (Р-125, вердикт УАС 29.12): передовые технологии и антихрупкость —
+  зона ИПТ (манифест `docs/org/institute.md`); офис — эксплуатация SERPlux и
+  приём внедрений от ИПТ; ИПТ-юрисдикция в офисный манифест не вписывается.
 carrier-sessions: ses_e7936c4f7ffenXVozON2bsu5mk
-agent-file: "~/.config/opencode/agent/serp-office.md + senior-dev.md (глобальный слой; проектного слоя в ~/Projects/serp нет — сверено 2026-11-07; прежняя запись top-man.md была устаревшей)"
+agent-file: "канон офиса — Top-man (Р-136; ~/.config/opencode/agent/top-man.md, глобальный слой); живой агент сессии ses_e7936c4f… — serp-office (срез 22.12; переключение — ЦУ); цех — Senior-dev (Р-136, манифест serp-forge)"
 agent-location: глобальный слой (носители Serp-office + Senior-dev)
 mandate-source: >
   Слово владельца 2026-10-29 (basis: quoted): «нужен примари агент в
@@ -22,7 +25,7 @@ mandate-source: >
 report-address: ses_eceb23a71ffeJO9QnFou8VngZC
 peer-address: ses_ece7b76c8ffeOkYZqZe38QbTVx
 spec-home: /home/rudra/Projects/serp/docs/specs/
-status: "active, 2026-10-31 (вердикт УАС: Serp-office + Senior-dev созданы в serp, коммит b0de867; красные линии verbatim; было proposed 2026-10-29)"
+status: "active, 2026-12-29 (вердикт УАС по заявке 29.12: ИПТ-часть черновика выделена в отдельный манифест docs/org/institute.md, офисный дополнен интерфейсом с ИПТ; поля агента приведены по Р-136: офисы ведёт Top-man, цеха — Senior-dev; ранее — active 2026-10-31, коммит b0de867)"
 boundaries: >
   Красные линии канона top сохраняются ДОСЛОВНО (именно они — причина
   «не сптыкается», а не права): никогда не читает секреты/креды
