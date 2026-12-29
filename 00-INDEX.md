@@ -37,6 +37,7 @@ timestamp: 2026-09-01
 | prod-monitor | инфраструктура | Prometheus/Python/Bash | — | [[prod-monitor]] | 🟢 planning |
 | rudra-ai | mobile/ai | Kotlin/Jetpack Compose | — | [[rudra-ai]] | 🟢 planning |
 | AndroidOS | umbrella mobile/ecosystem | Android / OpenCode / offline-first | planned | [[AndroidOS]] | 🟢 planning |
+| drevo-mirov | dual-track (3D-платформа + ИИ-агент) | Three.js / LLM / М Код | **custodian** (5 ролей + comms пауза) | [[drevo-mirov]] | 🟡 bootstrap (Stage A+B 29.12, ждёт решений владельца) |
 | recruiting-hr | коммерция | Python / mammoth / markdownify | — | [[recruiting-hr]] | 🟡 bootstrap |
 | mycoriza | домашняя грибная лаборатория (личный) | Markdown / Obsidian | — | [[mycoriza]] | 🟡 стадия C (смотритель Micoriza — УАС) |
 | SSA (control) | портфель / control plane | markdown / git | — | [[SSA]] | 🟡 bootstrap |
