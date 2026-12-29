@@ -8,7 +8,10 @@
            classifier_version, classified_at}
           + мета-строка батча {"_meta": {batch, processed, unknown, failed,
             classifier_version, ts}}.
-  category ∈ dotfiles|serplux|dv-hub|vibeos|new|error|unknown;
+  category ∈ dotfiles|serplux|dv-hub|vibeos|new|duplicate|error|unknown;
+  duplicate = дубль по репо/сигнатуре (unknown=false, confidence=high,
+  формат подтверждён ИПТ ipt-tc-duplicate-ok-1229); error = настоящий сбой
+  классификации.
   unknown=true ⇔ confidence="low"; dotfiles по умолчанию НЕ ставится.
   remove из очереди делает ИПТ после триажа — мы только append.
 

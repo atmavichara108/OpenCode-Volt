@@ -17,6 +17,9 @@
   5. serplux — Docker/SEO/скрапинг/clone-site/DNS/SSL/торговые-терминалы
   6. dotfiles — CLI/terminal/file-manager/system/media/notes/Linux/wallpaper/browser-ext/file-transfer/image-viewer
   7. topic-default — Смарт→new, Вайб→vibeos, ИИ→vibeos, Питонизм→error
+  11. duplicate — дубль по репо/сигнатуре (подавлен детерминированно:
+      unknown=false, confidence=high; формат подтверждён ИПТ
+      ipt-tc-duplicate-ok-1229). Настоящий сбой классификации — error.
   8. final → unknown (не уверен; раньше тихий dotfiles — G2-фикс 21.12)
 """
 import hashlib
@@ -434,7 +437,7 @@ def classify_batch(flat):
     seen_texts = set()
     records = []
     summary = {"dotfiles": 0, "vibeos": 0, "new": 0, "serplux": 0, "dv-hub": 0,
-               "error": 0, "unknown": 0}
+               "error": 0, "duplicate": 0, "unknown": 0}
     topic_counts = {}
 
     for p in flat:
@@ -449,23 +452,28 @@ def classify_batch(flat):
         cat = classify_post(p)
 
         # Дубликат по репо — только если обе копии не-error
+        # 29.12 (формат подтверждён ИПТ, ipt-tc-duplicate-ok-1229): дедуп-бакет
+        # отдельный — category "duplicate" (unknown=false, confidence=high),
+        # настоящий сбой классификации остаётся "error".
         if cat != "error":
             if repo:
                 rk = make_repo_key(repo)
                 if rk in seen_repos:
-                    cat = "error"
+                    cat = "duplicate"
                 else:
                     seen_repos.add(rk)
             # Дубликат по тексту
             sig = text_signature(full)
             if len(sig) > 10 and sig in seen_texts:
-                cat = "error"
+                cat = "duplicate"
             else:
                 seen_texts.add(sig)
 
         # Краткая причина
         if cat == "error":
-            reason = "пусто/дубликат/нерелевантно"
+            reason = "пусто/нерелевантно (сбой классификации)"
+        elif cat == "duplicate":
+            reason = "дубль по репо/сигнатуре (подавлен, ipt-tc-duplicate-ok-1229)"
         elif cat == "new":
             if is_android_app(norm.lower()):
                 reason = "Android-приложение (VibeAndroid)"
