@@ -188,6 +188,9 @@
         "evidence_schema": "3.4",
         "tools_sha": "841f4892b536",
         "note": "зрение подтверждено И до изоляции (10.12), и в ней (11.12, k=3, transport 0) — вердикт не основан на старом замере. Приёмка Кафедры 4ddead4dec2f. attachment true в конфиге (строка 142). fast остаётся исключённым (5,9с при пороге 5с)"
+      },
+      "capabilities": {
+        "attachments": true
       }
     },
     {
@@ -415,6 +418,9 @@
         "status": "confirmed",
         "evidence": "vision_base_02 PASS 3/3 (3 яблока, 4 груши, 7 всего), vision_base_01 PARTIAL (2 таймаута) — объекты и надпись угадать нельзя",
         "source": "кафедра 03cb9258f263"
+      },
+      "capabilities": {
+        "attachments": true
       }
     },
     {
@@ -733,6 +739,9 @@
         "value": 1024000,
         "source": "models.dev stepfun-ai/step-5-preview (limit.context 1024000, limit.input 1024000)",
         "checked": "2026-12-11"
+      },
+      "capabilities": {
+        "attachments": true
       }
     },
     {
