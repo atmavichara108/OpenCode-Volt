@@ -3,7 +3,7 @@ type: Reference
 title: OpenCode Providers — Провайдеры и бесплатные лимиты
 description: "Полный обзор провайдеров OpenCode с бесплатными лимитами. Проверено: 2026-10-07 (+LinaliAPI, AnyModel, JustDoWork updates)"
 tags: [opencode, providers, free-tier, models]
-timestamp: 2026-10-07
+timestamp: 2026-12-09
 ---
 
 # OpenCode Providers — Исследование бесплатных лимитов
@@ -42,6 +42,105 @@ timestamp: 2026-10-07
 [[02-Methods/promo-provider-protocol]].
 
 ---
+
+## Карточки
+
+> Индекс карточек: провайдеры и модели. Карточка — единственное место, где живут
+> операционные данные (статус, лимиты, бенчи, faithfulness, роль). Здесь — только ссылки,
+> без дублирования значений.
+
+### Карточки провайдеров (14)
+
+`01-Reference/provider-cards/`
+
+- [ai-furry-vg](provider-cards/ai-furry-vg.md)
+- [ai-hdd-sb](provider-cards/ai-hdd-sb.md)
+- [amd-radeon](provider-cards/amd-radeon.md)
+- [anymodel](provider-cards/anymodel.md)
+- [htai91](provider-cards/htai91.md)
+- [justwoker](provider-cards/justwoker.md)
+- [linaliapi](provider-cards/linaliapi.md)
+- [modelhub](provider-cards/modelhub.md)
+- [nvidia](provider-cards/nvidia.md)
+- [opencode](provider-cards/opencode.md)
+- [opencode-go](provider-cards/opencode-go.md)
+- [tokenin-my-id](provider-cards/tokenin-my-id.md)
+- [vercel](provider-cards/vercel.md)
+- [zai](provider-cards/zai.md)
+
+### Карточки моделей (44)
+
+Путь: `01-Reference/model-cards/<провайдер>/<модель>.md`. Количество по провайдерам:
+
+| Провайдер | Моделей | Каталог |
+|---|---|---|
+| `amd-radeon` — AMD Radeon Cloud Token Factory | 8 | [model-cards/amd-radeon/](model-cards/amd-radeon/) |
+| `nvidia` — NVIDIA NIM | 9 | [model-cards/nvidia/](model-cards/nvidia/) |
+| `opencode` — OpenCode Zen | 23 | [model-cards/opencode/](model-cards/opencode/) |
+| `opencode-go` — OpenCode Go | 3 | [model-cards/opencode-go/](model-cards/opencode-go/) |
+| `zai` — Z.AI | 1 | [model-cards/zai/](model-cards/zai/) |
+
+**amd-radeon** (8) — AMD Radeon Cloud Token Factory
+
+- [DeepSeek-V4-Flash](model-cards/amd-radeon/DeepSeek-V4-Flash.md)
+- [DeepSeek-V4-Flash-Vision-Exp](model-cards/amd-radeon/DeepSeek-V4-Flash-Vision-Exp.md)
+- [DeepSeek-V4.1-Flash](model-cards/amd-radeon/DeepSeek-V4.1-Flash.md)
+- [GLM-5.3-Flash](model-cards/amd-radeon/GLM-5.3-Flash.md)
+- [Hy4-flash](model-cards/amd-radeon/Hy4-flash.md)
+- [MiMo-V2.6-Flash](model-cards/amd-radeon/MiMo-V2.6-Flash.md)
+- [Qwen4-35B-A3B](model-cards/amd-radeon/Qwen4-35B-A3B.md)
+- [d3](model-cards/amd-radeon/d3.md)
+
+**nvidia** (9) — NVIDIA NIM
+
+- [deepseek-ai/deepseek-v4.1-flash](model-cards/nvidia/deepseek-ai__deepseek-v4.1-flash.md)
+- [meta/muse-glimmer-30b](model-cards/nvidia/meta__muse-glimmer-30b.md)
+- [minimaxai/minimax-m3.1-flash](model-cards/nvidia/minimaxai__minimax-m3.1-flash.md)
+- [moonshotai/kimi-k3](model-cards/nvidia/moonshotai__kimi-k3.md)
+- [moonshotai/kimi-k3.1-pro](model-cards/nvidia/moonshotai__kimi-k3.1-pro.md)
+- [poolside/laguna-xs-2.1](model-cards/nvidia/poolside__laguna-xs-2.1.md)
+- [stepfun-ai/step-5-preview](model-cards/nvidia/stepfun-ai__step-5-preview.md)
+- [z-ai/glm-5.3](model-cards/nvidia/z-ai__glm-5.3.md)
+- [z-ai/glm-5.3-flash](model-cards/nvidia/z-ai__glm-5.3-flash.md)
+
+**opencode** (23) — OpenCode Zen
+
+- [deepseek-v4-flash-free](model-cards/opencode/deepseek-v4-flash-free.md)
+- [deepseek-v4.1-flash-free](model-cards/opencode/deepseek-v4.1-flash-free.md)
+- [fledge-alpha-free](model-cards/opencode/fledge-alpha-free.md)
+- [flint-40b-free](model-cards/opencode/flint-40b-free.md)
+- [glm-5-free](model-cards/opencode/glm-5-free.md)
+- [glm-5.3-flash-free](model-cards/opencode/glm-5.3-flash-free.md)
+- [hy3-preview-free](model-cards/opencode/hy3-preview-free.md)
+- [hy4-flash-free](model-cards/opencode/hy4-flash-free.md)
+- [laguna-s-2.1-free](model-cards/opencode/laguna-s-2.1-free.md)
+- [ling-3.0-flash-free](model-cards/opencode/ling-3.0-flash-free.md)
+- [ling-3.1-flash-free](model-cards/opencode/ling-3.1-flash-free.md)
+- [ll-alpha-free](model-cards/opencode/ll-alpha-free.md)
+- [longcat-2.5-preview-free](model-cards/opencode/longcat-2.5-preview-free.md)
+- [mimo-v2-flash-free](model-cards/opencode/mimo-v2-flash-free.md)
+- [mimo-v2-pro-free](model-cards/opencode/mimo-v2-pro-free.md)
+- [mimo-v2.6-flash-free](model-cards/opencode/mimo-v2.6-flash-free.md)
+- [minimax-m3-free](model-cards/opencode/minimax-m3-free.md)
+- [minimax-m3.1-flash-free](model-cards/opencode/minimax-m3.1-flash-free.md)
+- [muse-spark-1.3-contributor-free](model-cards/opencode/muse-spark-1.3-contributor-free.md)
+- [pulse-alpha-free](model-cards/opencode/pulse-alpha-free.md)
+- [qwen4-max-free](model-cards/opencode/qwen4-max-free.md)
+- [seaglass-alpha-free](model-cards/opencode/seaglass-alpha-free.md)
+- [step-5-preview-free](model-cards/opencode/step-5-preview-free.md)
+
+**opencode-go** (3) — OpenCode Go
+
+- [deepseek-v4.1-flash](model-cards/opencode-go/deepseek-v4.1-flash.md)
+- [deepseek-v4.1-flash-free](model-cards/opencode-go/deepseek-v4.1-flash-free.md)
+- [gpt-6-luna](model-cards/opencode-go/gpt-6-luna.md)
+
+**zai** (1) — Z.AI
+
+- [glm-5.3-flash](model-cards/zai/glm-5.3-flash.md)
+
+Метод бенча и матрица вердиктов: [model-benchmarks/matrix.md](model-benchmarks/matrix.md);
+допуск к роутингу: `control-plane/routing/admission.json`.
 
 ## Бесплатные модели по провайдерам
 

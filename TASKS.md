@@ -40,6 +40,7 @@ timestamp: 2026-08-31
 | T-092 | Prompt-normalizer/task-compiler как будущий интерфейс; design-only, без agent runtime. | P3 | [[06-Audits/2026-08-25-capability-routing-design-note]], T-047 |
 | T-093 | Global role extraction: sequence и границы global kernel/local extensions; design-only. | P3 | [[06-Audits/2026-08-25-capability-routing-design-note]], T-070, T-071, T-072 |
 | T-094 | Engineering-style-contract draft/approval gate; не закрывать до approval и не оформлять методом пока. | P3 | [[06-Audits/2026-08-25-capability-routing-design-note]], T-082, T-078 |
+| T-197 | **T-197 — Динамический внешний слой по провайдерам и моделям**: сначала каталог провайдера и официальные страницы (что за модели, контекст, цены, лимиты, дата проверки), затем выборочные усложнённые бенчи (разделение отказ/выдумка, сверка с диском); не всё подряд. Слово владельца 07.12.2026. | P1 | Q-009, docs/specs/rotator-v2-routing-core.md |
 
 ## ⛔ Blocked — заблокированные
 

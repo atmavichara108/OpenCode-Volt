@@ -4,12 +4,54 @@ title: AnyModel — provider card
 description: "Операционная карточка провайдера AnyModel. OpenAI-compatible шлюз с реферальным оффером 5M токенов за привязку Telegram. Status EMPTY: баланс скрыт (только estimated), фактическое использование не подтверждено."
 tags: [reference, provider-card, providers, anymodel]
 timestamp: 2026-10-07
+checked: 2026-12-08
 ---
 
 # AnyModel — provider card
 
 > Каноническая операционная запись по провайдеру. Schema и lifecycle:
 > [[02-Methods/promo-provider-protocol]]. Ключей API здесь нет.
+
+## Сводка 2026-12-08 (по шаблону карточки)
+
+> **Статус: вырезан из ротации.** Слово владельца 2026-11-18 (basis: quoted):
+> «anymodel нужно выкинуть». Free-период истёк 2026-11-18, каналы сняты
+> (`reaped_at: 2026-11-18` в `tools/key-rotator/providers.json`).
+
+### Доступ и лимиты
+
+- endpoint `https://anymodel.org/v1`; аккаунт — реферальный оффер 5M токенов за привязку Telegram.
+- `skip = true`, причина: free period expired 2026-11-18 — `tools/key-rotator/providers.json` (`skip_reason`).
+- факт исчерпания: 402 «Your balance has run out» (2026-11-15); free-роутер `am/*` зависает на нулевом балансе (30 с, 0 байт); usage API врёт (+2000) — не для учёта.
+- здоровье (08.12): `SKIPPED skip_True` — probe не ходит, каталог не читается — `control-plane/telemetry/provider-health.jsonl`.
+
+### Каталог моделей (живой, 08.12)
+
+- живой каталог **не читается** (провайдер пропущен пробой).
+- в пуле владельца — **нет моделей AnyModel** (`control-plane/routing/pool.json`); карточек моделей нет.
+- исторический набор (2026-10-07): 90 моделей в `/v1/models`, конфигурировано 9 (`am/free`, `am/nemotron-3-ultra-550b-a55b`, `cc/claude-opus-5`, `cc/claude-sonnet-5`, `cx/gpt-6-astra`, `cx/gpt-5.6-sol`, `cx/gpt-6-luna`, `cx/gpt-6-sol`, `kmc/k3`).
+
+### Цены
+
+- база 5¢/1M токенов × коэффициент вендора (раздел «Prices» ниже, 2026-10-07) — исторический прайс, актуальность не проверялась — [проверить: не нужен, провайдер вырезан].
+
+### Статус/допуск моделей
+
+- admission: **нет записей** в `control-plane/routing/admission.json` — ни одна модель не допущена.
+- в пуле владельца нет; роутинг не использует.
+
+### История проверок
+
+- 2026-12-08 — health `SKIPPED` (провайдер вне ротации).
+- 2026-11-18 — free-период истёк, каналы сняты по слову владельца.
+- 2026-11-15 — 402 «баланс исчерпан».
+- 2026-09-24…25 — бенч v0.2 (ниже): `cc/claude-opus-5`, `cx/gpt-*` — tools/build/reasoning PASS; `am/free` — reasoning 0.5 FAIL; `kmc/k3` — tools 0.6 FAIL.
+
+### Источники
+
+- `tools/key-rotator/providers.json` (`anymodel`, `trial`, `skip_reason`)
+- `control-plane/telemetry/provider-health.jsonl` (08.12)
+- `01-Reference/model-benchmarks/matrix.md` (строки anymodel, v0.2)
 
 ## Probe evidence (2026-10-07)
 

@@ -165,3 +165,8 @@ Acceptance is a lab report with measurements, reproducible versions/checksums, g
 - Are GPL components acceptable only as separate process/app boundaries?
 - Corpus targets and battery/thermal limits for STT/LLM acceptance?
 - Must widget controls work from lock screen, and what reboot recovery UX is required?
+
+## Related working documents (AndroidOS repo, 2026-12-24)
+
+- `docs/research/ideal-planner-reference.md` — композитный эталон механик идеального планера (P3+).
+- `docs/research/project-review-2026-12-24.md` — живой реестр рисков и модернизаций; каждый слайс обязан его расширять и закрывать отработанные пункты с evidence.
