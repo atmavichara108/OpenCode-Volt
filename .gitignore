@@ -66,3 +66,12 @@ tools/idea-graph/generated/
 # Aquilum (локальные history/trash внутри волта)
 .aquilum/
 .trash/
+
+# Телеметрия: живые append-only журналы таймеров (provider-health, telegram-capture-health,
+# watch-availability-state, watch-state) — runtime; не коммитить (пачкают checkout каждые
+# 10 мин; ИПТ ipt-vault-sync-followup-1230). Статичные журналы (provider-incidents,
+# switch-journal, token-budget, xp-ledger) остаются трекаемыми.
+control-plane/telemetry/provider-health.jsonl
+control-plane/telemetry/telegram-capture-health.jsonl
+control-plane/telemetry/watch-availability-state.json
+control-plane/telemetry/watch-state.json
