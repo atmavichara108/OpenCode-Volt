@@ -3,7 +3,7 @@ type: Fact Registry
 title: Реестр фактов
 description: Подтверждённые факты об OpenCode и проектах: M Code 1.5.49-prod и v2.5.0 (09.12), квоты AMD/NVIDIA, CVE-2026-98432, кафедра вендоров Q-009; проект PermaPark Event's заведён (11.12).
 tags: [memory]
-timestamp: 2026-12-17
+timestamp: 2026-12-29
 ---
 # Реестр фактов
 
