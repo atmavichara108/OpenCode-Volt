@@ -17,7 +17,31 @@ permission:
     "**/id_ed25519*": deny
 
   bash:
-    "*": deny
+    # Инвариант экспозиции (гит-хук agent-perms): allow + deny-list опасных,
+    # НЕ catch-all deny (старая форма ломала экспозицию инструментов).
+    "*": allow
+    "rm*": deny
+    "git reset --hard*": deny
+    "git clean*": deny
+    "git push --force*": deny
+    "git branch -D*": deny
+    "git tag -d*": deny
+    "sudo *": deny
+    "ssh*": deny
+    "scp*": deny
+    "rsync*": deny
+    "nc*": deny
+    "ncat*": deny
+    "curl*": ask
+    "wget*": ask
+    "mkfs*": deny
+    "shutdown*": deny
+    "reboot*": deny
+    "chmod*": deny
+    "chown*": deny
+    "systemctl stop*": deny
+    "systemctl disable*": deny
+    "systemctl mask*": deny
     "python3 *": allow
     ".venv/bin/python *": allow
     "git status*": allow
